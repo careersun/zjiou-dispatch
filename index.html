@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>日玖國際｜新竹桃園派遣人力</title>
-<meta name="claude:search" content="日玖國際的派遣人力網站首頁，給新竹、桃園一帶缺人的工廠和 HR。首屏是點陣畫成的兩隻手從兩側伸向日玖 logo，靠近時兩側浮出短句；點 logo 或按鈕後往下填人力需求表。像一張企業形象海報加上一份線上需求單。">
+<meta name="claude:search" content="日玖國際的派遣人力網站，給新竹、桃園一帶缺人的工廠和 HR。首屏是點陣畫成的兩隻手從兩側伸向日玖 logo；點 logo、按鈕或選單後往下看到派遣服務、服務流程、服務區域、常見問題、關於日玖，最後是人力需求表和頁尾。手機版有整頁選單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -21,9 +21,11 @@ body{background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC",syst
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* 還沒點 CTA 或 logo：整頁鎖在 hero，不能自己往下捲 */
 html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
-/* 鎖定時表單區藏起來（手機直式 hero 底下會露出一截），解鎖後淡入 */
-.demand{transition:opacity .6s ease}
-html.lock .demand{visibility:hidden;opacity:0}
+/* 鎖定時 hero 以下全部藏起來（手機直式 hero 底下會露出一截），解鎖後淡入 */
+.after{transition:opacity .6s ease}
+html.lock .after{visibility:hidden;opacity:0}
+/* 手機整頁選單打開時，底下不能捲 */
+html.menu,html.menu body{overflow:hidden}
 </style>
 </head>
 <body>
@@ -38,6 +40,12 @@ nav a.l{color:#46525d;text-decoration:none;transition:color .2s}
 nav a.l:hover{color:#000}
 .pill{background:var(--ink);color:#fff;text-decoration:none;padding:10px 21px;border-radius:999px;font-weight:500;margin-left:6px;transition:transform .25s}
 .pill:hover{transform:translateY(-1px)}
+.menu-btn{display:none}
+@media (max-width:760px){
+  .menu-btn{display:inline-grid;place-items:center;width:40px;height:40px;margin-left:2px;border:1px solid #c9d1d8;border-radius:50%;background:rgba(255,255,255,.75);cursor:pointer}
+  .menu-btn svg circle{fill:var(--ink)}
+  .menu-btn:focus-visible{outline:2px solid var(--org);outline-offset:3px}
+}
 </style>
 <section class="hero">
 <canvas id="dots" aria-hidden="true"></canvas>
@@ -50,6 +58,7 @@ nav a.l:hover{color:#000}
     <a class="l" href="#faq">常見問題</a>
     <a class="l" href="#about">關於日玖</a>
     <a class="pill" href="https://line.me/R/ti/p/@cxr5608i">LINE 諮詢</a>
+    <button class="menu-btn" type="button" id="menuBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="sheet"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="3" r="1.7"/><circle cx="8" cy="3" r="1.7"/><circle cx="13" cy="3" r="1.7"/><circle cx="3" cy="8" r="1.7"/><circle cx="8" cy="8" r="1.7"/><circle cx="13" cy="8" r="1.7"/><circle cx="3" cy="13" r="1.7"/><circle cx="8" cy="13" r="1.7"/><circle cx="13" cy="13" r="1.7"/></svg></button>
   </div>
 </nav>
 
@@ -144,6 +153,204 @@ h1 .b{color:var(--ink);padding-left:.12em}
 </section>
 
 <style>
+/* ===== hero 以下的五段：同一套左右格線（左 5 標題、右 7 內容），和需求表一致 ===== */
+.sec{position:relative;padding:clamp(72px,9vw,128px) var(--edge);background:#fff;scroll-margin-top:0}
+.sec.tint{background:var(--bg)}
+.sec .wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,80px);align-items:start}
+.sh .kick{display:block;color:#c2560f;font-size:14px;font-weight:700;margin-bottom:14px;letter-spacing:.02em}
+.sh h2{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(30px,3.2vw,46px);line-height:1.18;color:var(--ink);text-wrap:balance;outline:none}
+.sh p{margin-top:18px;color:var(--sub);font-size:16px;line-height:1.8;max-width:28em}
+@media (min-width:961px){.sh{position:sticky;top:48px}}
+.blk+.blk{margin-top:clamp(40px,4.5vw,60px)}
+.blk h3{font-size:14.5px;font-weight:700;color:#7f8b96;letter-spacing:.04em;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.blk h3::after{content:"";flex:1;height:0;border-top:1px dashed #c9d1d8}
+/* 職務：2×2，點陣小角標呼應 hero */
+.jobs{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.jobs li{position:relative;padding:22px 22px 22px;border:1px solid #e1e6eb;border-radius:14px;background:#fff;overflow:hidden}
+.sec.tint .jobs li{background:#fff}
+.jobs li::after{content:"";position:absolute;right:-6px;top:-6px;width:64px;height:52px;background:radial-gradient(circle,#d3dae0 1.3px,transparent 1.7px) 0 0/9px 9px;-webkit-mask:linear-gradient(225deg,#000 20%,transparent 75%);mask:linear-gradient(225deg,#000 20%,transparent 75%)}
+.jobs b{display:block;font-size:19px;font-weight:900;font-family:"Noto Sans TC",sans-serif;color:var(--ink)}
+.jobs span{display:block;margin-top:6px;color:var(--sub);font-size:15px;line-height:1.65}
+/* 合作方式：一列一種，標題和說明左右排 */
+.ways{list-style:none;border-top:1px solid #e1e6eb}
+.ways li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid #e1e6eb}
+.ways b{font-size:17px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px}
+.ways b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--org);flex:none}
+.ways span{color:var(--sub);font-size:15.5px;line-height:1.7}
+/* 服務流程：五步，一列一步，編號用橘色等寬數字 */
+.steps{list-style:none;border-top:1px solid #e1e6eb}
+.steps li{display:grid;grid-template-columns:2.6em minmax(0,8.5em) minmax(0,1fr);gap:6px 20px;align-items:baseline;padding:20px 0;border-bottom:1px solid #e1e6eb}
+.steps .no{font-family:Inter,sans-serif;font-weight:600;font-size:15px;color:#c2560f;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.steps b{font-size:17px;font-weight:700;color:var(--ink)}
+.steps span{color:var(--sub);font-size:15.5px;line-height:1.7}
+/* 常見問題：點開看答案 */
+.faq{border-top:1px solid #e1e6eb}
+.faq details{border-bottom:1px solid #e1e6eb}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:20px 0;font-size:17px;font-weight:700;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;color:var(--org);font-family:Inter,sans-serif;font-weight:500;font-size:22px;line-height:1;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:2px solid var(--org);outline-offset:3px;border-radius:2px}
+.faq p{padding:0 2em 20px 0;color:var(--sub);font-size:15.5px;line-height:1.75}
+.faq p a{color:var(--ink);font-weight:600;white-space:nowrap}
+/* 服務區域：由北到南一條點陣路線 */
+.route{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:34px}
+.route::before{content:"";position:absolute;left:12.5%;right:12.5%;top:41px;height:3px;background:radial-gradient(circle,#b9c3cc 1.4px,transparent 1.8px) 0 50%/9px 3px repeat-x}
+.route li{position:relative;text-align:center}
+.route i{position:relative;z-index:1;display:block;width:17px;height:17px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid #3e5568}
+.route li.hq i{border-color:var(--org);box-shadow:0 0 0 6px rgba(244,122,42,.16)}
+.route b{display:block;margin-top:18px;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(24px,2.3vw,32px);color:var(--ink);letter-spacing:.02em}
+.route small{display:block;margin-top:4px;min-height:1.5em;font-size:13.5px;color:#7f8b96;font-weight:500}
+.route li.hq small{color:#c2560f}
+.route-note a{color:var(--ink);font-weight:600;white-space:nowrap}
+.route-note{margin-top:34px;padding-top:22px;border-top:1px dashed #c9d1d8;color:var(--sub);font-size:15.5px;line-height:1.75}
+/* 關於日玖：數字格，最後一格放聯絡方式 */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.nums>div{border:1px solid #e1e6eb;border-radius:14px;padding:22px 22px 20px;background:#fff;display:flex;flex-direction:column;gap:6px;min-height:132px;justify-content:flex-end}
+.nums b{font-family:Inter,"Noto Sans TC",sans-serif;font-weight:600;font-size:clamp(28px,2.6vw,38px);line-height:1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.nums b em{font-style:normal;font-family:"Noto Sans TC",sans-serif;font-size:.5em;font-weight:700;letter-spacing:0;margin-left:2px;color:var(--sub)}
+.nums span{color:#7f8b96;font-size:14px;font-weight:500}
+.nums .talk{background:var(--ink);border-color:var(--ink);color:#fff;justify-content:space-between}
+.nums .talk span{color:#aab6c1}
+.nums .talk a{display:block;color:#fff;text-decoration:none;font-family:Inter,sans-serif;font-weight:600;font-size:clamp(22px,1.9vw,26px);letter-spacing:-.01em}
+.nums .talk a:hover{color:#ffb27a}
+.nums .talk small{display:block;margin-top:6px;color:#aab6c1;font-size:13px;line-height:1.6}
+.nums .talk a:focus-visible{outline:2px solid var(--org);outline-offset:3px}
+@media (max-width:960px){
+  .sec .wrap{grid-template-columns:minmax(0,1fr);gap:30px}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .jobs{grid-template-columns:minmax(0,1fr);gap:10px}
+  .jobs li{padding:18px}
+  .ways li{grid-template-columns:minmax(0,1fr);padding:18px 0}
+  .steps li{grid-template-columns:2.4em minmax(0,1fr);padding:18px 0}
+  .steps span{grid-column:2}
+  /* 路線改直的，由上到下＝由北到南 */
+  .route{grid-template-columns:minmax(0,1fr);padding-top:0;gap:0}
+  .route::before{left:7px;right:auto;top:12px;bottom:12px;width:3px;height:auto;background:radial-gradient(circle,#b9c3cc 1.4px,transparent 1.8px) 50% 0/3px 9px repeat-y}
+  .route li{display:flex;align-items:baseline;gap:16px;text-align:left;padding:10px 0}
+  .route i{margin:0;flex:none;transform:translateY(-2px)}
+  .route b{margin-top:0;font-size:26px}
+  .route small{margin-top:0;min-height:0}
+  .nums>div{min-height:112px;padding:18px}
+  .nums .talk a{font-size:20px}
+}
+</style>
+
+<section class="sec after" id="service" aria-labelledby="service-t" inert>
+<div class="wrap">
+  <div class="sh">
+    <span class="kick">派遣服務</span>
+    <h2 id="service-t" tabindex="-1">派哪些人、<br>怎麼合作</h2>
+    <p>以工廠現場的職務為主。人要放多久、放多少，可以照你的排程來談。</p>
+  </div>
+  <div>
+    <div class="blk">
+      <h3>常派的職務</h3>
+      <ul class="jobs">
+        <li><b>產線作業員</b><span>組裝、加工、上下料等現場作業</span></li>
+        <li><b>倉儲物流／理貨</b><span>進出貨、揀貨、盤點與備料</span></li>
+        <li><b>品檢／包裝</b><span>外觀檢查、量測，包裝出貨</span></li>
+        <li><b>技術員／設備</b><span>機台操作、設備巡檢與保養協助</span></li>
+      </ul>
+    </div>
+    <div class="blk">
+      <h3>合作方式</h3>
+      <ul class="ways">
+        <li><b>長期派遣</b><span>固定需要的人力，長期放在你的產線上。</span></li>
+        <li><b>短期／旺季急單</b><span>旺季或急單期間先補上人手，忙完就結束。</span></li>
+        <li><b>派遣轉正職</b><span>先用派遣上工，做得合適再轉成你公司的正職。</span></li>
+        <li><b>代管薪資與勞健保</b><span>人員的薪資發放、勞健保加退保交給日玖處理。</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="sec tint after" id="flow" aria-labelledby="flow-t" inert>
+<div class="wrap">
+  <div class="sh">
+    <span class="kick">服務流程</span>
+    <h2 id="flow-t" tabindex="-1">從找人，<br>到上工以後</h2>
+    <p>找人、雇用和後續照顧由日玖負責，人員在你的現場、照你的安排做事。</p>
+  </div>
+  <div>
+    <div class="blk">
+      <h3>日玖做的五件事</h3>
+      <ol class="steps">
+        <li><span class="no">01</span><b>人才招募</b><span>照你的職務、人數和班別找人，先篩過一輪。</span></li>
+        <li><span class="no">02</span><b>職前準備</b><span>上工前跟人員講清楚工作內容、班別和報到方式。</span></li>
+        <li><span class="no">03</span><b>行政法令作業</b><span>雇用契約、薪資發放、勞健保加退保，由日玖辦理。</span></li>
+        <li><span class="no">04</span><b>工作追蹤</b><span>人員上工後，跟你確認出勤和做得順不順。</span></li>
+        <li><span class="no">05</span><b>員工關懷</b><span>持續關心人員的狀況，有問題早一點處理。</span></li>
+      </ol>
+    </div>
+    <div class="blk">
+      <h3>三方各自負責什麼</h3>
+      <ul class="ways">
+        <li><b>日玖國際</b><span>跟派遣人員簽雇用契約、支付薪資；跟你的公司簽派遣契約。</span></li>
+        <li><b>你的公司</b><span>給人員工作指示，派遣費用付給日玖。</span></li>
+        <li><b>派遣人員</b><span>到你的現場上班，照現場的安排執行工作。</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="sec after" id="area" aria-labelledby="area-t" inert>
+<div class="wrap">
+  <div class="sh">
+    <span class="kick">服務區域</span>
+    <h2 id="area-t" tabindex="-1">新竹、桃園、<br>湖口、竹南</h2>
+    <p>總公司在新竹，派遣以桃竹一帶的工廠為主，合作工廠約70家。</p>
+  </div>
+  <div>
+    <ol class="route" aria-label="服務區域，由北到南">
+      <li><i aria-hidden="true"></i><b>桃園</b><small>&nbsp;</small></li>
+      <li><i aria-hidden="true"></i><b>湖口</b><small>&nbsp;</small></li>
+      <li class="hq"><i aria-hidden="true"></i><b>新竹</b><small>總公司</small></li>
+      <li><i aria-hidden="true"></i><b>竹南</b><small>&nbsp;</small></li>
+    </ol>
+    <p class="route-note">工廠在這幾區，需求表的工作地點直接選就好；如果不確定算不算在範圍內，打 <a href="tel:035643252">03-5643252</a> 問一聲。</p>
+  </div>
+</div>
+</section>
+
+<section class="sec tint after" id="faq" aria-labelledby="faq-t" inert>
+<div class="wrap">
+  <div class="sh">
+    <span class="kick">常見問題</span>
+    <h2 id="faq-t" tabindex="-1">合作前<br>常被問的事</h2>
+  </div>
+  <div class="faq">
+    <details><summary>派遣人員算誰的員工？</summary><p>算日玖的員工。人員跟日玖簽雇用契約，薪資和勞健保由日玖負責；上班地點在你的工廠，工作上聽你們現場主管安排。你的公司跟日玖簽派遣契約，費用付給日玖。</p></details>
+    <details><summary>可以先派遣，之後轉成我們的正職嗎？</summary><p>可以，派遣轉正職是合作方式之一。先用派遣上工，做一段時間覺得合適，再談轉成你公司的正職。</p></details>
+    <details><summary>只缺旺季那幾個月，也能找日玖嗎？</summary><p>可以。旺季或急單期間先補上人手，忙完就結束。人數和時間還沒定案也沒關係，需求表寫個大概就好。</p></details>
+    <details><summary>哪些地區的工廠可以派？</summary><p>新竹、桃園、湖口、竹南。工廠如果在附近、不確定算不算在範圍內，打 <a href="tel:035643252">03-5643252</a> 問一聲。</p></details>
+  </div>
+</div>
+</section>
+
+<section class="sec after" id="about" aria-labelledby="about-t" inert>
+<div class="wrap">
+  <div class="sh">
+    <span class="kick">關於日玖</span>
+    <h2 id="about-t" tabindex="-1">從1991年起，<br>一直在桃竹做人力</h2>
+    <p>日玖國際1991年成立，在新竹、桃園一帶做人力派遣已經超過30年，服務過300多家企業。</p>
+  </div>
+  <div class="nums">
+    <div><b>1991</b><span>成立</span></div>
+    <div><b>300+</b><span>服務過的企業</span></div>
+    <div><b>約70<em>家</em></b><span>桃竹合作工廠</span></div>
+    <div><b data-copy="dispatch">3,000+</b><span>每月派遣人次</span></div>
+    <div><b data-copy="recruit">1,500+</b><span>每月招募人數</span></div>
+    <div class="talk"><span>想先用講的</span><div><a href="tel:035643252">03-5643252</a><small>週一至週五<br>09:00–17:45，紅字休<br>LINE @cxr5608i</small></div></div>
+  </div>
+</div>
+</section>
+
+<style>
 /* 需求表：延續 hero 的白 × 霧藍灰 × 橘，點陣只當底紋和按鈕上的小箭頭，不搶表單 */
 .demand{position:relative;padding:clamp(64px,8vw,112px) var(--edge) clamp(72px,8vw,120px);background:linear-gradient(#f5f6f7,#eaeef2 70%);overflow:clip}
 .demand::before{content:"";position:absolute;left:0;right:0;top:0;height:220px;background:radial-gradient(circle,#c3cbd2 1.3px,transparent 1.7px) 0 0/14px 14px;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);opacity:.55;pointer-events:none}
@@ -217,7 +424,7 @@ fieldset.f{border:0;min-width:0}
   .go,.ghost{width:100%;justify-content:center}
 }
 </style>
-<section class="demand" id="demand" aria-labelledby="demand-t" inert>
+<section class="demand after" id="demand" aria-labelledby="demand-t" inert>
 <div class="wrap">
   <div class="intro">
     <span class="kick">人力需求</span>
@@ -276,6 +483,94 @@ fieldset.f{border:0;min-width:0}
   </form>
 </div>
 </section>
+
+<style>
+/* 頁尾：接在需求表漸層的底色後面 */
+.foot{background:#eaeef2;padding:clamp(48px,6vw,72px) var(--edge) 28px;color:var(--sub);font-size:14.5px}
+.foot .wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,80px);padding-top:clamp(36px,4vw,48px);border-top:1px dashed #c3cbd2}
+.foot .who img{display:block;height:34px;width:auto}
+.foot .who p{margin-top:14px;line-height:1.75;max-width:24em}
+.foot .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.foot h4{font-size:13.5px;font-weight:500;color:#7f8b96;margin-bottom:12px;letter-spacing:.04em}
+.foot ul{list-style:none;display:grid;gap:9px}
+.foot a{color:var(--ink);text-decoration:none}
+.foot a:hover{color:#c2560f}
+.foot a:focus-visible{outline:2px solid var(--org);outline-offset:3px;border-radius:2px}
+.foot .tel{font-family:Inter,sans-serif;font-weight:600;font-size:20px}
+.foot .fine{max-width:1180px;margin:clamp(36px,4vw,52px) auto 0;font-size:13px;color:#8d99a5}
+@media (max-width:760px){
+  .foot .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+}
+/* 手機整頁選單 */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:22px var(--edge) calc(28px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s;overflow-y:auto}
+.sheet::before{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;background:radial-gradient(circle,#c3cbd2 1.3px,transparent 1.7px) 0 0/14px 14px;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000);opacity:.5;pointer-events:none}
+html.menu .sheet{opacity:1;visibility:visible;transition:opacity .28s ease}
+.sheet-top{display:flex;align-items:center;justify-content:space-between}
+.sheet-top img{height:36px;width:auto;display:block}
+.sheet-x{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid #c9d1d8;border-radius:50%;background:#fff;cursor:pointer}
+.sheet-x svg path{stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+.sheet nav{all:unset;display:block;margin-top:clamp(28px,6vh,56px)}
+.sheet ol{list-style:none}
+.sheet li{border-bottom:1px solid #dfe4e9}
+.sheet li a{display:flex;align-items:baseline;gap:14px;padding:clamp(14px,2.4vh,20px) 0;color:var(--ink);text-decoration:none;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(26px,7.4vw,32px);letter-spacing:.02em}
+.sheet li a small{font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#8d99a5;letter-spacing:0;width:1.6em}
+.sheet li a:active{color:#c2560f}
+.sheet .line{position:relative;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:16.5px}
+.sheet .line::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--org)}
+.sheet .line small{font-family:Inter,sans-serif;font-weight:500;color:#aab6c1;font-size:13.5px}
+.sheet a:focus-visible,.sheet-x:focus-visible{outline:2px solid var(--org);outline-offset:3px}
+.sheet-gap{height:28px;flex:none}
+.sheet[hidden]{display:none}
+@media (min-width:761px){.sheet{display:none}}
+</style>
+<footer class="foot after" inert>
+<div class="wrap">
+  <div class="who">
+    <img src="logo.png" alt="日玖國際 CareerSun" width="109" height="34">
+    <p>新竹、桃園、湖口、竹南的產線與倉儲派遣。1991年成立，在地超過30年。</p>
+  </div>
+  <div class="cols">
+    <div>
+      <h4>聯絡日玖</h4>
+      <ul>
+        <li><a class="tel" href="tel:035643252">03-5643252</a></li>
+        <li>週一至週五 <span style="white-space:nowrap">09:00–17:45</span>，紅字休</li>
+        <li><a href="https://line.me/R/ti/p/%40cxr5608i" target="_blank" rel="noopener">派遣 LINE @cxr5608i</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>這個網站</h4>
+      <ul>
+        <li><a class="jump" href="#service">派遣服務</a></li>
+        <li><a class="jump" href="#flow">服務流程</a></li>
+        <li><a class="jump" href="#area">服務區域</a></li>
+        <li><a class="jump" href="#faq">常見問題</a></li>
+        <li><a class="jump" href="#about">關於日玖</a></li>
+        <li><a class="jump" href="#demand">填寫人力需求</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<p class="fine">© 2026 日玖國際</p>
+</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="網站選單" hidden>
+  <div class="sheet-top">
+    <img src="logo.png" alt="日玖國際 CareerSun" width="116" height="36">
+    <button class="sheet-x" type="button" id="sheetX" aria-label="關閉選單"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" fill="none"/></svg></button>
+  </div>
+  <nav aria-label="選單">
+    <ol>
+      <li><a class="jump" href="#service"><small>01</small>派遣服務</a></li>
+      <li><a class="jump" href="#flow"><small>02</small>服務流程</a></li>
+      <li><a class="jump" href="#area"><small>03</small>服務區域</a></li>
+      <li><a class="jump" href="#faq"><small>04</small>常見問題</a></li>
+      <li><a class="jump" href="#about"><small>05</small>關於日玖</a></li>
+    </ol>
+  </nav>
+  <div class="sheet-gap"></div>
+  <a class="line" href="https://line.me/R/ti/p/@cxr5608i">LINE 諮詢<small>@cxr5608i</small></a>
+</div>
 
 <script>
 {
@@ -748,6 +1043,8 @@ function count(el){
 const load=fetch(STATS_URL,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
   if(!d)return;
   els.forEach(el=>{const v=Number(d[el.dataset.stat]);if(Number.isFinite(v)&&v>=0)st.get(el).target=Math.round(v)});
+  // 關於日玖那兩格也用同一份數字
+  document.querySelectorAll('[data-copy]').forEach(el=>{const v=Number(d[el.dataset.copy]);if(Number.isFinite(v)&&v>=0)el.textContent=fmt(v)});
 }).catch(()=>{});
 // 最多等 0.8 秒，讀不到就照 HTML 的數字跑
 const ready=Promise.race([load,new Promise(r=>setTimeout(r,800))]);
@@ -773,7 +1070,10 @@ let locked=root.classList.contains('lock');
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 if(locked)window.scrollTo(0,0);
 const KEYS=new Set(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ','Spacebar']);
-const block=e=>{if(locked)e.preventDefault()};
+const sheet=document.getElementById('sheet'),menuBtn=document.getElementById('menuBtn');
+const menuOpen=()=>root.classList.contains('menu');
+// 選單打開時，選單裡面（矮螢幕會需要）可以自己捲
+const block=e=>{if(locked&&!(menuOpen()&&sheet.contains(e.target)))e.preventDefault()};
 // 擋下的同時給回饋：一次「嘗試」＝一段連續的捲動（中間停超過0.7秒才算下一次）
 const heroEl=document.querySelector('.hero'),hint=document.getElementById('hint'),HINT='點一下，填寫人力需求',DOWN=new Set(['ArrowDown','PageDown','End',' ','Spacebar']);
 let lastIn=-1e9,lastBump=-1e9,tries=0,hintTimer=0;
@@ -809,7 +1109,7 @@ ctaA.addEventListener('pointerenter',ripple);
 let ripAuto=0;
 if(!still&&locked)ripAuto=setTimeout(function auto(){if(!locked)return;ripple();ripAuto=setTimeout(auto,6000)},1500);
 function tried(){
-  if(!locked)return;
+  if(!locked||menuOpen())return;
   const now=performance.now();
   if(now-lastIn>700)tries++;
   lastIn=now;
@@ -834,18 +1134,48 @@ idle();
 window.addEventListener('scroll',()=>{if(locked&&window.scrollY)window.scrollTo(0,0)});
 function unlock(){
   if(!locked)return;
-  locked=false;root.classList.remove('lock');sec.removeAttribute('inert');
+  locked=false;root.classList.remove('lock');document.querySelectorAll('.after').forEach(el=>el.removeAttribute('inert'));
   clearTimeout(idleTimer);clearTimeout(hintTimer);clearTimeout(ripDelay);clearTimeout(ripAuto);hideHint();rip.classList.remove('wave');ripEnd=Infinity;
 }
-function goForm(e){
-  e.preventDefault();
+// 跳到某一段：先解鎖，停在區塊上緣（區塊本身有上方留白），標題不會貼頂；焦點移到該段標題
+function goTo(id){
+  const el=document.getElementById(id);if(!el)return;
   unlock();
-  // 停在區塊上緣（區塊本身有上方留白），標題不會貼頂
-  const top=sec.getBoundingClientRect().top+window.scrollY-8;
+  const top=el.getBoundingClientRect().top+window.scrollY-8;
   window.scrollTo({top,behavior:still?'auto':'smooth'});
-  title.focus({preventScroll:true});
+  const h=el.querySelector('h2');if(h)h.focus({preventScroll:true});
 }
+function goForm(e){e.preventDefault();goTo('demand')}
 document.querySelectorAll('.cta a,.meet .mark').forEach(a=>a.addEventListener('click',goForm));
+// 選單、頁尾的段落連結：點了也算解鎖，然後捲到那一段
+document.querySelectorAll('nav a.l,a.jump').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();const id=a.getAttribute('href').slice(1);
+  if(menuOpen()){closeMenu(false);setTimeout(()=>goTo(id),still?0:200)}else goTo(id);
+}));
+
+// ── 手機整頁選單 ──
+let menuInert=[],menuTimer=0;
+function openMenu(){
+  clearTimeout(menuTimer);sheet.hidden=false;void sheet.offsetWidth;
+  root.classList.add('menu');menuBtn.setAttribute('aria-expanded','true');
+  // 選單以外的東西暫時不能用 Tab 進去
+  menuInert=[...document.body.children].filter(el=>el!==sheet&&el.tagName!=='SCRIPT'&&el.tagName!=='STYLE'&&!el.inert);
+  menuInert.forEach(el=>el.inert=true);
+  hideHint();
+  sheet.querySelector('a').focus({preventScroll:true});
+}
+function closeMenu(back=true){
+  if(!menuOpen())return;
+  root.classList.remove('menu');menuBtn.setAttribute('aria-expanded','false');
+  menuInert.forEach(el=>el.inert=false);menuInert=[];
+  menuTimer=setTimeout(()=>{sheet.hidden=true},still?0:300);
+  if(back)menuBtn.focus({preventScroll:true});
+}
+menuBtn.addEventListener('click',openMenu);
+document.getElementById('sheetX').addEventListener('click',()=>closeMenu());
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen())closeMenu()});
+// 轉成橫向或視窗拉寬超過手機版，選單自動收起
+matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches)closeMenu(false)});
 
 // ── 之後接 Google Apps Script：把網頁應用程式網址填進 ENDPOINT 即可 ──
 // 注意：在 claude.ai artifact 裡對外 fetch 會被擋，要等網站搬到正式網域才會通
