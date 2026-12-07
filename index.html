@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>日玖國際｜新竹桃園派遣人力</title>
+<meta name="claude:search" content="日玖國際的派遣人力網站首頁，給新竹、桃園一帶缺人的工廠和 HR。首屏是點陣畫成的兩隻手從兩側伸向日玖 logo，靠近時兩側浮出短句；點 logo 或按鈕後往下填人力需求表。像一張企業形象海報加上一份線上需求單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -11,7 +12,7 @@
 /* VOICE: 直接說出老闆和 HR 缺人的那一刻，不喊口號
    IDEA: 兩隻手伸向日玖的 logo＝工廠與人才在這裡接上
    PICTURE: 即時運算的點陣雙手，游標靠近點會散開；滑到 logo 或 CTA，兩手指尖壓上 logo、logo 亮起並浮出一圈細點
-   HANDS: 左手＝缺人的企業（霧藍點）、右手＝找工作的人（暖橘點），各有標籤；只留指尖相對那組；靠近時兩邊的點從指尖流進 logo
+   HANDS: 左手＝缺人的企業（霧藍點）、右手＝找工作的人（暖橘點）；只留指尖相對那組；靠近時兩邊的點從指尖流進 logo，那一刻兩側才淡入「交期在等」「工作在等」，分開後淡出
    COLOUR and TYPE: 白 × 霧藍灰 × 橘；Inter + Noto Sans TC（大標 900）
    LAYOUT: 大標、內文、CTA 整組置中在上方；logo 放在文字與數字列之間的正中央，雙手從兩側伸向它 */
 :root{--edge:max(22px,calc((100vw - 1180px)/2));color-scheme:light;--bg:#f5f6f7;--ink:#1e2a35;--mute:#8d99a5;--sub:#67737f;--org:#f47a2a}
@@ -123,15 +124,15 @@ h1 .b{color:var(--ink);padding-left:.12em}
 }
 </style>
 <style>
-/* 兩手標籤：左＝企業（霧藍點）、右＝人才（暖橘點），顏色跟各自那隻手一致 */
-.tag{position:absolute;z-index:3;left:0;top:0;margin:0;padding:3px 10px;border-radius:999px;background:rgba(245,246,247,.9);color:#3d4954;font-size:14px;font-weight:700;letter-spacing:.04em;white-space:nowrap;pointer-events:none;display:flex;align-items:center;gap:7px;opacity:0;transition:opacity .6s ease}
-.tag.on{opacity:1}
-.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#3e5568}
-.tag.r::before{background:#c0662c}
+/* 兩手短句：平常不出現，兩手靠近、點流進 logo 那一刻才淡入，分開後淡出；顏色跟各自那隻手一致（左霧藍、右暖橘） */
+.tag{position:absolute;z-index:3;left:0;top:0;margin:0;padding:3px 10px;border-radius:999px;background:rgba(245,246,247,.9);color:#3e5568;font-size:14px;font-weight:700;letter-spacing:.04em;white-space:nowrap;pointer-events:none;display:flex;align-items:center;gap:7px;opacity:0;transform:translateY(4px);transition:opacity .8s ease,transform .8s ease}
+.tag.on{opacity:1;transform:none;transition-duration:.45s}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.r{color:#c0662c}
 @media (max-width:760px){.tag{font-size:12.5px;padding:2px 8px}}
 </style>
-<p class="tag" id="tagL">缺人的企業</p>
-<p class="tag r" id="tagR">找工作的人</p>
+<p class="tag" id="tagL" aria-hidden="true">交期在等</p>
+<p class="tag r" id="tagR" aria-hidden="true">工作在等</p>
 <div class="facts">
   <div><b data-stat="dispatch" data-n="3000">3,000+</b><span>每月派遣人次</span></div>
   <div><b data-stat="recruit" data-n="1500">1,500+</b><span>每月招募人數</span></div>
@@ -362,7 +363,7 @@ function layout(){
   }}
 }
 
-// 標籤放在兩隻手臂上方；手機上貼齊畫面兩側，不碰到 logo
+// 短句放在兩隻手臂上方；手機上貼齊畫面兩側，不碰到 logo
 function placeTags(b,cy){
   const L=document.getElementById('tagL'),Rt=document.getElementById('tagR');
   const lr=markEl.offsetWidth/2,lx=meet.offsetLeft,top=cy-.159*IH*b.k-(b.portrait?34:40);
@@ -370,7 +371,6 @@ function placeTags(b,cy){
   let xl=tipL*.42-L.offsetWidth/2,xr=W-(W-tipR)*.42-Rt.offsetWidth/2;
   xl=Math.max(12,Math.min(xl,tipL-L.offsetWidth-8));xr=Math.min(W-12-Rt.offsetWidth,Math.max(xr,tipR+8));
   L.style.left=xl+'px';Rt.style.left=xr+'px';L.style.top=Rt.style.top=top+'px';
-  if(tiles){L.classList.add('on');Rt.classList.add('on')}
 }
 
 // logo 用自己一組較細的點陣（約手部點距的 0.6 倍），小尺寸也看得出跑者和公事包
@@ -475,6 +475,13 @@ function render(T){
     // logo 點陣：橘、深色兩組，帶一點閃爍和掃描錯位
     const flowI=logoZ?Math.max(smooth(.55,.95,nearV)*(1-teaseR),conn,flash,teaseA):0;
     const pulse=.94+.06*Math.sin(2*Math.PI*t/5)+.3*conn+.22*flowI*(.5+.5*Math.sin(t*5));
+    // 點流進 logo 的那一刻，兩側短句才淡入；分開後淡出（上下門檻不同，避免在邊界閃爍）
+    // 平常的呼吸只在最靠近那一段才算（不然短句會掛太久，像常駐）；擋下捲動、閒置提示、游標靠近照常觸發
+    const sayI=Math.max(smooth(.9,.98,nearV)*(1-teaseR),conn,flash,teaseA);
+    // 低於門檻要持續0.6秒才淡出：呼吸靠近和閒置提示接得很近時連成一次，不會熄了又馬上亮
+    if(sayI>.5){sayLow=0;if(!sayOn)setSay(true)}
+    else if(sayOn&&sayI<.25){if(!sayLow)sayLow=performance.now();else if(performance.now()-sayLow>600){sayLow=0;setSay(false)}}
+    else sayLow=0;
     if(flowI>.02){
       // 兩手靠近時，各自顏色的一串點從指尖後方沿手指流進 logo 外圈，越接近越小
       for(let n2=0;n2<2;n2++){
@@ -516,6 +523,8 @@ function render(T){
     ctx.globalAlpha=Math.min(1,conn*1.2+flash);ctx.fill();ctx.globalAlpha=1;
   }
 }
+let sayOn=false,sayLow=0;const tagEls=[document.getElementById('tagL'),document.getElementById('tagR')];
+function setSay(on){sayOn=on;tagEls.forEach(e=>e.classList.toggle('on',on))}
 window.__render=render;window.__relayout=()=>{if(W)layout()};
 const ctaBox=document.querySelector('.cta');
 
