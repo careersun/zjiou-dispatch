@@ -11,6 +11,7 @@
 /* VOICE: 直接說出老闆和 HR 缺人的那一刻，不喊口號
    IDEA: 兩隻手伸向日玖的 logo＝工廠與人才在這裡接上
    PICTURE: 即時運算的點陣雙手，游標靠近點會散開；滑到 logo 或 CTA，兩手指尖壓上 logo、logo 亮起並浮出一圈細點
+   HANDS: 左手＝缺人的企業（霧藍點）、右手＝找工作的人（暖橘點），各有標籤；只留指尖相對那組；靠近時兩邊的點從指尖流進 logo
    COLOUR and TYPE: 白 × 霧藍灰 × 橘；Inter + Noto Sans TC（大標 900）
    LAYOUT: 大標、內文、CTA 整組置中在上方；logo 放在文字與數字列之間的正中央，雙手從兩側伸向它 */
 :root{--edge:max(22px,calc((100vw - 1180px)/2));color-scheme:light;--bg:#f5f6f7;--ink:#1e2a35;--mute:#8d99a5;--sub:#67737f;--org:#f47a2a}
@@ -116,11 +117,21 @@ h1 .b{color:var(--ink);padding-left:.12em}
   .copy{top:88px}
   h1{font-size:14vw}
   .copy p{max-width:21em;font-size:14.5px}
-  .mark{width:min(200px,50vw)}
+  .mark{width:min(128px,33vw)}
   .facts{gap:44px}
   .facts span{font-size:12px}
 }
 </style>
+<style>
+/* 兩手標籤：左＝企業（霧藍點）、右＝人才（暖橘點），顏色跟各自那隻手一致 */
+.tag{position:absolute;z-index:3;left:0;top:0;margin:0;padding:3px 10px;border-radius:999px;background:rgba(245,246,247,.9);color:#3d4954;font-size:14px;font-weight:700;letter-spacing:.04em;white-space:nowrap;pointer-events:none;display:flex;align-items:center;gap:7px;opacity:0;transition:opacity .6s ease}
+.tag.on{opacity:1}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#3e5568}
+.tag.r::before{background:#c0662c}
+@media (max-width:760px){.tag{font-size:12.5px;padding:2px 8px}}
+</style>
+<p class="tag" id="tagL">缺人的企業</p>
+<p class="tag r" id="tagR">找工作的人</p>
 <div class="facts">
   <div><b data-stat="dispatch" data-n="3000">3,000+</b><span>每月派遣人次</span></div>
   <div><b data-stat="recruit" data-n="1500">1,500+</b><span>每月招募人數</span></div>
@@ -270,7 +281,11 @@ const ptr={x:-1e4,y:-1e4,in:false},ps={x:-1e4,y:-1e4};let pa=0,conn=0,overMark=f
 let kickT=-1e9,teaseT=-1e9,teaseA=0,teaseR=0,teaseJ=0,flash=0;
 let zones=[],quietMask=null,logoImg=null,logoData=null,logoZ=null,cyFix=null;
 const ORG='#e37728',LOGO_INK='#1e2a35';
-const DOT='#2c3a47',LOOP=20,LEVELS=[0,.26,.52,.78,1];
+// 兩手不同色調：左手企業偏霧藍、右手人才偏暖橘（比 logo 的橘深一點，不搶 logo）
+const INK_L='#3e5568',INK_R='#c0662c';
+// 點從指尖流進 logo 要用的指尖位置；nearV＝兩手靠近的程度
+let tipPos=[{x:0,y:0},{x:0,y:0}],nearV=0;
+const LOOP=20,LEVELS=[0,.26,.52,.78,1];
 // 來源圖 1600×900 內各手的裁切範圍 [x,y,w,h]（比例）
 const SRC={LA:[0,.03,.5,.44],RA:[.5,.03,.5,.44],LB:[0,.47,.47,.53],RB:[.515,.47,.485,.53]};
 // 各手指尖在來源圖的位置 [x,y]（比例），用來讓指尖剛好碰到中間的 logo
@@ -287,7 +302,7 @@ function resize(){
   DPR=Math.min(2,window.devicePixelRatio||1);
   W=cv.clientWidth;H=cv.clientHeight;
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-  step=Math.max(3.4,W/320);rowStep=step*1.5;
+  step=H>W?2.5:Math.max(3.4,W/320);rowStep=step*(H>W?1.35:1.5);
   cols=Math.ceil(W/step);rows=Math.ceil(H/rowStep);R=step*.46;
   fA.width=fB.width=cols;fA.height=fB.height=rows;
   seed=new Float32Array(cols*rows);
@@ -295,7 +310,9 @@ function resize(){
 }
 
 function band(){
-  const portrait=H>W,hw=W*(portrait?.9:.5),k=hw/(.47*IW);
+  const portrait=H>W;let hw=W*.5,k=hw/(.47*IW);
+  // 手機直式：把整隻手（指尖到手腕）縮進 logo 兩側的空間，不再只露出指尖
+  if(portrait){const lr=markEl?markEl.offsetWidth/2:64,side=W/2-lr*.9+4;k=side/(.325*IW);hw=.47*IW*k}
   const cy=cyFix!=null?cyFix:H*(portrait?.645:.685);
   return {portrait,hw,cy,k};
 }
@@ -307,11 +324,17 @@ function layout(){
   const b=band(),copyBottom=copyEl.getBoundingClientRect().bottom-hb.top;
   const factsTop=document.querySelector('.facts').getBoundingClientRect().top-hb.top;
   const lift=(.25-.136)*IH*b.k; // 食指高度約在來源圖 13.6%，裁切區中心在 25%
+  // 矮的橫向螢幕（如 1280×720）：logo 縮到夾得進 CTA 和數字列之間，下方留給「點一下」小字，數字列不被壓到
+  markEl.style.width='';
+  if(!b.portrait){const room=(factsTop-36-copyBottom-42)/2;if(markEl.offsetWidth/2>room&&room>60)markEl.style.width=Math.round(room*2)+'px'}
   const lr0=markEl.offsetWidth/2,gap=b.portrait?44:42;
   let fy=b.portrait?copyBottom+gap+lr0:Math.max(copyBottom+gap+lr0,(copyBottom+factsTop)/2),cy=fy+lift;
   // 手臂上緣不能壓到文字
   const need=copyBottom+(b.portrait?20:28);
   if(cy-165*b.k<need){cy=need+165*b.k;fy=cy-lift}
+  // 手臂上方的標籤也不能壓到 CTA
+  const tagTop=cy-.159*IH*b.k-(b.portrait?34:40);
+  if(tagTop<copyBottom+10){cy+=copyBottom+10-tagTop;fy=cy-lift}
   cyFix=cy;
   meet.style.top=fy+'px';
   // 手機直式：數字列直接接在雙手下方，hero 高度跟著內容收，不留一大段空白
@@ -322,6 +345,7 @@ function layout(){
     const h=Math.round(Math.min(window.innerHeight,ft+factsEl.offsetHeight+34));
     if(Math.abs(hero.offsetHeight-h)>1)hero.style.height=h+'px';
   }else{factsEl.style.top='';factsEl.style.bottom='';hero.style.height=''}
+  placeTags(b,cy);
   const mr=markEl.getBoundingClientRect();
   logoZ={x:mr.left-hb.left+mr.width/2,y:mr.top-hb.top+mr.height/2,r:mr.width/2};
   sampleLogo();
@@ -336,6 +360,17 @@ function layout(){
     for(const z of zones){q*=smooth(.85,1.25,Math.hypot((x-z.x)/z.rx,(y-z.y)/z.ry));if(!q)break}
     quietMask[j*cols+i]=q;
   }}
+}
+
+// 標籤放在兩隻手臂上方；手機上貼齊畫面兩側，不碰到 logo
+function placeTags(b,cy){
+  const L=document.getElementById('tagL'),Rt=document.getElementById('tagR');
+  const lr=markEl.offsetWidth/2,lx=meet.offsetLeft,top=cy-.159*IH*b.k-(b.portrait?34:40);
+  const tipL=lx-lr*.9,tipR=lx+lr*.9;
+  let xl=tipL*.42-L.offsetWidth/2,xr=W-(W-tipR)*.42-Rt.offsetWidth/2;
+  xl=Math.max(12,Math.min(xl,tipL-L.offsetWidth-8));xr=Math.min(W-12-Rt.offsetWidth,Math.max(xr,tipR+8));
+  L.style.left=xl+'px';Rt.style.left=xr+'px';L.style.top=Rt.style.top=top+'px';
+  if(tiles){L.classList.add('on');Rt.classList.add('on')}
 }
 
 // logo 用自己一組較細的點陣（約手部點距的 0.6 倍），小尺寸也看得出跑者和公事包
@@ -403,41 +438,57 @@ function drawField(g,keys,t){
     // 以指尖為支點擺動，手臂會動、指尖不會跑掉
     g.translate(tipX,tipY);g.rotate(rot);g.scale(sc,sc);g.translate(-tipX,-tipY);
     g.drawImage(tiles[key],dx,dy,dw,dh);
+    tipPos[n]={x:tipX,y:tipY};if(left)nearV=1-w;
   });
 }
 
 function render(T){
   if(!tiles||!quietMask)return;
   const t=((T%LOOP)+LOOP)%LOOP;
-  drawField(cA,['LA','RA'],t);drawField(cB,['LB','RB'],t);
-  const dA=cA.getImageData(0,0,cols,rows).data,dB=cB.getImageData(0,0,cols,rows).data;
+  // 只留指尖相對那組手勢（不再切換到另一組）
+  drawField(cA,['LA','RA'],t);
+  const dA=cA.getImageData(0,0,cols,rows).data;
   ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
-  ctx.fillStyle=DOT;ctx.beginPath();
+  const pL=new Path2D(),pR=new Path2D(),cx0=logoZ?logoZ.x:W/2;
   RR=W<760?70:110;
-  const tick=Math.floor(t*7),mL=mixAt(t,6.2,14.6,1.6),mR=mixAt(t,2.4,10.4,1.6),half=cols/2;
+  const tick=Math.floor(t*7);
   for(let j=0;j<rows;j++){
     const shift=hash(j,tick)>.965?Math.round((hash(tick,j)-.5)*8):0;
     const y=(j+.5)*rowStep;
     for(let i=0;i<cols;i++){
       const idx=j*cols+i,quiet=quietMask[idx];
       if(!quiet)continue;
-      const x=(i+.5)*step,s=seed[idx],m=i<half?mL:mR;
+      const x=(i+.5)*step,s=seed[idx];
       const si=Math.min(cols-1,Math.max(0,i-shift));
-      const lum=(s<m?dB:dA)[(j*cols+si)*4]/255;
+      const lum=dA[(j*cols+si)*4]/255;
       let v=Math.min(1,Math.max(0,(1-lum-.16)/.42));if(!v)continue;
-      if(m>.001&&m<.999){const gap=Math.abs(s-m);if(gap<.12){v*=gap/.12;if(hash(i+tick,j)<=.4)v*=.3}}
       v*=(.92+.08*Math.sin(t*3.2+s*40))*quiet;
       let lv=0;for(let q=4;q>0;q--)if(v>=LEVELS[q]-.13){lv=q;break}
       if(!lv)continue;
       const rad=lv===1?R*.38:R*LEVELS[lv];
-      const p=push(x,y,1);
-      ctx.moveTo(p[0]+rad,p[1]);ctx.arc(p[0],p[1],rad,0,6.2832);
+      const p=push(x,y,1),pp=x<cx0?pL:pR;
+      pp.moveTo(p[0]+rad,p[1]);pp.arc(p[0],p[1],rad,0,6.2832);
     }
   }
-  ctx.fill();
+  ctx.fillStyle=INK_L;ctx.fill(pL);ctx.fillStyle=INK_R;ctx.fill(pR);
   if(logoData){
     // logo 點陣：橘、深色兩組，帶一點閃爍和掃描錯位
-    const pulse=.94+.06*Math.sin(2*Math.PI*t/5)+.3*conn;
+    const flowI=logoZ?Math.max(smooth(.55,.95,nearV)*(1-teaseR),conn,flash,teaseA):0;
+    const pulse=.94+.06*Math.sin(2*Math.PI*t/5)+.3*conn+.22*flowI*(.5+.5*Math.sin(t*5));
+    if(flowI>.02){
+      // 兩手靠近時，各自顏色的一串點從指尖後方沿手指流進 logo 外圈，越接近越小
+      for(let n2=0;n2<2;n2++){
+        ctx.fillStyle=n2?INK_R:INK_L;
+        const tp=tipPos[n2],back=(H>W?Math.min(70,(W/2-logoZ.r)*.6):Math.max(70,W*.09))*(n2?1:-1),sx=tp.x+back,sy=tp.y+3;
+        const ex=logoZ.x+(n2?1:-1)*logoZ.r*.98,ey=logoZ.y,N=9;
+        for(let i=0;i<N;i++){
+          const p=fract(t*.45+i/N),x=sx+(ex-sx)*p,y=sy+(ey-sy)*p;
+          const rad=step*(.62-.22*p)*Math.pow(Math.sin(Math.PI*p),.6)*flowI;if(rad<.3)continue;
+          ctx.globalAlpha=Math.min(1,flowI*1.3);ctx.beginPath();ctx.arc(x,y,rad,0,6.2832);ctx.fill();
+        }
+      }
+      ctx.globalAlpha=1;
+    }
     const paths=[new Path2D(),new Path2D()];
     const LR=LS*.5;
     for(let n=0;n<logoData.length;n+=6){
