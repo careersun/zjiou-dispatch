@@ -1560,6 +1560,12 @@ matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches)close
 
 // ── 送到 Google Apps Script（「日玖派遣網站需求表單」，寫進「派遣人力需求」試算表的「需求」分頁）──
 // 注意：在 claude.ai artifact 裡對外 fetch 會被擋，要等網站搬到正式網域才會通
+// GA4：點 LINE 或電話也記下來（只記點了哪一種）
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href*="line.me"]');
+  if(!a||typeof gtag!=='function')return;
+  gtag('event',a.href.startsWith('tel:')?'click_phone':'click_line',{link_location:a.closest('section,footer,.sheet,nav')?.className.split(' ')[0]||''});
+});
 const ENDPOINT='https://script.google.com/macros/s/AKfycby3bKgWzAntIVCpGW2LVgBtM614dHs6kQ3SzbUMujfZhsOoXFhfxowq0bqLLD5T7H10/exec';
 async function sendToSheet(data){
   const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
@@ -1652,6 +1658,11 @@ form.addEventListener('submit',async e=>{
   goBtn.disabled=true;goBtn.firstChild.textContent='送出中…';
   try{
     await sendToSheet(data);
+    // GA4：試算表確認寫入後才記一筆名單（不送公司名、電話這類個資）
+    if(typeof gtag==='function'){
+      gtag('event','generate_lead',{form_name:'派遣需求表',work_place:data.place,headcount:data.count,start_time:val('start')});
+      // Google Ads 轉換：拿到 send_to 後加在這裡，例 gtag('event','conversion',{send_to:'AW-XXXX/XXXX'});
+    }
     say('<b>需求已經送到日玖</b>業務會用你留的電話跟你聯絡。急的話也可以直接打<a href="tel:035643252">03-5643252</a>。');
     form.reset();toggles();delete form.dataset.tried;
   }catch(err){
