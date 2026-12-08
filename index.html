@@ -958,6 +958,11 @@ const mixAt=(t,on,off,d)=>smooth(on,on+d,t)*(1-smooth(off,off+d,t));
 const fA=document.createElement('canvas');
 const cA=fA.getContext('2d',{willReadFrequently:true});
 let W,H,DPR,step,rowStep,cols,rows,R,seed,tiles=null,IW=1600,IH=900;
+// 細點陣（像分子）：點距對齊實體像素，奇數列錯開半格（蜂巢排列），點跟點之間留空隙
+// 畫法：每格只算點的大小等級，寫進小遮罩，再用四種大小的點陣花紋一次蓋上去；游標推開的點才一顆顆畫
+let SD=4,RD=5,pats=[],patTiles=[],radD=[0,0,0,0,0],j0=0,nr=0,MW=0,maskC=null,maskX=null,maskImg=null,m32=null,tmpC=null,tmpX=null,compC=null,compX=null,inkGrad=null;
+// 舊點距：只拿來算兩側短句的字級，讓版面維持原樣
+const baseStep=()=>H>W?2.2:Math.max(2.8,W/440);
 
 function resize(){
   const ratio=Math.min(2,window.devicePixelRatio||1);
@@ -965,8 +970,17 @@ function resize(){
   if(width===W&&height===H&&ratio===DPR)return false;
   DPR=ratio;W=width;H=height;
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-  step=H>W?2.2:Math.max(2.8,W/440);rowStep=step*(H>W?1.3:1.4);
-  cols=Math.ceil(W/step);rows=Math.ceil(H/rowStep);R=step*.46;
+  const want=H>W?1.6:Math.max(2.2,W/620);
+  SD=Math.max(3,Math.round(want*DPR));RD=Math.max(SD+1,Math.round(SD*1.2));
+  step=SD/DPR;rowStep=RD/DPR;
+  cols=Math.ceil(W/step)+1;rows=Math.ceil(H/rowStep)+1;R=step*.37;
+  const Rd=R*DPR;radD=[0,Math.max(.55,Rd*.38),Rd*.52,Rd*.78,Rd];
+  patTiles=[null];
+  for(let q=1;q<5;q++){
+    const c=document.createElement('canvas');c.width=SD;c.height=RD*2;const g=c.getContext('2d');g.fillStyle='#fff';
+    for(const [x,y] of [[SD/2,RD/2],[0,RD*1.5],[SD,RD*1.5]]){g.moveTo(x+radD[q],y);g.arc(x,y,radD[q],0,6.2832)}
+    g.fill();patTiles.push(c);
+  }
   fA.width=cols;fA.height=rows;
   seed=new Float32Array(cols*rows);
   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)seed[j*cols+i]=.55*hash(i,j)+.45*hash(j*3.1,7.7);
@@ -1022,7 +1036,7 @@ function layout(){
   // 文字周圍的安靜區每次排版算一次，不必每格每幀重算
   quietMask=new Float32Array(cols*rows);
   for(let j=0;j<rows;j++){const y=(j+.5)*rowStep;for(let i=0;i<cols;i++){
-    const x=(i+.5)*step;let q=1;
+    const x=(i+.5+(j&1)*.5)*step;let q=1;
     for(const z of zones){q*=smooth(.85,1.25,Math.hypot((x-z.x)/z.rx,(y-z.y)/z.ry));if(!q)break}
     quietMask[j*cols+i]=q;
   }}
@@ -1031,10 +1045,21 @@ function layout(){
     return {x:e.offsetLeft+e.offsetWidth/2,y:e.offsetTop+e.offsetHeight/2,rx:e.offsetWidth/2+28,ry:e.offsetHeight/2+14}});
   tagHole=new Float32Array(cols*rows);
   for(let j=0;j<rows;j++){const y=(j+.5)*rowStep;for(let i=0;i<cols;i++){
-    const x=(i+.5)*step;let q=1;
+    const x=(i+.5+(j&1)*.5)*step;let q=1;
     for(const z of tz)q*=smooth(.8,1.3,Math.hypot((x-z.x)/z.rx,(y-z.y)/z.ry));
     tagHole[j*cols+i]=1-q;
   }}
+  // 只在手會出現的那幾列算點（含呼吸擺動的餘裕），上方文字區整段跳過
+  {const pad=.5*IW*b.k*.04+lr0*.04+8,half=.53*IH*b.k/2;
+   let a=Math.max(0,Math.floor((cy-half-pad)/rowStep)),z=Math.min(rows,Math.ceil((cy+half+pad)/rowStep)+1);
+   a&=~1;j0=a;nr=Math.max(2,z-a);}
+  MW=2*cols+2;
+  if(!maskC){maskC=document.createElement('canvas');tmpC=document.createElement('canvas');compC=document.createElement('canvas')}
+  maskC.width=MW;maskC.height=4*nr;maskX=maskC.getContext('2d');
+  maskImg=maskX.createImageData(MW,4*nr);m32=new Uint32Array(maskImg.data.buffer);
+  tmpC.width=compC.width=cv.width;tmpC.height=compC.height=nr*RD;
+  tmpX=tmpC.getContext('2d');compX=compC.getContext('2d');
+  for(let q=1;q<5;q++)pats[q]=tmpX.createPattern(patTiles[q],'repeat');
 }
 
 // 短句放在兩隻手臂上方：字級用 logo 那組細點的點距來算（桌機約14顆、手機約11顆高），也不能超出兩側空間；
@@ -1042,7 +1067,7 @@ function layout(){
 function placeTags(b,cy,copyBottom){
   const L=document.getElementById('tagL'),Rt=document.getElementById('tagR');
   const lr=markEl.offsetWidth/2,lx=meet.offsetLeft,tipL=lx-lr*.9,tipR=lx+lr*.9;
-  const ls=Math.max(2.4,step*.6),bot=cy-.159*IH*b.k-(b.portrait?20:42);
+  const ls=Math.max(2.4,baseStep()*.6),bot=cy-.159*IH*b.k-(b.portrait?20:42);
   let fs=Math.min(b.portrait?ls*11:ls*14,(tipL-28)/4.3,(W-tipR-28)/4.3,bot-copyBottom-12);
   fs=Math.max(14,Math.round(fs));
   L.style.fontSize=Rt.style.fontSize=fs+'px';
@@ -1056,13 +1081,14 @@ function placeTags(b,cy,copyBottom){
 let LS=3;
 function sampleLogo(){
   if(!logoImg||!logoZ||!step)return;
-  LS=Math.max(2.4,step*.6);
+  // logo 點距也對齊實體像素（至少3像素），避免細點糊成格子紋
+  LS=Math.max(3,Math.round(step*.62*DPR))/DPR;
   const n=Math.ceil(logoZ.r*2/LS);
   const c=document.createElement('canvas');c.width=c.height=n;
   const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';
   g.drawImage(logoImg,0,0,n,n);
   const px=g.getImageData(0,0,n,n).data,cells=[];
-  const x0=logoZ.x-n*LS/2,y0=logoZ.y-n*LS/2;
+  const x0=Math.round((logoZ.x-n*LS/2)*DPR)/DPR,y0=Math.round((logoZ.y-n*LS/2)*DPR)/DPR;
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){
     const k=(j*n+i)*4,a=px[k+3]/255;if(a<.02)continue;
     const r=px[k],gg=px[k+1],b=px[k+2],v=a*(1-Math.min(r,gg,b)/255);
@@ -1126,29 +1152,54 @@ function render(T){
   lastT=T;const t=((T%LOOP)+LOOP)%LOOP;
   // 只留指尖相對那組手勢（不再切換到另一組）
   drawField(cA,['LA','RA'],t);
-  const dA=cA.getImageData(0,0,cols,rows).data;
+  const dA=cA.getImageData(0,j0,cols,nr).data;
   ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
   const pL=new Path2D(),pR=new Path2D(),cx0=logoZ?logoZ.x:W/2;
   RR=W<760?70:110;
-  const tick=Math.floor(t*7);
-  for(let j=0;j<rows;j++){
+  const tick=Math.floor(t*7),near=pa>=.002,RR2=RR*RR,said=sayA>.002&&tagHole;
+  m32.fill(0);
+  const OP=0xFF000000,LAY=nr*MW;
+  for(let jj=0;jj<nr;jj++){
+    const j=j0+jj,odd=j&1;
     const shift=hash(j,0)>.985?Math.round((hash(0,j)-.5)*2):0;
-    const y=(j+.5)*rowStep;
+    const y=(j+.5)*rowStep,rowBase=jj*MW+odd,dRow=jj*cols;
+    const yNear=near&&Math.abs(y-ps.y)<RR;
     for(let i=0;i<cols;i++){
-      const idx=j*cols+i,quiet=quietMask[idx]*(sayA>.002&&tagHole?1-sayA*tagHole[idx]:1);
+      const idx=j*cols+i,quiet=quietMask[idx]*(said?1-sayA*tagHole[idx]:1);
       if(!quiet)continue;
-      const x=(i+.5)*step,s=seed[idx];
-      const si=Math.min(cols-1,Math.max(0,i-shift));
-      const lum=dA[(j*cols+si)*4]/255;
-      let v=Math.min(1,Math.max(0,(1-lum-.16)/.42));if(!v)continue;
-      v*=(.92+.08*Math.sin(t*3.2+s*40))*quiet;
+      const si=i-shift<0?0:i-shift>=cols?cols-1:i-shift;
+      const lum=dA[(dRow+si)*4]/255;
+      let v=(1-lum-.16)/.4;if(v<=0)continue;if(v>1)v=1;
+      v*=(.92+.08*Math.sin(t*3.2+seed[idx]*40))*quiet;
       let lv=0;for(let q=4;q>0;q--)if(v>=LEVELS[q]-.13){lv=q;break}
       if(!lv)continue;
-      const rad=lv===1?R*.38:R*LEVELS[lv];
-      const p=push(x,y,1),pp=x<cx0?pL:pR;
-      pp.moveTo(p[0]+rad,p[1]);pp.arc(p[0],p[1],rad,0,6.2832);
+      if(yNear){
+        const x=(i+.5+odd*.5)*step,dx=x-ps.x,dy=y-ps.y;
+        if(dx*dx+dy*dy<RR2){
+          const rad=radD[lv]/DPR,p=push(x,y,1),pp=x<cx0?pL:pR;
+          pp.moveTo(p[0]+rad,p[1]);pp.arc(p[0],p[1],rad,0,6.2832);continue;
+        }
+      }
+      const k=(lv-1)*LAY+rowBase+2*i;m32[k]=OP;m32[k+1]=OP;
     }
   }
+  maskX.putImageData(maskImg,0,0);
+  const cw=compC.width,ch=compC.height;
+  compX.setTransform(1,0,0,1,0,0);compX.globalCompositeOperation='source-over';compX.clearRect(0,0,cw,ch);
+  tmpX.imageSmoothingEnabled=false;
+  for(let q=1;q<5;q++){
+    tmpX.globalCompositeOperation='copy';
+    tmpX.drawImage(maskC,0,(q-1)*nr,MW,nr,0,0,MW*SD/2,nr*RD);
+    tmpX.globalCompositeOperation='source-in';tmpX.fillStyle=pats[q];tmpX.fillRect(0,0,cw,ch);
+    compX.drawImage(tmpC,0,0);
+  }
+  // 左手霧藍、右手暖橘：以 logo 中線為界一次上色
+  const sx=Math.round(cx0*DPR);
+  compX.globalCompositeOperation='source-in';
+  if(!inkGrad||inkGrad.x!==sx){const g=compX.createLinearGradient(sx-.5,0,sx+.5,0);g.addColorStop(0,INK_L);g.addColorStop(.5,INK_L);g.addColorStop(.5,INK_R);g.addColorStop(1,INK_R);inkGrad={x:sx,g}}
+  compX.fillStyle=inkGrad.g;compX.fillRect(0,0,cw,ch);
+  compX.globalCompositeOperation='source-over';
+  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(compC,0,j0*RD);ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.fillStyle=INK_L;ctx.fill(pL);ctx.fillStyle=INK_R;ctx.fill(pR);
   if(logoData){
     // logo 點陣：橘、深色兩組，帶一點閃爍和掃描錯位
@@ -1162,7 +1213,7 @@ function render(T){
     else sayLow=0;
     const gs=1+.03*glow,gx=logoZ.x,gy=logoZ.y;
     const paths=[new Path2D(),new Path2D()];
-    const LR=LS*.5;
+    const LR=LS*(DPR<1.5?.47:.42);
     for(let n=0;n<logoData.length;n+=6){
       const o=logoData[n+3],s=logoData[n+4],j=logoData[n+5];
       const shift=hold<.5&&hash(j,tick)>.975?(hash(tick,j)-.5)*4*LS:0;
