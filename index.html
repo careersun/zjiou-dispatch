@@ -925,7 +925,7 @@ const cv=document.getElementById('dots'),ctx=cv.getContext('2d'),hero=cv.parentE
 const ptr={x:-1e4,y:-1e4,in:false},ps={x:-1e4,y:-1e4};let pa=0,conn=0,overMark=false,overCta=false,tilt=0;
 // 回饋動畫：kickT＝擋下捲動的時間點，teaseT＝閒置提示開始的時間點；teaseA/teaseR/teaseJ＝提示時手往前、往後、微抖的量
 let kickTap=0,kickT=-1e9,teaseT=-1e9,teaseA=0,teaseR=0,teaseJ=0,flash=0;
-let zones=[],quietMask=null,logoImg=null,logoData=null,logoZ=null,cyFix=null;
+let zones=[],quietMask=null,tagHole=null,sayA=0,logoImg=null,logoData=null,logoZ=null,cyFix=null;
 const ORG='#e37728',LOGO_INK='#1e2a35';
 // 兩手不同色調：左手企業偏霧藍、右手人才偏暖橘（比 logo 的橘深一點，不搶 logo）
 const INK_L='#3e5568',INK_R='#c0662c';
@@ -1025,6 +1025,15 @@ function layout(){
     const x=(i+.5)*step;let q=1;
     for(const z of zones){q*=smooth(.85,1.25,Math.hypot((x-z.x)/z.rx,(y-z.y)/z.ry));if(!q)break}
     quietMask[j*cols+i]=q;
+  }}
+  // 兩側短句的位置：短句亮起時，這一圈的點會縮小讓開，字浮在手臂上也看得清楚
+  const tz=['tagL','tagR'].map(id=>{const e=document.getElementById(id);
+    return {x:e.offsetLeft+e.offsetWidth/2,y:e.offsetTop+e.offsetHeight/2,rx:e.offsetWidth/2+28,ry:e.offsetHeight/2+14}});
+  tagHole=new Float32Array(cols*rows);
+  for(let j=0;j<rows;j++){const y=(j+.5)*rowStep;for(let i=0;i<cols;i++){
+    const x=(i+.5)*step;let q=1;
+    for(const z of tz)q*=smooth(.8,1.3,Math.hypot((x-z.x)/z.rx,(y-z.y)/z.ry));
+    tagHole[j*cols+i]=1-q;
   }}
 }
 
@@ -1126,7 +1135,7 @@ function render(T){
     const shift=hash(j,0)>.985?Math.round((hash(0,j)-.5)*2):0;
     const y=(j+.5)*rowStep;
     for(let i=0;i<cols;i++){
-      const idx=j*cols+i,quiet=quietMask[idx];
+      const idx=j*cols+i,quiet=quietMask[idx]*(sayA>.002&&tagHole?1-sayA*tagHole[idx]:1);
       if(!quiet)continue;
       const x=(i+.5)*step,s=seed[idx];
       const si=Math.min(cols-1,Math.max(0,i-shift));
@@ -1207,6 +1216,7 @@ function loop(now){
     const e=ease(16,dt);ps.x+=(ptr.x-ps.x)*e;ps.y+=(ptr.y-ps.y)*e;
   }
   pa+=((ptr.in?1:0)-pa)*ease(ptr.in?9:4,dt);
+  sayA+=((sayOn?1:0)-sayA)*ease(sayOn?5:3,dt);
   {const tt=ptr.in&&H?Math.max(-.5,Math.min(.5,(ps.y-band().cy)/H)):0;tilt+=(tt-tilt)*ease(2.5,dt)}
   // 靠近 logo 時逐步接上；停在 logo 或 CTA 上就完全接上
   let target=0;
