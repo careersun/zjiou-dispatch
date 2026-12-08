@@ -1506,7 +1506,14 @@ function goTo(id){
   const el=document.getElementById(id);if(!el)return;
   unlock();
   const inner=el.querySelector('.wrap')||el;
-  const top=Math.max(el.getBoundingClientRect().top+window.scrollY,inner.getBoundingClientRect().top+window.scrollY-32);
+  const Y=e=>e.getBoundingClientRect().top+window.scrollY;
+  let top=Math.max(Y(el),Y(inner)-32);
+  // 需求表：螢幕不夠高時再往下捲，讓「送出需求」整顆露在畫面底部，最多捲到第一個欄位名稱還留在頂端
+  const go=el.querySelector('.go'),first=el.querySelector('.card label');
+  if(go&&first&&window.innerWidth>960){
+    const fit=go.getBoundingClientRect().bottom+window.scrollY+16-window.innerHeight;
+    top=Math.max(top,Math.min(fit,Y(first)-14));
+  }
   window.scrollTo({top,behavior:still?'auto':'smooth'});
   const h=el.querySelector('h2');if(h)h.focus({preventScroll:true});
 }
