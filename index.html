@@ -1022,7 +1022,7 @@ function layout(){
 function placeTags(b,cy,copyBottom){
   const L=document.getElementById('tagL'),Rt=document.getElementById('tagR');
   const lr=markEl.offsetWidth/2,lx=meet.offsetLeft,tipL=lx-lr*.9,tipR=lx+lr*.9;
-  const ls=Math.max(2.4,step*.6),bot=cy-.159*IH*b.k-(b.portrait?14:34);
+  const ls=Math.max(2.4,step*.6),bot=cy-.159*IH*b.k-(b.portrait?20:42);
   let fs=Math.min(b.portrait?ls*11:ls*14,(tipL-28)/4.3,(W-tipR-28)/4.3,bot-copyBottom-12);
   fs=Math.max(14,Math.round(fs));
   L.style.fontSize=Rt.style.fontSize=fs+'px';
@@ -1030,11 +1030,7 @@ function placeTags(b,cy,copyBottom){
   let xl=tipL*.42-L.offsetWidth/2,xr=W-(W-tipR)*.42-Rt.offsetWidth/2;
   xl=Math.max(12,Math.min(xl,tipL-L.offsetWidth-8));xr=Math.min(W-12-Rt.offsetWidth,Math.max(xr,tipR+8));
   L.style.left=xl+'px';Rt.style.left=xr+'px';L.style.top=Rt.style.top=top+'px';
-  // 字框（多留一點邊）：短句出現時，框裡的手部點讓開，字不會跟手臂的點糊在一起
-  const pad=ls*1.5;
-  tagBox=[[xl-pad,top-pad,xl+L.offsetWidth+pad,top+fs+pad],[xr-pad,top-pad,xr+Rt.offsetWidth+pad,top+fs+pad]];
 }
-let tagBox=null,tagFade=0;
 
 // logo 用自己一組較細的點陣（約手部點距的 0.6 倍），小尺寸也看得出跑者和公事包
 let LS=3;
@@ -1122,7 +1118,7 @@ function render(T){
   ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
   const pL=new Path2D(),pR=new Path2D(),cx0=logoZ?logoZ.x:W/2;
   RR=W<760?70:110;
-  const tick=Math.floor(t*7),carve=tagBox&&tagFade>.01?tagFade:0;
+  const tick=Math.floor(t*7);
   for(let j=0;j<rows;j++){
     const shift=hash(j,0)>.985?Math.round((hash(0,j)-.5)*2):0;
     const y=(j+.5)*rowStep;
@@ -1134,7 +1130,6 @@ function render(T){
       const lum=dA[(j*cols+si)*4]/255;
       let v=Math.min(1,Math.max(0,(1-lum-.16)/.42));if(!v)continue;
       v*=(.92+.08*Math.sin(t*3.2+s*40))*quiet;
-      if(carve){const bx=tagBox[x<cx0?0:1];if(y>bx[1]&&y<bx[3]&&x>bx[0]&&x<bx[2])v*=1-carve}
       let lv=0;for(let q=4;q>0;q--)if(v>=LEVELS[q]-.13){lv=q;break}
       if(!lv)continue;
       const rad=lv===1?R*.38:R*LEVELS[lv];
@@ -1243,7 +1238,6 @@ function loop(now){
     teaseA=smooth(.24,.46,p)*(1-smooth(.74,1,p));
     teaseJ=Math.sin(now/38)*(logoZ?logoZ.r:0)*.012*smooth(.4,.5,p)*(1-smooth(.66,.74,p));
   }else teaseA=teaseR=teaseJ=0;
-  tagFade+=((sayOn?1:0)-tagFade)*ease(sayOn?7:3,dt);
   conn+=(target-conn)*ease(target>conn?(kick?9:5.5):3.2,dt);
   // 回饋動畫造成的接上不算「接上」，CTA 只閃一次不持續發亮
   hero.classList.toggle('linked',hand>.6||(conn>.6&&!kick));
