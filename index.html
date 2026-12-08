@@ -965,7 +965,7 @@ function resize(){
   if(width===W&&height===H&&ratio===DPR)return false;
   DPR=ratio;W=width;H=height;
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-  step=H>W?2.5:Math.max(3.4,W/320);rowStep=step*(H>W?1.35:1.5);
+  step=H>W?2.2:Math.max(2.8,W/440);rowStep=step*(H>W?1.3:1.4);
   cols=Math.ceil(W/step);rows=Math.ceil(H/rowStep);R=step*.46;
   fA.width=cols;fA.height=rows;
   seed=new Float32Array(cols*rows);
