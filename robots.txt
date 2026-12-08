@@ -1,0 +1,5 @@
+# 換到 zjiou 網域後才會生效（robots.txt 只認網域根目錄）
+User-agent: *
+Allow: /
+
+Sitemap: https://job365hire.com.tw/zjiou-dispatch/sitemap.xml
