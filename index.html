@@ -1550,12 +1550,15 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen())closeMenu(
 // 轉成橫向或視窗拉寬超過手機版，選單自動收起
 matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches)closeMenu(false)});
 
-// ── 之後接 Google Apps Script：把網頁應用程式網址填進 ENDPOINT 即可 ──
+// ── 送到 Google Apps Script（「日玖派遣網站需求表單」，寫進「派遣人力需求」試算表的「需求」分頁）──
 // 注意：在 claude.ai artifact 裡對外 fetch 會被擋，要等網站搬到正式網域才會通
-const ENDPOINT='';
+const ENDPOINT='https://script.google.com/macros/s/AKfycby3bKgWzAntIVCpGW2LVgBtM614dHs6kQ3SzbUMujfZhsOoXFhfxowq0bqLLD5T7H10/exec';
 async function sendToSheet(data){
   const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
   if(!r.ok)throw new Error('HTTP '+r.status);
+  // Apps Script 回 {ok:true} 才算寫進試算表
+  const j=await r.json().catch(()=>null);
+  if(!j||!j.ok)throw new Error((j&&j.error)||'bad response');
   return true;
 }
 
