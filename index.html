@@ -543,7 +543,8 @@ h1 .b{color:var(--ink);padding-left:.12em}
 .nums b{font-family:Inter,"Noto Sans TC",sans-serif;font-weight:600;font-size:clamp(28px,2.6vw,38px);line-height:1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 .nums b em{font-style:normal;font-family:"Noto Sans TC",sans-serif;font-size:.5em;font-weight:700;letter-spacing:0;margin-left:2px;color:var(--sub)}
 .nums span{color:#7f8b96;font-size:14px;font-weight:500}
-.nums .talk{background:var(--ink);border-color:var(--ink);color:#fff;justify-content:space-between}
+/* 聯絡格橫跨兩欄：5格在3欄（桌機）和2欄（平板、手機）都剛好排滿 */
+.nums .talk{grid-column:span 2;background:var(--ink);border-color:var(--ink);color:#fff;justify-content:space-between}
 .nums .talk span{color:#aab6c1}
 .nums .talk a{display:block;color:#fff;text-decoration:none;font-family:Inter,sans-serif;font-weight:600;font-size:clamp(22px,1.9vw,26px);letter-spacing:-.01em}
 .nums .talk a:hover{color:#ffb27a}
