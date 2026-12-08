@@ -313,7 +313,7 @@
 /* VOICE: 直接說出老闆和 HR 缺人的那一刻，不喊口號
    IDEA: 兩隻手伸向日玖的 logo＝工廠與人才在這裡接上
    PICTURE: 即時運算的點陣雙手，游標靠近點會散開；滑到 logo 或 CTA，兩手指尖壓上 logo、logo 亮起並浮出一圈細點
-   HANDS: 左手＝缺人的企業（霧藍點）、右手＝找工作的人（暖橘點）；只留指尖相對那組；靠近時兩邊的點從指尖流進 logo，那一刻各自手臂上方浮起一批點、聚成「交期在等」「工作在等」，分開後點散開落回手臂
+   HANDS: 左手＝缺人的企業（霧藍點）、右手＝找工作的人（暖橘點）；只留指尖相對那組；靠近時兩邊的點從指尖流進 logo，那一刻各自手臂上緣先亮起一顆小點，「交期在等」「工作在等」再從手臂往上升、由模糊變清楚，分開後沉回手臂淡掉
    COLOUR and TYPE: 白 × 霧藍灰 × 橘；Inter + Noto Sans TC（大標 900）
    LAYOUT: 大標、內文、CTA 整組置中在上方；logo 放在文字與數字列之間的正中央，雙手從兩側伸向它 */
 :root{--edge:max(22px,calc((100vw - 1180px)/2));color-scheme:light;--bg:#f5f6f7;--ink:#1e2a35;--mute:#8d99a5;--sub:#67737f;--org:#f47a2a}
@@ -421,7 +421,9 @@ h1 .b{color:var(--ink);padding-left:.12em}
 .hint.on{opacity:1;transform:translate(-50%,0)}
 /* Circular ripple centered independently of the CTA label width. */
 .cta{position:relative;isolation:isolate}
-.ripple{position:absolute;left:50%;top:50%;width:clamp(220px,28vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:-1}
+.ripple{position:absolute;left:50%;top:50%;width:clamp(220px,28vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:-1;
+  /* 往下擴散到 logo 上緣之前淡掉，不蓋到 logo 的點陣；--mt/--mb 由 JS 依 logo 位置設定 */
+  -webkit-mask:linear-gradient(#000 var(--mt,100%),transparent var(--mb,100%));mask:linear-gradient(#000 var(--mt,100%),transparent var(--mb,100%))}
 .ripple i{position:absolute;inset:0;border-radius:50%;opacity:0;filter:blur(.7px);--k:1;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,calc(.9*var(--k))),0 0 3px 1px rgba(98,112,124,calc(.23*var(--k)))}
 .ripple i:nth-child(2){--k:.63}
@@ -477,16 +479,11 @@ h1 .b{color:var(--ink);padding-left:.12em}
 }
 </style>
 <style>
-/* 兩手短句：平常不出現，兩手靠近、點流進 logo 那一刻才淡入，分開後淡出；顏色跟各自那隻手一致（左霧藍、右暖橘） */
-.tag{position:absolute;z-index:3;left:0;top:0;margin:0;padding:3px 10px;border-radius:999px;background:rgba(245,246,247,.9);color:#3e5568;font-size:14px;font-weight:700;letter-spacing:.04em;white-space:nowrap;pointer-events:none;display:flex;align-items:center;gap:7px;opacity:0;transform:translateY(4px);transition:opacity .8s ease,transform .8s ease}
-.tag.on{opacity:1;transform:none;transition-duration:.45s}
-.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+/* 兩手短句：粗體大字、沒有底框，當成版面的一部分；字級由 JS 依兩側空間算（約 logo 細點12～14顆高），字的下緣貼著手臂上緣
+   出現：字從手臂往上升、由模糊變清楚；分開後沉回手臂淡掉。左霧藍、右暖橘 */
+.tag{position:absolute;z-index:3;left:0;top:0;margin:0;color:#3e5568;font-family:"Noto Sans TC",sans-serif;font-size:32px;font-weight:900;letter-spacing:.06em;line-height:1;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(14px);filter:blur(5px);transition:opacity .55s ease,transform .7s cubic-bezier(.5,0,.7,.4),filter .55s ease}
 .tag.r{color:#c0662c}
-@media (max-width:760px){.tag{font-size:12.5px;padding:2px 8px}}
-/* 點陣模式：短句改由 canvas 的點聚成字，這裡的 HTML 字只當位置和字型的依據；手機在點聚好之後才把同位置的字淡入疊上去，桌機不顯示 */
-.tag.dotted{display:block;padding:0;background:none;border-radius:0;line-height:1;font-weight:900;letter-spacing:.06em;transform:none;transition:opacity .2s ease}
-.tag.dotted::before{display:none}
-.tag.dotted.on{transition-duration:.35s}
+.tag.on{opacity:1;transform:none;filter:none;transition:opacity .4s ease,transform .6s cubic-bezier(.2,.8,.2,1),filter .5s ease}
 </style>
 <p class="tag" id="tagL">交期在等</p>
 <p class="tag r" id="tagR">工作在等</p>
@@ -961,7 +958,7 @@ function resize(){
   step=H>W?2.5:Math.max(3.4,W/320);rowStep=step*(H>W?1.35:1.5);
   cols=Math.ceil(W/step);rows=Math.ceil(H/rowStep);R=step*.46;
   fA.width=cols;fA.height=rows;
-  seed=new Float32Array(cols*rows);colTop=new Float32Array(cols);
+  seed=new Float32Array(cols*rows);
   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)seed[j*cols+i]=.55*hash(i,j)+.45*hash(j*3.1,7.7);
   return true;
 }
@@ -1007,7 +1004,6 @@ function layout(){
   const mr=markEl.getBoundingClientRect();
   logoZ={x:mr.left-hb.left+mr.width/2,y:mr.top-hb.top+mr.height/2,r:mr.width/2};
   sampleLogo();
-  sampleSay();
   zones=[...document.querySelectorAll('.copy h1 span,.copy p,.cta a,.facts div')].map(e=>{
     const r=e.getBoundingClientRect();
     return {x:r.left-hb.left+r.width/2,y:r.top-hb.top+r.height/2,rx:r.width/2+16,ry:r.height/2+10};
@@ -1021,26 +1017,24 @@ function layout(){
   }}
 }
 
-// 短句放在兩隻手臂上方；手機上貼齊畫面兩側，不碰到 logo
-// 點陣字：字級用 logo 那組細點（LS）來算，約 12 點高才讀得出筆畫；字的下緣對齊原本標籤的下緣，往上長，但不能碰到 CTA
-const dotSay=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let sayFs=0,sayCeil=0,sayArmY=0;
+// 短句放在兩隻手臂上方：字級用 logo 那組細點的點距來算（桌機約14顆、手機約11顆高），也不能超出兩側空間；
+// 字的下緣貼著手臂上緣往上長，但不能碰到 CTA；手機上貼齊畫面兩側，不碰到 logo
 function placeTags(b,cy,copyBottom){
   const L=document.getElementById('tagL'),Rt=document.getElementById('tagR');
-  const lr=markEl.offsetWidth/2,lx=meet.offsetLeft;let top=cy-.159*IH*b.k-(b.portrait?34:40);
-  const tipL=lx-lr*.9,tipR=lx+lr*.9;
-  if(dotSay){
-    const ls=Math.max(2.4,step*.6),bot=top+(b.portrait?20:6);
-    let fs=Math.min(b.portrait?ls*11:ls*14,(tipL-28)/4.3,(W-tipR-28)/4.3,bot-copyBottom-12);
-    fs=Math.max(14,Math.round(fs));sayFs=fs;
-    L.classList.add('dotted');Rt.classList.add('dotted');
-    L.style.fontSize=Rt.style.fontSize=fs+'px';
-    top=bot-fs;sayCeil=copyBottom+8;sayArmY=cy-.159*IH*b.k;
-  }
+  const lr=markEl.offsetWidth/2,lx=meet.offsetLeft,tipL=lx-lr*.9,tipR=lx+lr*.9;
+  const ls=Math.max(2.4,step*.6),bot=cy-.159*IH*b.k-(b.portrait?14:34);
+  let fs=Math.min(b.portrait?ls*11:ls*14,(tipL-28)/4.3,(W-tipR-28)/4.3,bot-copyBottom-12);
+  fs=Math.max(14,Math.round(fs));
+  L.style.fontSize=Rt.style.fontSize=fs+'px';
+  const top=bot-fs;
   let xl=tipL*.42-L.offsetWidth/2,xr=W-(W-tipR)*.42-Rt.offsetWidth/2;
   xl=Math.max(12,Math.min(xl,tipL-L.offsetWidth-8));xr=Math.min(W-12-Rt.offsetWidth,Math.max(xr,tipR+8));
   L.style.left=xl+'px';Rt.style.left=xr+'px';L.style.top=Rt.style.top=top+'px';
+  // 字框（多留一點邊）：短句出現時，框裡的手部點讓開，字不會跟手臂的點糊在一起
+  const pad=ls*1.5;
+  tagBox=[[xl-pad,top-pad,xl+L.offsetWidth+pad,top+fs+pad],[xr-pad,top-pad,xr+Rt.offsetWidth+pad,top+fs+pad]];
 }
+let tagBox=null,tagFade=0;
 
 // logo 用自己一組較細的點陣（約手部點距的 0.6 倍），小尺寸也看得出跑者和公事包
 let LS=3;
@@ -1060,108 +1054,6 @@ function sampleLogo(){
     cells.push(x0+(i+.5)*LS,y0+(j+.5)*LS,Math.min(1,v*1.5),r-b>70?1:0,hash(i*1.7,j*2.3),j);
   }
   logoData=cells;
-}
-
-// ===== 點陣短句 =====
-// 觸發時從各自那隻手的手臂上緣浮起一批點，飛到標籤位置排成字；分開時散開、落回手臂淡掉
-// sayPh：0 沒有字、1 聚字中、2 字已排好、3 散開中；sayPend：下一幀要開始聚字(1)或散開(-1)
-const tagL=document.getElementById('tagL'),tagR=document.getElementById('tagR');
-let sayPts=[[],[]],sayPh=0,sayPend=0,sayT=0,colTop=null,needTop=false,sayVis=0,sayBox=[null,null];
-const SAY_IN=.5,SAY_OUT=.6,SAY_A=[.3,.65,1];
-function sampleSay(){
-  if(!dotSay||!sayFs||!step)return;
-  const ls=Math.max(2.4,step*.6),hb=hero.getBoundingClientRect();
-  [tagL,tagR].forEach((el,n)=>{
-    const r=el.getBoundingClientRect(),cs=getComputedStyle(el),tn=el.firstChild;
-    if(!tn||!r.width)return;
-    // 每個字的位置和基線從 HTML 量出來，canvas 畫出的點才會跟手機上疊上去的 HTML 字對齊
-    const probe=document.createElement('i');probe.style.cssText='display:inline-block;width:0;height:0';
-    el.appendChild(probe);const base=probe.getBoundingClientRect().bottom-r.top;probe.remove();
-    const nw=Math.ceil(r.width/ls)+2,nh=Math.ceil(r.height/ls)+2;
-    const c=document.createElement('canvas');c.width=nw;c.height=nh;
-    const g=c.getContext('2d',{willReadFrequently:true});
-    g.scale(1/ls,1/ls);g.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;g.fillStyle='#000';g.textBaseline='alphabetic';
-    const rg=document.createRange(),txt=tn.textContent;
-    for(let i=0;i<txt.length;i++){rg.setStart(tn,i);rg.setEnd(tn,i+1);g.fillText(txt[i],rg.getBoundingClientRect().left-r.left,base)}
-    const px=g.getImageData(0,0,nw,nh).data,x0=r.left-hb.left,y0=r.top-hb.top,pts=[];
-    for(let j=0;j<nh;j++)for(let i=0;i<nw;i++){
-      const a=px[(j*nw+i)*4+3]/255;if(a<.24)continue;
-      pts.push({tx:x0+(i+.5)*ls,ty:y0+(j+.5)*ls,v:Math.min(1,a*1.4),s:hash(i*2.1+n*9,j*1.3),px:0,py:0,pr:0,pa:0});
-    }
-    sayPts[n]=pts;
-    // 字框（多留一點邊）：字出現時，框裡的手部點讓開，字不會跟手臂的點糊在一起
-    sayBox[n]=[x0-ls*1.5,y0-ls*1.5,x0+r.width+ls*1.5,y0+r.height+ls*1.5];
-  });
-  // 排版變了：字還在就直接排在新位置，散開中就收掉
-  if(sayPh===1||sayPh===2)sayPh=2;else if(sayPh===3){sayPh=0;needTop=false}
-  if(sayPh===2)sayPts.forEach(a=>a.forEach(p=>{p.px=p.tx;p.py=p.ty;p.pa=1}));
-  tagL.classList.toggle('on',sayPh===2&&W<760);tagR.classList.toggle('on',sayPh===2&&W<760);
-}
-// 在那隻手的手臂上緣、x 附近挑一個有點亮的位置（上一幀記下每欄最上面的點）
-function armPt(n,x){
-  const lim=logoZ.r*1.15;
-  for(let k=0;k<6;k++){
-    const i=Math.round((x+(Math.random()-.5)*sayFs*2.4)/step-.5);if(i<0||i>=cols)continue;
-    const X=(i+.5)*step;if(n?X<logoZ.x+lim:X>logoZ.x-lim)continue;
-    if(colTop[i]<1e8)return [X,colTop[i]];
-  }
-  return [x+(Math.random()-.5)*sayFs*2,sayArmY];
-}
-function sayStart(dir,now){
-  sayPts.forEach((pts,n)=>pts.forEach(p=>{
-    if(dir>0){
-      if(!sayPh){const a=armPt(n,p.tx);p.fx=a[0];p.fy=a[1];p.fr=R*.5;p.fa=0}
-      else{p.fx=p.px;p.fy=p.py;p.fr=p.pr;p.fa=p.pa}
-      p.d=Math.random()*.16;
-      p.cx=p.fx+(p.tx-p.fx)*.35+(Math.random()-.5)*14;
-      p.cy=Math.max(sayCeil,Math.min(p.fy,p.ty)-8-Math.random()*22);
-    }else{
-      p.fx=p.px;p.fy=p.py;p.fr=p.pr;p.fa=p.pa;
-      const e=armPt(n,p.px);p.ex=e[0];p.ey=e[1];
-      p.bx=p.fx+(Math.random()-.5)*36;p.by=Math.max(sayCeil,p.fy-6-Math.random()*16);
-      p.d=Math.random()*.2;
-    }
-  }));
-  sayPh=dir>0?1:3;sayT=now;
-  if(dir<0){tagL.classList.remove('on');tagR.classList.remove('on')}
-}
-function drawSay(T,topOk){
-  if(!sayPh&&!sayPend){needTop=false;sayVis=0;return}
-  const now=performance.now();
-  if(sayPend>0){if(!topOk||!logoZ)return;sayStart(1,now);sayPend=0}
-  else if(sayPend<0){sayPend=0;if(sayPh)sayStart(-1,now)}
-  if(!sayPh){needTop=false;sayVis=0;return}
-  const el=(now-sayT)/1000,LR=LS*.48;
-  for(let n=0;n<2;n++){
-    const paths=[new Path2D(),new Path2D(),new Path2D()];
-    for(const p of sayPts[n]){
-      let v=p.v;if(sayPh===2)v*=.9+.1*Math.sin(T*2.6+p.s*36);
-      let lv=0;for(let q=4;q>0;q--)if(v>=LEVELS[q]-.13){lv=q;break}
-      const tr=lv===0?0:lv===1?LR*.38:LR*LEVELS[lv];
-      let x,y,r,a;
-      if(sayPh===1){
-        const q=Math.min(1,Math.max(0,(el-p.d)/(SAY_IN-.16))),e=1-Math.pow(1-q,3),u=1-e;
-        x=u*u*p.fx+2*u*e*p.cx+e*e*p.tx;y=u*u*p.fy+2*u*e*p.cy+e*e*p.ty;
-        r=p.fr+(tr-p.fr)*e;a=p.fa+(1-p.fa)*Math.min(1,q*2.5);
-      }else if(sayPh===2){x=p.tx;y=p.ty;r=tr;a=1}
-      else{
-        const q=Math.min(1,Math.max(0,(el-p.d)/(SAY_OUT-.2))),e=q<.5?4*q*q*q:1-Math.pow(2-2*q,3)/2,u=1-e;
-        const x2=p.ex,y2=p.ey-24;
-        x=u*u*u*p.fx+3*u*u*e*p.bx+3*u*e*e*x2+e*e*e*p.ex;y=u*u*u*p.fy+3*u*u*e*p.by+3*u*e*e*y2+e*e*e*p.ey;
-        r=p.fr*(1-.55*e);a=p.fa*(1-smooth(.5,1,q));
-      }
-      p.px=x;p.py=y;p.pr=r;p.pa=a;
-      if(r<.3||a<.12)continue;
-      const k=a>.8?2:a>.45?1:0,w=sayPh===2?push(x,y,.35):[x,y];
-      paths[k].moveTo(w[0]+r,w[1]);paths[k].arc(w[0],w[1],r,0,6.2832);
-    }
-    ctx.fillStyle=n?INK_R:INK_L;
-    for(let k=0;k<3;k++){ctx.globalAlpha=SAY_A[k];ctx.fill(paths[k])}
-  }
-  ctx.globalAlpha=1;
-  sayVis=sayPh===1?Math.min(1,el/SAY_IN*1.6):sayPh===2?1:sayPh===3?Math.max(0,1-el/SAY_OUT*1.3):0;
-  if(sayPh===1&&el>=SAY_IN){sayPh=2;if(W<760){tagL.classList.add('on');tagR.classList.add('on')}}
-  else if(sayPh===3&&el>=SAY_OUT){sayPh=0;needTop=false;sayVis=0}
 }
 
 // 游標附近的點往外推開，像手指劃過一面 LED 牆（跟著平滑後的游標走，進出時淡入淡出）
@@ -1230,10 +1122,7 @@ function render(T){
   ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
   const pL=new Path2D(),pR=new Path2D(),cx0=logoZ?logoZ.x:W/2;
   RR=W<760?70:110;
-  const tick=Math.floor(t*7);
-  // 只有短句要出現或正在動時，才順便記下每欄最上面那顆點（點陣字從這裡起飛、落回）
-  const doTop=needTop&&colTop;if(doTop)colTop.fill(1e9);
-  const carve=sayVis>.01&&sayBox[0]?sayVis:0;
+  const tick=Math.floor(t*7),carve=tagBox&&tagFade>.01?tagFade:0;
   for(let j=0;j<rows;j++){
     const shift=hash(j,0)>.985?Math.round((hash(0,j)-.5)*2):0;
     const y=(j+.5)*rowStep;
@@ -1245,11 +1134,10 @@ function render(T){
       const lum=dA[(j*cols+si)*4]/255;
       let v=Math.min(1,Math.max(0,(1-lum-.16)/.42));if(!v)continue;
       v*=(.92+.08*Math.sin(t*3.2+s*40))*quiet;
-      if(carve){const bx=sayBox[x<cx0?0:1];if(bx&&y>bx[1]&&y<bx[3]&&x>bx[0]&&x<bx[2])v*=1-carve}
+      if(carve){const bx=tagBox[x<cx0?0:1];if(y>bx[1]&&y<bx[3]&&x>bx[0]&&x<bx[2])v*=1-carve}
       let lv=0;for(let q=4;q>0;q--)if(v>=LEVELS[q]-.13){lv=q;break}
       if(!lv)continue;
       const rad=lv===1?R*.38:R*LEVELS[lv];
-      if(doTop&&colTop[i]>1e8)colTop[i]=y;
       const p=push(x,y,1),pp=x<cx0?pL:pR;
       pp.moveTo(p[0]+rad,p[1]);pp.arc(p[0],p[1],rad,0,6.2832);
     }
@@ -1309,12 +1197,10 @@ function render(T){
     }
     ctx.globalAlpha=Math.min(1,conn*1.2+flash);ctx.fill();ctx.globalAlpha=1;
   }
-  if(dotSay)drawSay(t,doTop);
 }
 let sayOn=false,sayLow=0;const tagEls=[document.getElementById('tagL'),document.getElementById('tagR')];
-// 減少動態時不做飛點、短句也不出現；其他情況交給點陣字（下一幀開始聚字或散開）
-function setSay(on){sayOn=on;if(!dotSay)return;if(on){sayPend=1;needTop=true}else sayPend=-1}
-// 確保 900 字重的這幾個字載好再取樣，不然點陣字會用到替代字型
+// 切換兩側短句（淡入淡出交給 CSS 的 .tag.on）
+function setSay(on){sayOn=on;tagEls.forEach(el=>el.classList.toggle('on',on))}
 let layoutFrame=0;
 function queueHeroLayout(){
   if(!W||layoutFrame)return;
@@ -1324,7 +1210,6 @@ function queueHeroLayout(){
     if(still)render(0);
   });
 }
-if(dotSay&&document.fonts)document.fonts.load('900 24px "Noto Sans TC"','交期在等工作').then(queueHeroLayout).catch(()=>{});
 window.__render=render;window.__relayout=queueHeroLayout;
 const ctaBox=document.querySelector('.cta');
 
@@ -1358,6 +1243,7 @@ function loop(now){
     teaseA=smooth(.24,.46,p)*(1-smooth(.74,1,p));
     teaseJ=Math.sin(now/38)*(logoZ?logoZ.r:0)*.012*smooth(.4,.5,p)*(1-smooth(.66,.74,p));
   }else teaseA=teaseR=teaseJ=0;
+  tagFade+=((sayOn?1:0)-tagFade)*ease(sayOn?7:3,dt);
   conn+=(target-conn)*ease(target>conn?(kick?9:5.5):3.2,dt);
   // 回饋動畫造成的接上不算「接上」，CTA 只閃一次不持續發亮
   hero.classList.toggle('linked',hand>.6||(conn>.6&&!kick));
@@ -1516,11 +1402,7 @@ function splitWaveText(element,text,hideLetters,bindPunctuation=false){
 const labelLetters=splitWaveText(rippleLabel,labelText,true);
 const upperText=document.querySelector('.copy p');
 const plainCopy=upperText.textContent;
-const copyForReaders=document.createElement('span');
-copyForReaders.textContent=plainCopy;
-copyForReaders.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
-const copyLetters=splitWaveText(upperText,plainCopy,true,true);
-upperText.prepend(copyForReaders);
+const copyLetters=splitWaveText(upperText,plainCopy,false,true);
 const letters=[...labelLetters,...copyLetters];
 let refractionFrame=0;
 function refractLabel(){
@@ -1569,9 +1451,10 @@ function refractLabel(){
         displacement+=Math.exp(-offset*offset)*wave.strength;
       }
       if(isCopy)displacement*=.56;
-      const impact=(isCopy?0:Math.max(0,1-(performance.now()-start)/210))
+      else if(ctaHold)displacement=0;
+      const impact=(isCopy||ctaHold?0:Math.max(0,1-(performance.now()-start)/210))
         *Math.exp(-Math.pow(distance/24,2));
-      const blur=Math.min(1.55,impact*1.5+displacement*1.8);
+      const blur=Math.min(.3,displacement*.35);
       const shift=direction*Math.min(2,displacement*2.5);
       letter.style.filter=blur>.06?'blur('+blur.toFixed(2)+'px)':'';
       const stretch=1+Math.min(.055,displacement*.06+impact*.025);
@@ -1591,13 +1474,21 @@ function refractLabel(){
 function ripple(){
   if(!locked||still)return;
   const now=performance.now();if(now<ripEnd)return;
+  // 水波往下最多擴散到 logo 上緣前 6px，再往下的那一截淡掉
+  const rr=rip.getBoundingClientRect(),mt=document.querySelector('.meet .mark').getBoundingClientRect().top;
+  const end=Math.max(0,Math.min(rr.height,mt-6-rr.top));
+  rip.style.setProperty('--mt',Math.max(0,end-34).toFixed(0)+'px');rip.style.setProperty('--mb',end.toFixed(0)+'px');
   rip.classList.remove('wave');void rip.offsetWidth;rip.classList.add('wave');
   refractLabel();
   ripEnd=now+3240;
 }
 rip.addEventListener('animationend',e=>{if(e.target===rip.lastElementChild&&e.animationName==='wave-fade')rip.classList.remove('wave')});
-ctaA.addEventListener('pointerenter',ripple);
-ctaA.addEventListener('focus',ripple);
+// 游標停在 CTA 上或 CTA 有焦點：水波照樣從這裡擴散，但 CTA 的字保持穩定，方便點
+let ctaHold=false;
+ctaA.addEventListener('pointerenter',()=>{ctaHold=true;ripple()});
+ctaA.addEventListener('pointerleave',()=>{ctaHold=false});
+ctaA.addEventListener('focus',()=>{ctaHold=true;ripple()});
+ctaA.addEventListener('blur',()=>{ctaHold=false});
 // 主動提示：進站約1.5秒先擴散一次，之後鎖定期間約每6秒一次，不等閒置或捲動
 let ripAuto=0;
 if(!still&&locked)ripAuto=setTimeout(function auto(){if(!locked)return;ripple();ripAuto=setTimeout(auto,6000)},1500);
