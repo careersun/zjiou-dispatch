@@ -331,7 +331,7 @@ html.menu,html.menu body{overflow:hidden}
 </head>
 <body>
 <style>
-.hero{position:relative;height:min(100vh,980px);min-height:660px;overflow:hidden}
+.hero{position:relative;height:100vh;min-height:660px;overflow:hidden}
 #dots{position:absolute;inset:0;width:100%;height:100%;display:block}
 nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:32px var(--edge) 0;font-size:14px}
 .brand{display:block;text-decoration:none}
@@ -992,7 +992,8 @@ function layout(){
   markEl.style.width='';
   if(!b.portrait){const room=(factsTop-36-copyBottom-42)/2;if(markEl.offsetWidth/2>room&&room>60)markEl.style.width=Math.round(room*2)+'px'}
   const lr0=markEl.offsetWidth/2,gap=b.portrait?44:42;
-  let fy=b.portrait?copyBottom+gap+lr0:Math.max(copyBottom+gap+lr0,(copyBottom+factsTop)/2),cy=fy+lift;
+  // 很高的大螢幕：logo 不再硬放在正中間，最多離 CTA 多留 H×6%，免得 CTA 和雙手之間空一大塊
+  let fy=b.portrait?copyBottom+gap+lr0:Math.max(copyBottom+gap+lr0,Math.min((copyBottom+factsTop)/2,copyBottom+gap+lr0+H*.06)),cy=fy+lift;
   // 手臂上緣不能壓到文字
   const need=copyBottom+(b.portrait?20:28);
   if(cy-165*b.k<need){cy=need+165*b.k;fy=cy-lift}
