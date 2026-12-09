@@ -370,6 +370,43 @@ nav a.l:hover{color:#000}
   .menu-btn:focus-visible{outline:2px solid var(--org);outline-offset:3px}
 }
 </style>
+<style>
+/* 進場遮罩：半透明霧白蓋在 hero 上，淡淡提示進去後點 logo 可以提需求；點一下（或往下滑、按鍵）淡出才進首頁。同一個分頁只出現一次 */
+.gate{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%;margin:0;padding:0 24px;border:0;background:rgba(245,246,247,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#67737f;font:inherit;text-align:center;cursor:pointer;transition:opacity .6s ease,visibility 0s linear .6s}
+.gate.off{opacity:0;visibility:hidden;pointer-events:none}
+.gate .g1{font-family:"Noto Sans TC",sans-serif;font-size:clamp(17px,1.5vw,21px);font-weight:500;letter-spacing:.06em;line-height:1.6;color:#46525d;opacity:0;animation:gin .9s .25s ease forwards}
+.gate .g2{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.08em;color:#8d99a5;opacity:0;animation:gin .9s .6s ease forwards}
+.gate .g2::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--org);animation:gp 1.8s ease-in-out infinite}
+@keyframes gin{from{opacity:0;transform:translateY(6px)}to{opacity:.9;transform:none}}
+@keyframes gp{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
+.gate:focus-visible{outline:none}
+.gate:focus-visible .g2{outline:2px solid var(--org);outline-offset:6px;border-radius:2px}
+@media (max-width:760px){.gate .g1{font-size:16px}}
+</style>
+<button class="gate" type="button" id="gate" aria-label="進入網站。進去之後，點中間的日玖 logo 就能填寫人力需求"><span class="g1">進去之後，點中間的 logo<br>就能提出人力需求</span><span class="g2">點一下畫面進入</span></button>
+<script>
+{
+const g=document.getElementById('gate');let seen=false;
+try{seen=sessionStorage.getItem('zj-gate')==='1'}catch(e){}
+if(seen)g.remove();
+else{
+  const close=()=>{
+    if(!g.isConnected||g.classList.contains('off'))return;
+    g.classList.add('off');
+    try{sessionStorage.setItem('zj-gate','1')}catch(e){}
+    if(typeof gtag==='function')gtag('event','gate_enter');
+    setTimeout(()=>g.remove(),700);
+  };
+  g.addEventListener('click',close);
+  window.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  window.addEventListener('wheel',e=>{if(e.deltaY>0)close()},{passive:true});
+  let sy=null;
+  window.addEventListener('touchstart',e=>{sy=e.touches[0].clientY},{passive:true});
+  window.addEventListener('touchmove',e=>{if(sy!=null&&sy-e.touches[0].clientY>24)close()},{passive:true});
+  requestAnimationFrame(()=>g.focus({preventScroll:true}));
+}
+}
+</script>
 <section class="hero">
 <canvas id="dots" aria-hidden="true"></canvas>
 <nav>
