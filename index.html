@@ -376,20 +376,24 @@ nav a.l:hover{color:#000}
 .gate.off{opacity:0;visibility:hidden;pointer-events:none}
 .gate .g1{display:block;width:100%;text-align:center;font-family:"Noto Sans TC",sans-serif;font-size:clamp(17px,1.5vw,21px);font-weight:500;letter-spacing:.06em;line-height:1.6;color:#46525d;opacity:0;animation:gin .9s .25s ease forwards}
 .gate .g2{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.08em;color:#8d99a5;opacity:0;animation:gin .9s .6s ease forwards}
-/* 手指點一下，指尖擴散兩圈水波；一輪2秒 */
-.gate .tap{position:relative;display:block;flex:none;width:42px;height:58px;margin:0 auto 6px;opacity:0;animation:gin .9s .1s ease forwards}
-.gate .tap svg{position:absolute;left:0;top:16px;width:42px;height:42px;fill:#fff;stroke:#3e5568;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transform-origin:14px 4px;animation:press 2s ease-in-out infinite}
-.gate .rp{position:absolute;left:14px;top:19px}
-.gate .rp i{position:absolute;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;border:2px solid var(--org);opacity:0;transform:scale(.1);animation:tapw 2s ease-out infinite}
-.gate .rp i:nth-child(2){animation-delay:.2s}
-@keyframes press{0%,18%,56%,100%{transform:none}30%{transform:translateY(3px) scale(.92)}}
-@keyframes tapw{0%,27%{opacity:0;transform:scale(.1)}31%{opacity:.85}85%,100%{opacity:0;transform:scale(1)}}
+/* 手指點一下：指尖往下壓、陰影收緊，接觸點閃一下，再擴散兩圈細水波；一輪2.2秒 */
+.gate .tap{position:relative;display:block;flex:none;width:40px;height:66px;margin:0 auto 8px;opacity:0;animation:gin .9s .1s ease forwards}
+.gate .tap svg{position:absolute;left:0;top:18px;width:40px;height:48px;overflow:visible;transform-origin:15px 3px;filter:drop-shadow(0 4px 6px rgba(30,42,53,.14));animation:press 2.2s cubic-bezier(.4,0,.2,1) infinite}
+.gate .tap .h{fill:#fff;stroke:#3e5568;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.gate .tap .s{fill:none;stroke:#3e5568;stroke-width:1.2;stroke-linecap:round;opacity:.55}
+.gate .rp{position:absolute;left:15px;top:21px}
+.gate .rp b{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--org);opacity:0;animation:tapd 2.2s ease-out infinite}
+.gate .rp i{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--org);opacity:0;transform:scale(.12);animation:tapw 2.2s cubic-bezier(.2,.7,.3,1) infinite}
+.gate .rp i:nth-of-type(2){animation-delay:.22s}
+@keyframes press{0%,16%,58%,100%{transform:none;filter:drop-shadow(0 4px 6px rgba(30,42,53,.14))}28%{transform:translateY(2px) scale(.94);filter:drop-shadow(0 1px 2px rgba(30,42,53,.2))}}
+@keyframes tapd{0%,25%{opacity:0;transform:scale(.4)}29%{opacity:.45;transform:scale(1)}62%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes tapw{0%,27%{opacity:0;transform:scale(.12)}31%{opacity:.8}88%,100%{opacity:0;transform:scale(1)}}
 @keyframes gin{from{opacity:0;transform:translateY(6px)}to{opacity:.9;transform:none}}
 @media (prefers-reduced-motion:reduce){.gate .g1,.gate .g2,.gate .tap{opacity:.9}}
 .gate:focus-visible{outline:none}
 @media (max-width:760px){.gate .g1{font-size:16px}}
 </style>
-<button class="gate" type="button" id="gate" aria-label="進入畫面後請點擊，可立即提出需求"><span class="tap" aria-hidden="true"><span class="rp"><i></i><i></i></span><svg viewBox="0 0 24 24"><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L6 14.6V4a2 2 0 0 1 4 0v5.5V9a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0z"/><path d="M10 9.5V12M14 10v2M18 11v1.5"/></svg></span><span class="g1">進入畫面後請點擊<br>可立即提出需求</span></button>
+<button class="gate" type="button" id="gate" aria-label="進入畫面後請點擊，可立即提出需求"><span class="tap" aria-hidden="true"><span class="rp"><b></b><i></i><i></i></span><svg viewBox="0 0 40 48"><path class="h" d="M12 31.5V6a3 3 0 0 1 6 0v12.5a2.75 2.75 0 0 1 5.5 0V20a2.75 2.75 0 0 1 5.5 0v2a2.6 2.6 0 0 1 5.2 0V33c0 6-4.2 10.5-10 10.5h-4.2c-3.4 0-5.6-1.2-7.6-3.6l-6.3-7.6a2.7 2.7 0 0 1 4-3.6z"/><path class="s" d="M18 18.5V25M23.5 20v5.5M29 22v4.5"/></svg></span><span class="g1">進入畫面後請點擊<br>可立即提出需求</span></button>
 <script>
 {
 const g=document.getElementById('gate');
