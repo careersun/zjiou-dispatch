@@ -375,9 +375,9 @@ nav a.l:hover{color:#000}
 .gate.off{opacity:0;visibility:hidden;pointer-events:none}
 .gate .g1{display:block;width:100%;text-align:center;font-family:"Noto Sans TC",sans-serif;font-size:clamp(17px,1.5vw,21px);font-weight:500;letter-spacing:.06em;line-height:1.6;color:#46525d;opacity:0;animation:gin .9s .25s ease forwards}
 .gate .g2{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.08em;color:#8d99a5;opacity:0;animation:gin .9s .6s ease forwards}
-/* 卡通手套點一下（微微往左上傾斜）：指尖往下壓、陰影收緊，接觸點閃一下，再擴散兩圈細水波；一輪2.2秒 */
+/* 卡通手套點一下（微微往左上傾斜；svg 四周留6px，旋轉後的描邊才不會在手機上被裁掉）：指尖往下壓、陰影收緊，接觸點閃一下，再擴散兩圈細水波；一輪2.2秒 */
 .gate .tap{position:relative;display:block;flex:none;width:48px;height:76px;margin:0 auto 6px;opacity:0;animation:gin .9s .1s ease forwards}
-.gate .tap svg{position:absolute;left:0;top:18px;width:48px;height:58px;overflow:visible;transform-origin:19px 3px;filter:drop-shadow(0 4px 6px rgba(30,42,53,.14));animation:press 2.2s cubic-bezier(.4,0,.2,1) infinite}
+.gate .tap svg{position:absolute;left:-6px;top:12px;width:60px;height:70px;overflow:visible;transform-origin:25px 9px;filter:drop-shadow(0 4px 6px rgba(30,42,53,.14));animation:press 2.2s cubic-bezier(.4,0,.2,1) infinite}
 .gate .tap .o{fill:#fff;stroke:#1e2a35;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .gate .tap .l{fill:none;stroke:#1e2a35;stroke-width:2.1;stroke-linecap:round}
 .gate .rp{position:absolute;left:19px;top:21px}
@@ -392,7 +392,7 @@ nav a.l:hover{color:#000}
 .gate:focus-visible{outline:none}
 @media (max-width:760px){.gate .g1{font-size:16px}}
 </style>
-<button class="gate" type="button" id="gate" aria-label="進入畫面後請點擊，可立即提出需求"><span class="tap" aria-hidden="true"><span class="rp"><b></b><i></i><i></i></span><svg viewBox="0 0 48 58"><g transform="rotate(-12 19 3)"><rect class="o" x="17.5" y="44" width="20" height="8.5" rx="4.2"/><path class="o" d="M14 27V8a5 5 0 0 1 10 0v11C27 16.5 31.5 17 32.5 20.5C35.5 19.5 39 21.5 39 25C41.5 26.5 42.5 29.5 42 32V37C42 43 37 46.5 31 46.5H22C18.5 46.5 16 45 14 42.5L6 34.5C3.5 32 4.5 27.5 8.5 27.5C10.5 27.5 12.5 28.5 14 30Z"/><path class="l" d="M24 19c.3 3 .9 5.4 2.2 7.4M32.5 20.5c.2 2.4.7 4.3 1.7 5.8M25 35.5l.4 5.5M29.6 35l.2 6M34.2 35.5l-.2 5"/></g></svg></span><span class="g1">進入畫面後請點擊<br>可立即提出需求</span></button>
+<button class="gate" type="button" id="gate" aria-label="進入畫面後請點擊，可立即提出需求"><span class="tap" aria-hidden="true"><span class="rp"><b></b><i></i><i></i></span><svg viewBox="-6 -6 60 70"><g transform="rotate(-12 19 3)"><rect class="o" x="17.5" y="44" width="20" height="8.5" rx="4.2"/><path class="o" d="M14 27V8a5 5 0 0 1 10 0v11C27 16.5 31.5 17 32.5 20.5C35.5 19.5 39 21.5 39 25C41.5 26.5 42.5 29.5 42 32V37C42 43 37 46.5 31 46.5H22C18.5 46.5 16 45 14 42.5L6 34.5C3.5 32 4.5 27.5 8.5 27.5C10.5 27.5 12.5 28.5 14 30Z"/><path class="l" d="M24 19c.3 3 .9 5.4 2.2 7.4M32.5 20.5c.2 2.4.7 4.3 1.7 5.8M25 35.5l.4 5.5M29.6 35l.2 6M34.2 35.5l-.2 5"/></g></svg></span><span class="g1">進入畫面後請點擊<br>可立即提出需求</span></button>
 <script>
 {
 const g=document.getElementById('gate');
