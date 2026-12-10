@@ -816,7 +816,7 @@ fieldset.f{border:0;min-width:0}
   <div class="intro">
     <span class="kick">人力需求</span>
     <h2 id="demand-t" tabindex="-1">這次缺幾個人、<br>做什麼？</h2>
-    <p class="lead">寫個大概就好，人數和到職時間還沒定案也沒關係。按送出後，需求會直接送到日玖，業務再用你留的電話跟你聯絡。</p>
+    <p class="lead">寫個大概就好，人數和到職時間還沒定案也沒關係。按送出後，需求會直接送到日玖，顧問再用你留的電話跟你聯絡。</p>
     <dl class="alt">
       <div><dt>想直接用講的</dt><dd><a class="tel" href="tel:035643252">03-5643252</a><small>週一至週五 09:00–17:45，國定假日休息</small></dd></div>
       <div><dt>習慣用 LINE</dt><dd><a class="lnbtn" href="https://line.me/R/ti/p/%40cxr5608i" target="_blank" rel="noopener">加 LINE 好友</a><small>派遣官方帳號 @cxr5608i</small></dd></div>
@@ -1759,7 +1759,7 @@ form.addEventListener('submit',async e=>{
       gtag('event','generate_lead',{form_name:'派遣需求表',work_place:data.place,headcount:data.count,start_time:val('start')});
       // Google Ads 轉換：拿到 send_to 後加在這裡，例 gtag('event','conversion',{send_to:'AW-XXXX/XXXX'});
     }
-    say('<b>需求已經送到日玖</b>業務會用你留的電話跟你聯絡。急的話也可以直接打<a href="tel:035643252">03-5643252</a>。');
+    say('<b>需求已經送到日玖</b>顧問會用你留的電話跟你聯絡。急的話也可以直接打<a href="tel:035643252">03-5643252</a>。');
     form.reset();toggles();delete form.dataset.tried;
   }catch(err){
     say('<b>這次沒有送出去</b>可能是網路不穩，請稍後再按一次送出，或直接打<a href="tel:035643252">03-5643252</a>。你填的內容都還在。');
