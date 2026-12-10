@@ -519,15 +519,8 @@ h1 .b{color:var(--ink);padding-left:.12em}
   .mark{width:min(128px,33vw)}
   .facts{gap:44px}
   .facts span{font-size:12px}
-  /* 手機版照 JOB365 對齊規範：首屏文字全部靠左，跟 logo 對齊；大標字身有內留白，往左拉一點讓墨色對齊 */
-  .copy{left:var(--edge);transform:none;text-align:left}
-  h1 span{margin-inline:0}
-  h1 .a{margin-left:-.038em}
-  h1 .b{padding-left:0;margin-left:-.019em}
-  .copy p{margin-left:0;margin-right:0}
-  .facts{justify-content:flex-start;text-align:left}
-  .facts div{align-items:flex-start}
-  .facts b{margin-left:-.045em}
+  /* 手機版說明：整段置中、文字靠左；字級跟著螢幕寬縮放，每行固定21字，左右緣跟大標「交期不會等你」的字對齊 */
+  .copy p{font-size:clamp(12px,3.876vw,16px);width:calc(21 * 1.025em + 1px);max-width:none;margin-left:auto;margin-right:auto;text-align:justify;text-align-last:left}
 }
 </style>
 <style>
