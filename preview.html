@@ -668,7 +668,8 @@ h1 .b{color:var(--ink);padding-left:.12em}
   .trio li.lk span{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--ink);background:#fff;padding:5px 12px;border-radius:999px;border:1px solid #e3e8ed}
   .trio li.br{display:block;position:absolute;right:6px;top:52px;bottom:52px;width:38px;border:2px dashed #c3ccd5;border-left:0;border-radius:0 16px 16px 0}
   .trio li.br::after{content:"";position:absolute;right:-8px;top:-2px;bottom:12px;width:14px;background:radial-gradient(circle at 7px 7px,#3e6a8e 4.5px,rgba(62,106,142,.2) 5px,rgba(62,106,142,.2) 8px,transparent 8.5px) 0 0/14px 14px no-repeat;animation:trioSide 3.2s linear infinite;will-change:transform}
-  .trio li.br span{position:absolute;right:-13px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:13px;font-weight:700;letter-spacing:.2em;color:#3e6a8e;background:#f6f8fa;padding:8px 2px}
+  .trio li.br span{position:absolute;right:-13px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:13px;font-weight:700;letter-spacing:.2em;color:#3e6a8e;background:#f6f8fa;padding:8px 2px;z-index:1}
+  @media (max-width:400px){.trio{padding:14px}.trio ul{padding-right:34px}.trio li.br{width:28px;right:4px}.trio li.p{padding:18px 16px 18px}.trio li.lk{padding-left:54px}.trio li.lk::before,.trio li.lk::after{left:36px}}
   @keyframes trioDrop{to{transform:translateY(90px)}}
   @keyframes trioSide{to{transform:translateY(100%)}}
   .nums{grid-template-columns:minmax(0,1fr)}
