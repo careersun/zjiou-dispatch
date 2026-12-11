@@ -1436,11 +1436,11 @@ if(!still){
   new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()}).observe(hero);
 }
 const ro=new ResizeObserver(()=>{if(resize())queueHeroLayout()});
-const li=new Image();li.onload=()=>{logoImg=li;sampleLogo();if(still)render(0)};li.src='mark-dots.png';
+const li=new Image();li.crossOrigin='anonymous';li.onload=()=>{logoImg=li;sampleLogo();if(still)render(0)};li.src='mark-dots.png';
 if(document.fonts)document.fonts.ready.then(queueHeroLayout);
 
 const hands=new Image();
-hands.decoding='async';
+hands.decoding='async';hands.crossOrigin='anonymous';
 hands.onload=()=>{
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     resize();
