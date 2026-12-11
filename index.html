@@ -1016,8 +1016,10 @@ body>section:not(.hero),body>footer{position:relative;z-index:1}
 #service{border-radius:32px 32px 0 0;box-shadow:0 -34px 70px -44px rgba(30,42,53,.5)}
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:scroll()){
-    .hero{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 100vh;transform-origin:50% 35%}
-    @keyframes heroOut{to{transform:scale(.92);opacity:.2}}
+    .hero{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+    .hero .copy{animation:copyOut linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+    @keyframes heroOut{to{opacity:.25}}
+    @keyframes copyOut{to{transform:translateY(-6vh) scale(.94)}}
   }
   .copy h1>span{animation:rise .95s cubic-bezier(.2,.8,.2,1) both}
   .copy h1 .a{animation-delay:.1s}.copy h1 .b{animation-delay:.22s}
