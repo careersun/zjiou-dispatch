@@ -322,8 +322,6 @@ body{background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC",syst
 /* 還沒點 CTA 或 logo：整頁鎖在 hero，不能自己往下捲 */
 html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 /* 鎖定時 hero 以下的內容照常存在、讀得到（爬蟲和讀屏都看得到），只是畫面上用跟 hero 同色的霧白蓋住 hero 底下露出的那一截；--heroB 由 JS 依 hero 實際高度設定，解鎖後淡出 */
-body::after{content:"";position:fixed;left:0;right:0;bottom:0;top:var(--heroB,100vh);z-index:40;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .6s ease}
-html.lock body::after{opacity:1;pointer-events:auto}
 /* 手機整頁選單打開時，底下不能捲 */
 html.menu,html.menu body{overflow:hidden}
 </style>
@@ -870,6 +868,7 @@ fieldset.f{border:0;min-width:0}
   </div>
 
   <form class="card" id="dform" novalidate>
+  <div class="prog" aria-live="polite"><span>還差 <b>7</b> 項就能送出</span><i aria-hidden="true"></i></div>
     <div class="grid">
       <div class="f" data-f="company"><label for="d-company">公司名稱<span class="req" aria-hidden="true">*</span></label>
         <input id="d-company" name="company" autocomplete="organization" placeholder="例：○○股份有限公司" required aria-describedby="e-company">
@@ -1008,6 +1007,37 @@ html.menu .dock{visibility:hidden}
   .dock a{padding:0 12px;border-radius:13px}
   .dock .d-form{flex:1.7}.dock .d-line{flex:1}
   .foot{padding-bottom:104px}
+}
+</style>
+<style>
+/* 第三版：首屏固定在底層，往下捲時下面內容像一張卡片蓋上來，首屏同時縮小淡出 */
+.hero{position:sticky;top:0;z-index:0}
+body>section:not(.hero),body>footer{position:relative;z-index:1}
+#service{border-radius:32px 32px 0 0;box-shadow:0 -34px 70px -44px rgba(30,42,53,.5)}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){
+    .hero{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 100vh;transform-origin:50% 35%}
+    @keyframes heroOut{to{transform:scale(.92);opacity:.2}}
+  }
+  .copy h1>span{animation:rise .95s cubic-bezier(.2,.8,.2,1) both}
+  .copy h1 .a{animation-delay:.1s}.copy h1 .b{animation-delay:.22s}
+  .copy p,.cta{animation:fadeup .9s .38s cubic-bezier(.2,.8,.2,1) both}
+  .cta{animation-delay:.5s}
+  @keyframes rise{from{opacity:0;clip-path:inset(100% 0 -10% 0);filter:blur(10px)}to{opacity:1;clip-path:inset(-10% 0 -10% 0);filter:blur(0)}}
+  @keyframes fadeup{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:blur(0)}}
+}
+.cta{transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+/* 表單：填到哪裡一眼看得到 */
+.prog{display:flex;align-items:center;gap:14px;margin:0 0 26px;font-size:13.5px;font-weight:600;color:var(--sub)}
+.prog i{position:relative;flex:1;height:6px;border-radius:99px;background:#e6eaee;overflow:hidden}
+.prog i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#f08a3c,#d9601a);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.prog b{color:#c2560f;font-weight:700}
+.prog.done span{color:#c2560f}
+#demand .card{transition:box-shadow .4s,transform .4s}
+#demand .card:focus-within{box-shadow:0 30px 70px -36px rgba(217,96,26,.45),0 0 0 1px rgba(217,96,26,.25)}
+@media (max-width:760px){
+  #service{border-radius:24px 24px 0 0}
+  .dock{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.97)}
 }
 </style>
 <div class="dock" id="dock"><a class="d-form" href="#demand">填寫人力需求<svg width="13" height="11" viewBox="0 0 13 11" aria-hidden="true"><g fill="currentColor"><circle cx="1.5" cy="5.5" r="1.4"/><circle cx="5.5" cy="5.5" r="1.4"/><circle cx="9.5" cy="5.5" r="1.4"/><circle cx="7" cy="1.6" r="1.4"/><circle cx="7" cy="9.4" r="1.4"/></g></svg></a><a class="d-line" href="https://line.me/R/ti/p/@cxr5608i">LINE 諮詢</a></div>
@@ -1274,7 +1304,8 @@ function render(T){
   const dA=cA.getImageData(0,j0,cols,nr).data;
   ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
   const pL=new Path2D(),pR=new Path2D(),cx0=logoZ?logoZ.x:W/2;
-  RR=W<760?70:110;
+  RR=W<760?54:110;
+  const iP=introT&&!still?Math.min(1,(performance.now()-introT)/1900):1;
   const tick=Math.floor(t*7),near=pa>=.002,RR2=RR*RR,said=sayA>.002&&tagHole;
   m32.fill(0);
   const OP=0xFF000000,LAY=nr*MW;
@@ -1286,6 +1317,7 @@ function render(T){
     for(let i=0;i<cols;i++){
       const idx=j*cols+i,quiet=quietMask[idx]*(said?1-sayA*tagHole[idx]:1);
       if(!quiet)continue;
+      if(iP<1&&seed[idx]*.3+(1-Math.abs(i/cols-.5)*2)*.7>iP*1.25-.05)continue;
       const si=i-shift<0?0:i-shift>=cols?cols-1:i-shift;
       const lum=dA[(dRow+si)*4]/255;
       let v=(1-lum-.16)/.4;if(v<=0)continue;if(v>1)v=1;
@@ -1330,13 +1362,15 @@ function render(T){
     if(sayI>.5){sayLow=0;if(!sayOn)setSay(true)}
     else if(sayOn&&sayI<.25){if(!sayLow)sayLow=performance.now();else if(performance.now()-sayLow>340){sayLow=0;setSay(false)}}
     else sayLow=0;
-    const gs=1+.03*glow,gx=logoZ.x,gy=logoZ.y;
+    const lin=iP<1?smooth(.55,1,iP):1;
+    const gs=(1+.03*glow)*(.8+.2*lin),gx=logoZ.x,gy=logoZ.y;
     const paths=[new Path2D(),new Path2D()],cy3=Math.cos(yaw);
     const LR=LS*(DPR<1.5?.47:.42);
     for(let n=0;n<logoData.length;n+=6){
       const o=logoData[n+3],s=logoData[n+4],j=logoData[n+5];
       const shift=hold<.5&&hash(j,tick)>.975?(hash(tick,j)-.5)*4*LS:0;
       let v=logoData[n+2]*pulse*(.95+.05*Math.sin(t*2.6+s*36)*(1-hold));
+      if(lin<1){if(s>lin*1.05)continue;}
       let lv=0;for(let q=4;q>0;q--)if(v>=LEVELS[q]-.13){lv=q;break}
       if(!lv)continue;
       const rad=(lv===1?LR*.38:LR*LEVELS[lv])*gs,q=push(gx+(logoData[n]+shift-gx)*gs*cy3,gy+(logoData[n+1]-gy)*gs,.35*(1-conn)),x=q[0],y=q[1];
@@ -1376,11 +1410,14 @@ const ctaBox=document.querySelector('.cta');
 
 const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let t0=performance.now(),last=t0,running=false,visible=true;
+const coarse=matchMedia('(pointer:coarse)').matches;let scrollT=0,introT=0;
+if(coarse)addEventListener('scroll',()=>{scrollT=performance.now()},{passive:true});
 // 以時間計算的緩動：不同螢幕更新率（60/120Hz）手感一致
 const ease=(rate,dt)=>1-Math.exp(-rate*dt);
 function loop(now){
   if(!visible){running=false;return}
-  if(now-last<13){requestAnimationFrame(loop);return}
+  // 手機：每秒約30格就夠順，捲動中先停畫，把效能讓給捲動
+  if(now-last<(coarse?32:13)||(coarse&&now-scrollT<160)){requestAnimationFrame(loop);return}
   const dt=Math.min(.05,(now-last)/1000);last=now;
   if(ptr.in){
     if(pa<.01){ps.x=ptr.x;ps.y=ptr.y}
@@ -1420,7 +1457,7 @@ window.__nudge={
   tease(){if(still||conn>.3)return false;teaseT=performance.now();rOff=lastT;return true}
 };
 if(!still){
-  const at=e=>{const r=hero.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.in=true};
+  const at=e=>{if(e.pointerType==='touch'&&e.type==='pointermove')return;const r=hero.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.in=true};
   hero.addEventListener('pointermove',at);
   hero.addEventListener('pointerdown',at);
   hero.addEventListener('pointerleave',()=>{ptr.in=false});
@@ -1433,7 +1470,8 @@ if(!still){
   ctaEl.addEventListener('pointerleave',()=>overCta=false);
   ctaEl.addEventListener('focus',()=>overCta=true);ctaEl.addEventListener('blur',()=>overCta=false);
   // hero 捲出畫面就停算，省電也讓下方區塊捲動順
-  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()}).observe(hero);
+  const cover=document.getElementById('service');
+  new IntersectionObserver(es=>{visible=es[es.length-1].boundingClientRect.top>0;if(visible)start()},{rootMargin:'0px 0px -100% 0px'}).observe(cover);
 }
 const ro=new ResizeObserver(()=>{if(resize())queueHeroLayout()});
 const li=new Image();li.onload=()=>{logoImg=li;sampleLogo();if(still)render(0)};li.src='mark-dots.png';
@@ -1447,6 +1485,7 @@ hands.onload=()=>{
     makeTiles(hands);
     layout();
     ro.observe(cv);
+    introT=performance.now();
     if(still)render(0);else start();
   }));
 };
@@ -1710,7 +1749,8 @@ document.querySelectorAll('.cta a,.meet .mark,.dock .d-form').forEach(a=>a.addEv
 {const dock=document.getElementById('dock'),ctaA=document.querySelector('.cta a'),card=document.querySelector('#demand .card')||sec;
  if(dock&&ctaA&&'IntersectionObserver' in window){
   let heroOn=true,formOn=false;const sync=()=>dock.classList.toggle('on',!heroOn&&!formOn);
-  new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;sync()}).observe(ctaA);
+  const cover=document.getElementById('service');
+  new IntersectionObserver(es=>{heroOn=es[es.length-1].boundingClientRect.top>innerHeight*.5;sync()},{rootMargin:'0px 0px -50% 0px'}).observe(cover);
   new IntersectionObserver(es=>{formOn=es[0].isIntersecting;sync()},{rootMargin:'0px 0px -25% 0px'}).observe(card);
  }}
 // 選單、頁尾的段落連結：點了也算解鎖，然後捲到那一段
@@ -1864,6 +1904,24 @@ copyBtn.addEventListener('click',async()=>{
   setTimeout(()=>copyBtn.textContent=COPY_TXT,2200);
 });
 }
+</script>
+<script>
+// 表單進度：還差幾項就能送出
+{const f=document.getElementById('dform'),pg=f&&f.querySelector('.prog');
+ if(pg){const b=pg.querySelector('b'),sp=pg.querySelector('span'),bar=pg.querySelector('i'),T=7;
+  const upd=()=>{let n=0;['company','contact','phone','count','job'].forEach(k=>{const el=f.elements[k];if(el&&el.value.trim())n++});
+   ['place','start'].forEach(k=>{if(f.querySelector('input[name="'+k+'"]:checked'))n++});
+   bar.style.setProperty('--p',n/T);const done=n>=T;pg.classList.toggle('done',done);
+   if(done)sp.textContent='都填好了，可以送出';else{sp.innerHTML='還差 <b>'+(T-n)+'</b> 項就能送出'}};
+  f.addEventListener('input',upd);f.addEventListener('change',upd);f.addEventListener('reset',()=>setTimeout(upd));upd();}}
+// 桌機：主按鈕會被滑鼠輕輕吸過去
+{const box=document.querySelector('.cta'),hero=document.querySelector('.hero');
+ if(box&&hero&&matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+  let raf=0,mx=0,my=0;
+  hero.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
+   const r=box.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy),R=r.width*.9;
+   box.style.translate=d<R?(dx*.18*(1-d/R)).toFixed(1)+'px '+(dy*.3*(1-d/R)).toFixed(1)+'px':'0 0'})});
+  hero.addEventListener('pointerleave',()=>{box.style.translate='0 0'});}}
 </script>
 </body>
 </html>
