@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="lock">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -322,8 +322,6 @@ body{background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC",syst
 /* 還沒點 CTA 或 logo：整頁鎖在 hero，不能自己往下捲 */
 html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 /* 鎖定時 hero 以下的內容照常存在、讀得到（爬蟲和讀屏都看得到），只是畫面上用跟 hero 同色的霧白蓋住 hero 底下露出的那一截；--heroB 由 JS 依 hero 實際高度設定，解鎖後淡出 */
-body::after{content:"";position:fixed;left:0;right:0;bottom:0;top:var(--heroB,100vh);z-index:40;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .6s ease}
-html.lock body::after{opacity:1;pointer-events:auto}
 /* 手機整頁選單打開時，底下不能捲 */
 html.menu,html.menu body{overflow:hidden}
 </style>
@@ -371,48 +369,12 @@ nav a.l:hover{color:#000}
 </style>
 <style>
 /* 進場遮罩：半透明霧白蓋在 hero 上，淡淡提示進去後點 logo 可以提需求；點一下（或往下滑、按鍵）淡出才進首頁。每次進站都出現 */
-.gate{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%;margin:0;padding:0 24px;border:0;background:rgba(245,246,247,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#67737f;font:inherit;text-align:center;cursor:pointer;transition:opacity .6s ease,visibility 0s linear .6s}
-.gate.off{opacity:0;visibility:hidden;pointer-events:none}
-.gate .g1{display:block;width:100%;text-align:center;font-family:"Noto Sans TC",sans-serif;font-size:clamp(17px,1.5vw,21px);font-weight:500;letter-spacing:.06em;line-height:1.6;color:#46525d;opacity:0;animation:gin .9s .25s ease forwards}
-.gate .g2{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.08em;color:#8d99a5;opacity:0;animation:gin .9s .6s ease forwards}
 /* 卡通手套點一下（微微往左上傾斜；svg 四周留6px，旋轉後的描邊才不會在手機上被裁掉）：指尖往下壓、陰影收緊，接觸點閃一下，再擴散兩圈細水波；一輪2.2秒 */
-.gate .tap{position:relative;display:block;flex:none;width:48px;height:76px;margin:0 auto 6px;opacity:0;animation:gin .9s .1s ease forwards}
-.gate .tap svg{position:absolute;left:-6px;top:12px;width:60px;height:70px;overflow:visible;transform-origin:25px 9px;filter:drop-shadow(0 4px 6px rgba(30,42,53,.14));animation:press 2.2s cubic-bezier(.4,0,.2,1) infinite}
-.gate .tap .o{fill:#fff;stroke:#1e2a35;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-.gate .tap .l{fill:none;stroke:#1e2a35;stroke-width:2.1;stroke-linecap:round}
-.gate .rp{position:absolute;left:19px;top:21px}
-.gate .rp b{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--org);opacity:0;animation:tapd 2.2s ease-out infinite}
-.gate .rp i{position:absolute;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--org);opacity:0;transform:scale(.12);animation:tapw 2.2s cubic-bezier(.2,.7,.3,1) infinite}
-.gate .rp i:nth-of-type(2){animation-delay:.22s}
 @keyframes press{0%,16%,58%,100%{transform:none;filter:drop-shadow(0 4px 6px rgba(30,42,53,.14))}28%{transform:translateY(2px) scale(.94);filter:drop-shadow(0 1px 2px rgba(30,42,53,.2))}}
 @keyframes tapd{0%,25%{opacity:0;transform:scale(.4)}29%{opacity:.45;transform:scale(1)}62%,100%{opacity:0;transform:scale(1.5)}}
 @keyframes tapw{0%,27%{opacity:0;transform:scale(.12)}31%{opacity:.8}88%,100%{opacity:0;transform:scale(1)}}
 @keyframes gin{from{opacity:0;transform:translateY(6px)}to{opacity:.9;transform:none}}
-@media (prefers-reduced-motion:reduce){.gate .g1,.gate .g2,.gate .tap{opacity:.9}}
-.gate:focus-visible{outline:none}
-@media (max-width:760px){.gate .g1{font-size:16px}}
 </style>
-<button class="gate" type="button" id="gate" aria-label="進入畫面後請點擊，可立即提出需求"><span class="tap" aria-hidden="true"><span class="rp"><b></b><i></i><i></i></span><svg viewBox="-6 -6 60 70"><g transform="rotate(-12 19 3)"><rect class="o" x="17.5" y="44" width="20" height="8.5" rx="4.2"/><path class="o" d="M14 27V8a5 5 0 0 1 10 0v11C27 16.5 31.5 17 32.5 20.5C35.5 19.5 39 21.5 39 25C41.5 26.5 42.5 29.5 42 32V37C42 43 37 46.5 31 46.5H22C18.5 46.5 16 45 14 42.5L6 34.5C3.5 32 4.5 27.5 8.5 27.5C10.5 27.5 12.5 28.5 14 30Z"/><path class="l" d="M24 19c.3 3 .9 5.4 2.2 7.4M32.5 20.5c.2 2.4.7 4.3 1.7 5.8M25 35.5l.4 5.5M29.6 35l.2 6M34.2 35.5l-.2 5"/></g></svg></span><span class="g1">進入畫面後請點擊<br>可立即提出需求</span></button>
-<script>
-{
-const g=document.getElementById('gate');
-{
-  const close=()=>{
-    if(!g.isConnected||g.classList.contains('off'))return;
-    g.classList.add('off');
-    if(typeof gtag==='function')gtag('event','gate_enter');
-    setTimeout(()=>g.remove(),700);
-  };
-  g.addEventListener('click',close);
-  window.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-  window.addEventListener('wheel',e=>{if(e.deltaY>0)close()},{passive:true});
-  let sy=null;
-  window.addEventListener('touchstart',e=>{sy=e.touches[0].clientY},{passive:true});
-  window.addEventListener('touchmove',e=>{if(sy!=null&&sy-e.touches[0].clientY>24)close()},{passive:true});
-  requestAnimationFrame(()=>g.focus({preventScroll:true}));
-}
-}
-</script>
 <section class="hero">
 <canvas id="dots" aria-hidden="true"></canvas>
 <nav>
@@ -492,11 +454,22 @@ h1 .b{color:var(--ink);padding-left:.12em}
   fill:color-mix(in srgb,var(--ink),var(--org) calc(var(--wave-light,0)*100%));
 }
 
+/* 主要按鈕：實心橘色，從廣告進來一眼就知道要按這裡 */
+.cta a{background:#d9601a;color:#fff;padding:15px 22px 15px 28px;border-radius:999px;box-shadow:0 12px 26px -12px rgba(217,96,26,.6),inset 0 1px 0 rgba(255,255,255,.18);transition:background .25s,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.cta a:hover,.cta a:focus-visible{background:#c4520f;transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(196,82,15,.65)}
+.cta a:active{transform:translateY(0) scale(.98)}
+.cta .trail i{background:rgba(255,255,255,.4);animation-name:runw}
+.cta svg circle{fill:#fff}
+.cta a:hover .trail i,.cta a:focus-visible .trail i,.hero.linked .cta .trail i{background:#fff;animation-name:hotw}
+.cta a:hover svg circle,.cta a:focus-visible svg circle,.hero.linked .cta svg circle{fill:#fff}
+.cta a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:999px}
+@keyframes runw{0%,22%,100%{background:rgba(255,255,255,.4)}9%{background:#fff}}
+@keyframes hotw{0%,45%,100%{background:#fff;transform:scale(1)}18%{background:#ffe2cc;transform:scale(1.6)}}
 </style>
 <div class="copy">
   <h1><span class="k">新竹桃園｜人力派遣</span><span class="a">交期不會等你</span><span class="b">人在哪裡？</span></h1>
   <p>班表排好了，人卻一直補不齊。擴編或補缺額，日玖依你的班別、職務和預計上工日安排派遣。</p>
-  <div class="cta"><span class="ripple" id="ripple" aria-hidden="true"><i></i><i></i><i></i></span><a href="#demand"><span class="cta-label">告訴我們缺多少人</span><span class="trail" aria-hidden="true"><i style="--s:2px;--i:0"></i><i style="--s:2.5px;--i:1"></i><i style="--s:3px;--i:2"></i><i style="--s:3.5px;--i:3"></i><i style="--s:4px;--i:4"></i><i style="--s:4.5px;--i:5"></i></span><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><circle cx="2" cy="7" r="1.6"/><circle cx="6.5" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="2.5" r="1.6"/><circle cx="15.5" cy="7" r="1.7"/><circle cx="11" cy="11.5" r="1.6"/></svg></a></div>
+  <div class="cta"><span class="ripple" id="ripple" aria-hidden="true"><i></i><i></i><i></i></span><a href="#demand"><span class="cta-label">告訴我們缺多少人</span><span class="chip" aria-hidden="true"><svg class="a1" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><circle cx="2" cy="7" r="1.6"/><circle cx="6.5" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="2.5" r="1.6"/><circle cx="15.5" cy="7" r="1.7"/><circle cx="11" cy="11.5" r="1.6"/></svg><svg class="a2" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><circle cx="2" cy="7" r="1.6"/><circle cx="6.5" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="2.5" r="1.6"/><circle cx="15.5" cy="7" r="1.7"/><circle cx="11" cy="11.5" r="1.6"/></svg></span></a></div>
 </div>
 <div class="meet">
   <a class="mark" href="#demand" aria-label="填寫人力需求"></a>
@@ -895,6 +868,7 @@ fieldset.f{border:0;min-width:0}
   </div>
 
   <form class="card" id="dform" novalidate>
+  <div class="prog" aria-live="polite"><span>還差 <b>7</b> 項就能送出</span><i aria-hidden="true"></i></div>
     <div class="grid">
       <div class="f" data-f="company"><label for="d-company">公司名稱<span class="req" aria-hidden="true">*</span></label>
         <input id="d-company" name="company" autocomplete="organization" placeholder="例：○○股份有限公司" required aria-describedby="e-company">
@@ -933,7 +907,7 @@ fieldset.f{border:0;min-width:0}
     </div>
     <div class="actions">
       <p class="sum" id="d-sum" role="alert"></p>
-      <button class="go" type="submit" id="d-go">送出需求<svg width="16" height="12" viewBox="0 0 18 14" aria-hidden="true"><circle cx="2" cy="7" r="1.6"/><circle cx="6.5" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="2.5" r="1.6"/><circle cx="15.5" cy="7" r="1.7"/><circle cx="11" cy="11.5" r="1.6"/></svg></button>
+      <button class="go" type="submit" id="d-go"><span class="go-label">送出需求</span><span class="chip" aria-hidden="true"><svg class="a1" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><circle cx="2" cy="7" r="1.6"/><circle cx="6.5" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="2.5" r="1.6"/><circle cx="15.5" cy="7" r="1.7"/><circle cx="11" cy="11.5" r="1.6"/></svg><svg class="a2" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><circle cx="2" cy="7" r="1.6"/><circle cx="6.5" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="2.5" r="1.6"/><circle cx="15.5" cy="7" r="1.7"/><circle cx="11" cy="11.5" r="1.6"/></svg></span></button>
       <button class="ghost" type="button" id="d-copy">複製填寫內容</button>
       <p class="note">想自己用 Email 或訊息傳，可以按「複製填寫內容」貼過去；比較急的話，直接打<a href="tel:035643252">03-5643252</a>。</p>
     </div>
@@ -1014,6 +988,63 @@ html.menu .sheet{opacity:1;visibility:visible;transition:opacity .28s ease}
 <p class="fine">© 2026 日玖國際</p>
 </footer>
 
+<style>
+/* 捲過首屏後浮在畫面下方的填表按鈕；表單出現在畫面上時自動收起 */
+.dock{position:fixed;z-index:45;right:var(--edge);bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:7px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 40px -18px rgba(30,42,53,.45),0 0 0 1px rgba(30,42,53,.07);transform:translateY(24px);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .45s}
+.dock.on{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.dock a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-family:"Noto Sans TC",sans-serif;font-weight:700;font-size:16px;letter-spacing:.03em;text-decoration:none;transition:background .25s,border-color .25s,color .25s,transform .2s}
+.dock .d-form{background:#d9601a;color:#fff}
+.dock .d-form:hover{background:#c4520f;transform:translateY(-1px)}
+.dock .d-form svg{display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.dock .d-form:hover svg{transform:translateX(3px)}
+.dock .d-line{color:var(--ink);border:1px solid #d5dce2}
+.dock .d-line:hover{border-color:#06c755;color:#05a347}
+.dock a:active{transform:scale(.97)}
+.dock a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+html.menu .dock{visibility:hidden}
+@media (max-width:760px){
+  .dock{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));border-radius:18px;padding:6px}
+  .dock a{padding:0 12px;border-radius:13px}
+  .dock .d-form{flex:1.7}.dock .d-line{flex:1}
+  .foot{padding-bottom:104px}
+}
+</style>
+<style>
+/* 第三版：首屏固定在底層，往下捲時下面內容像一張卡片蓋上來，首屏同時縮小淡出 */
+.hero{position:sticky;top:0;z-index:0}
+body>section:not(.hero),body>footer{position:relative;z-index:1}
+#service{border-radius:32px 32px 0 0;box-shadow:0 -34px 70px -44px rgba(30,42,53,.5)}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){
+    /* 頁面照樣縮小淡出；雙手畫布反向放大，螢幕上維持原尺寸，手臂一直伸出畫面外 */
+    .hero{overflow:visible;clip-path:inset(0 -60vw);animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 100vh;transform-origin:50% 35%}
+    .hero #dots{animation:dotsHold linear both;animation-timeline:scroll(root);animation-range:0 100vh;transform-origin:50% 35%}
+    @keyframes heroOut{to{transform:scale(.92);opacity:.25}}
+    @keyframes dotsHold{25%{transform:scale(1.0204082)}50%{transform:scale(1.0416667)}75%{transform:scale(1.0638298)}to{transform:scale(1.0869565)}}
+    body{overflow-x:clip}
+  }
+  .copy h1>span{animation:rise .95s cubic-bezier(.2,.8,.2,1) both}
+  .copy h1 .a{animation-delay:.1s}.copy h1 .b{animation-delay:.22s}
+  .copy p,.cta{animation:fadeup .9s .38s cubic-bezier(.2,.8,.2,1) both}
+  .cta{animation-delay:.5s}
+  @keyframes rise{from{opacity:0;clip-path:inset(100% 0 -10% 0);filter:blur(10px)}to{opacity:1;clip-path:inset(-10% 0 -10% 0);filter:blur(0)}}
+  @keyframes fadeup{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:blur(0)}}
+}
+.cta{transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+/* 表單：填到哪裡一眼看得到 */
+.prog{display:flex;align-items:center;gap:14px;margin:0 0 26px;font-size:13.5px;font-weight:600;color:var(--sub)}
+.prog i{position:relative;flex:1;height:6px;border-radius:99px;background:#e6eaee;overflow:hidden}
+.prog i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#f08a3c,#d9601a);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.prog b{color:#c2560f;font-weight:700}
+.prog.done span{color:#c2560f}
+#demand .card{transition:box-shadow .4s,transform .4s}
+#demand .card:focus-within{box-shadow:0 30px 70px -36px rgba(217,96,26,.45),0 0 0 1px rgba(217,96,26,.25)}
+@media (max-width:760px){
+  #service{border-radius:24px 24px 0 0}
+  .dock{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.97)}
+}
+</style>
+<div class="dock" id="dock"><a class="d-form" href="#demand">填寫人力需求<svg width="13" height="11" viewBox="0 0 13 11" aria-hidden="true"><g fill="currentColor"><circle cx="1.5" cy="5.5" r="1.4"/><circle cx="5.5" cy="5.5" r="1.4"/><circle cx="9.5" cy="5.5" r="1.4"/><circle cx="7" cy="1.6" r="1.4"/><circle cx="7" cy="9.4" r="1.4"/></g></svg></a><a class="d-line" href="https://line.me/R/ti/p/@cxr5608i">LINE 諮詢</a></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="網站選單" hidden>
   <div class="sheet-top">
     <img src="logo.png" alt="日玖國際 CareerSun" width="116" height="36">
@@ -1036,7 +1067,7 @@ html.menu .sheet{opacity:1;visibility:visible;transition:opacity .28s ease}
 {
 const cv=document.getElementById('dots'),ctx=cv.getContext('2d'),hero=cv.parentElement,meet=document.querySelector('.meet'),markEl=meet.querySelector('.mark'),copyEl=document.querySelector('.copy'),ctaEl=document.querySelector('.cta a');
 // 互動狀態：游標實際位置 ptr、平滑後的位置 ps、散開強度 pa（進出時淡入淡出）、兩手接上的程度 conn（0~1）
-const ptr={x:-1e4,y:-1e4,in:false},ps={x:-1e4,y:-1e4};let pa=0,conn=0,overMark=false,overCta=false,tilt=0;
+const ptr={x:-1e4,y:-1e4,in:false},ps={x:-1e4,y:-1e4};let pa=0,conn=0,overMark=false,overCta=false,tilt=0,yaw=0,gyro=null;
 // 回饋動畫：kickT＝擋下捲動的時間點，teaseT＝閒置提示開始的時間點；teaseA/teaseR/teaseJ＝提示時手往前、往後、微抖的量
 let kickTap=0,kickT=-1e9,teaseT=-1e9,teaseA=0,teaseR=0,teaseJ=0,flash=0;
 let zones=[],quietMask=null,tagHole=null,sayA=0,logoImg=null,logoData=null,logoZ=null,cyFix=null;
@@ -1164,7 +1195,7 @@ function layout(){
     tagHole[j*cols+i]=1-q;
   }}
   // 只在手會出現的那幾列算點（含呼吸擺動的餘裕），上方文字區整段跳過
-  {const pad=.5*IW*b.k*.04+lr0*.04+8,half=.53*IH*b.k/2;
+  {const half=.53*IH*b.k/2,pad=.5*IW*b.k*.04+lr0*.04+8+half*.4;
    let a=Math.max(0,Math.floor((cy-half-pad)/rowStep)),z=Math.min(rows,Math.ceil((cy+half+pad)/rowStep)+1);
    a&=~1;j0=a;nr=Math.max(2,z-a);}
   MW=2*cols+2;
@@ -1269,7 +1300,9 @@ function render(T){
   const dA=cA.getImageData(0,j0,cols,nr).data;
   ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
   const pL=new Path2D(),pR=new Path2D(),cx0=logoZ?logoZ.x:W/2;
-  RR=W<760?70:110;
+  RR=W<760?54:110;
+  const iP=introT&&!still?Math.min(1,(performance.now()-introT)/IDUR):1;
+  const fL=iP<1?new Path2D():null,fR=iP<1?new Path2D():null,FL=.38;
   const tick=Math.floor(t*7),near=pa>=.002,RR2=RR*RR,said=sayA>.002&&tagHole;
   m32.fill(0);
   const OP=0xFF000000,LAY=nr*MW;
@@ -1287,6 +1320,17 @@ function render(T){
       v*=(.92+.08*Math.sin(t*3.2+seed[idx]*40))*quiet;
       let lv=0;for(let q=4;q>0;q--)if(v>=LEVELS[q]-.13){lv=q;break}
       if(!lv)continue;
+      if(iP<1){
+        // 粒子由下往上一層層堆疊：每顆點從遠處（近鏡頭、放大）飛回自己的位置
+        const s0=((1-jj/nr)*.68+seed[idx]*.32)*(1-FL),pr=(iP-s0)/FL;
+        if(pr<=0)continue;
+        if(pr<1){
+          const e=1-(1-pr)*(1-pr)*(1-pr),q=1-e,x=(i+.5+odd*.5)*step,z=hash(idx,7);
+          const px=x+(hash(idx,3)-.5)*W*.9*q,py=y+((hash(3,idx)-.5)*H*.7-H*.25)*q;
+          const sz=radD[lv]/DPR*(1+2.4*z*q)*(.6+.4*e);
+          (x<cx0?fL:fR).rect(px-sz,py-sz,sz*2,sz*2);continue;
+        }
+      }
       if(yNear){
         const x=(i+.5+odd*.5)*step,dx=x-ps.x,dy=y-ps.y;
         if(dx*dx+dy*dy<RR2){
@@ -1315,6 +1359,16 @@ function render(T){
   compX.globalCompositeOperation='source-over';
   ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(compC,0,j0*RD);ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.fillStyle=INK_L;ctx.fill(pL);ctx.fillStyle=INK_R;ctx.fill(pR);
+  if(fL){
+    ctx.globalAlpha=.8;ctx.fillStyle=INK_L;ctx.fill(fL);ctx.fillStyle=INK_R;ctx.fill(fR);ctx.globalAlpha=1;
+    // 堆疊的那一層：一條細細的橘色掃描線往上走
+    const yT=j0*rowStep,yB=(j0+nr)*rowStep,r=((iP-FL)/(1-FL)-.16)/.68;
+    if(r>-.05&&r<1.05){
+      const y=yB-(yB-yT)*Math.max(0,Math.min(1,r)),a=Math.min(1,(r+.05)*8)*Math.min(1,(1.05-r)*8);
+      const g=ctx.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(227,119,40,0)');g.addColorStop(.2,'rgba(227,119,40,.55)');g.addColorStop(.8,'rgba(227,119,40,.55)');g.addColorStop(1,'rgba(227,119,40,0)');
+      ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(0,y-.75,W,1.5);ctx.globalAlpha=a*.12;ctx.fillRect(0,y-10,W,20);ctx.globalAlpha=1;
+    }
+  }
   if(logoData){
     // logo 點陣：橘、深色兩組，帶一點閃爍和掃描錯位
     const rr=rhythm(t),glow=Math.max(glowAt(rr),flash),hold=glow;
@@ -1325,7 +1379,8 @@ function render(T){
     if(sayI>.5){sayLow=0;if(!sayOn)setSay(true)}
     else if(sayOn&&sayI<.25){if(!sayLow)sayLow=performance.now();else if(performance.now()-sayLow>340){sayLow=0;setSay(false)}}
     else sayLow=0;
-    const gs=1+.03*glow,gx=logoZ.x,gy=logoZ.y;
+    const lin=iP<1?smooth(.45,1,iP):1;
+    const gs=(1+.03*glow)*(.8+.2*lin),gx=logoZ.x,gy=logoZ.y;
     const paths=[new Path2D(),new Path2D()];
     const LR=LS*(DPR<1.5?.47:.42);
     for(let n=0;n<logoData.length;n+=6){
@@ -1334,9 +1389,12 @@ function render(T){
       let v=logoData[n+2]*pulse*(.95+.05*Math.sin(t*2.6+s*36)*(1-hold));
       let lv=0;for(let q=4;q>0;q--)if(v>=LEVELS[q]-.13){lv=q;break}
       if(!lv)continue;
-      const rad=(lv===1?LR*.38:LR*LEVELS[lv])*gs,q=push(gx+(logoData[n]+shift-gx)*gs,gy+(logoData[n+1]-gy)*gs,.35*(1-conn)),x=q[0],y=q[1];
+      let ox=0,oy=0,sc=1;
+      if(lin<1){const pr=(lin*1.4-s*.4)/1;if(pr<=0)continue;if(pr<1){const q2=1-(1-(1-pr)**3),a2=hash(n,5)*6.2832,dd=logoZ.r*(.6+1.6*hash(5,n))*q2;ox=Math.cos(a2)*dd;oy=Math.sin(a2)*dd;sc=1+1.5*q2}}
+      const rad=(lv===1?LR*.38:LR*LEVELS[lv])*gs*sc,q=push(gx+(logoData[n]+shift-gx)*gs+ox,gy+(logoData[n+1]-gy)*gs+oy,.35*(1-conn)),x=q[0],y=q[1];
       paths[o].moveTo(x+rad,y);paths[o].arc(x,y,rad,0,6.2832);
     }
+    ctx.save();ctx.translate(0,5);ctx.globalAlpha=.1;ctx.fillStyle=LOGO_INK;ctx.fill(paths[0]);ctx.fill(paths[1]);ctx.restore();
     ctx.fillStyle=LOGO_INK;ctx.fill(paths[0]);
     ctx.fillStyle=ORG;ctx.fill(paths[1]);
   }
@@ -1370,11 +1428,14 @@ const ctaBox=document.querySelector('.cta');
 
 const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let t0=performance.now(),last=t0,running=false,visible=true;
+const coarse=matchMedia('(pointer:coarse)').matches;let scrollT=0,introT=0;const IDUR=2800;
+if(coarse)addEventListener('scroll',()=>{scrollT=performance.now()},{passive:true});
 // 以時間計算的緩動：不同螢幕更新率（60/120Hz）手感一致
 const ease=(rate,dt)=>1-Math.exp(-rate*dt);
 function loop(now){
   if(!visible){running=false;return}
-  if(now-last<13){requestAnimationFrame(loop);return}
+  // 手機：每秒約30格就夠順，捲動中先停畫，把效能讓給捲動
+  if(now-last<(coarse?32:13)||(coarse&&now-scrollT<160)){requestAnimationFrame(loop);return}
   const dt=Math.min(.05,(now-last)/1000);last=now;
   if(ptr.in){
     if(pa<.01){ps.x=ptr.x;ps.y=ptr.y}
@@ -1410,7 +1471,7 @@ window.__nudge={
   tease(){if(still||conn>.3)return false;teaseT=performance.now();rOff=lastT;return true}
 };
 if(!still){
-  const at=e=>{const r=hero.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.in=true};
+  const at=e=>{if(e.pointerType==='touch'&&e.type==='pointermove')return;const r=cv.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.in=true};
   hero.addEventListener('pointermove',at);
   hero.addEventListener('pointerdown',at);
   hero.addEventListener('pointerleave',()=>{ptr.in=false});
@@ -1422,7 +1483,8 @@ if(!still){
   ctaEl.addEventListener('pointerleave',()=>overCta=false);
   ctaEl.addEventListener('focus',()=>overCta=true);ctaEl.addEventListener('blur',()=>overCta=false);
   // hero 捲出畫面就停算，省電也讓下方區塊捲動順
-  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()}).observe(hero);
+  const cover=document.getElementById('service');
+  new IntersectionObserver(es=>{visible=es[es.length-1].boundingClientRect.top>0;if(visible)start()},{rootMargin:'0px 0px -100% 0px'}).observe(cover);
 }
 const ro=new ResizeObserver(()=>{if(resize())queueHeroLayout()});
 const li=new Image();li.onload=()=>{logoImg=li;sampleLogo();if(still)render(0)};li.src='mark-dots.png';
@@ -1436,6 +1498,7 @@ hands.onload=()=>{
     makeTiles(hands);
     layout();
     ro.observe(cv);
+    introT=performance.now();
     if(still)render(0);else start();
   }));
 };
@@ -1461,7 +1524,7 @@ function count(el){
   const o=st.get(el),from=o.shown,to=o.target;cancelAnimationFrame(o.raf);
   if(still||from===to){o.shown=to;el.textContent=fmt(to);return}
   const t0=performance.now(),D=1200;
-  const f=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);
+  const f=now=>{const p=Math.max(0,Math.min(1,(now-t0)/D)),e=1-Math.pow(1-p,3);
     o.shown=from+(to-from)*e;el.textContent=fmt(o.shown);if(p<1)o.raf=requestAnimationFrame(f)};
   o.raf=requestAnimationFrame(f);
 }
@@ -1694,7 +1757,15 @@ function goTo(id){
 // 鍵盤用 Tab 離開 hero、跳進下面的內容，就當作要往下看：解鎖並捲到那個元素
 document.addEventListener('focusin',e=>{if(locked&&e.target.closest&&e.target.closest('.after')){unlock();e.target.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}});
 function goForm(e){e.preventDefault();goTo('demand')}
-document.querySelectorAll('.cta a,.meet .mark').forEach(a=>a.addEventListener('click',goForm));
+document.querySelectorAll('.cta a,.meet .mark,.dock .d-form').forEach(a=>a.addEventListener('click',goForm));
+// 浮動填表按鈕：首屏的主按鈕捲出畫面後出現，表單在畫面上時收起
+{const dock=document.getElementById('dock'),ctaA=document.querySelector('.cta a'),card=document.querySelector('#demand .card')||sec;
+ if(dock&&ctaA&&'IntersectionObserver' in window){
+  let heroOn=true,formOn=false;const sync=()=>dock.classList.toggle('on',!heroOn&&!formOn);
+  const cover=document.getElementById('service');
+  new IntersectionObserver(es=>{heroOn=es[es.length-1].boundingClientRect.top>innerHeight*.5;sync()},{rootMargin:'0px 0px -50% 0px'}).observe(cover);
+  new IntersectionObserver(es=>{formOn=es[0].isIntersecting;sync()},{rootMargin:'0px 0px -25% 0px'}).observe(card);
+ }}
 // 選單、頁尾的段落連結：點了也算解鎖，然後捲到那一段
 document.querySelectorAll('nav a.l,a.jump').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();const id=a.getAttribute('href').slice(1);
@@ -1812,7 +1883,7 @@ function validOrStop(){
   return true;
 }
 
-const GO_TXT=goBtn.firstChild.textContent;
+const GO_TXT=goBtn.querySelector('.go-label').textContent;
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!validOrStop())return;
@@ -1822,7 +1893,7 @@ form.addEventListener('submit',async e=>{
     say('<b>線上表單還在設定中，請先打<a href="tel:035643252">03-5643252</a></b>這次填的內容還沒有送到日玖。來電時照著表單講就可以，也可以按「複製填寫內容」留著備用。');
     return;
   }
-  goBtn.disabled=true;goBtn.firstChild.textContent='送出中…';
+  goBtn.disabled=true;goBtn.querySelector('.go-label').textContent='送出中…';
   try{
     await sendToSheet(data);
     // GA4：試算表確認寫入後才記一筆名單（不送公司名、電話這類個資）
@@ -1834,7 +1905,7 @@ form.addEventListener('submit',async e=>{
     form.reset();toggles();delete form.dataset.tried;
   }catch(err){
     say('<b>這次沒有送出去</b>可能是網路不穩，請稍後再按一次送出，或直接打<a href="tel:035643252">03-5643252</a>。你填的內容都還在。');
-  }finally{goBtn.disabled=false;goBtn.firstChild.textContent=GO_TXT}
+  }finally{goBtn.disabled=false;goBtn.querySelector('.go-label').textContent=GO_TXT}
 });
 
 const copyBtn=document.getElementById('d-copy'),COPY_TXT=copyBtn.textContent;
@@ -1846,6 +1917,72 @@ copyBtn.addEventListener('click',async()=>{
   setTimeout(()=>copyBtn.textContent=COPY_TXT,2200);
 });
 }
+</script>
+<script>
+// 表單進度：還差幾項就能送出
+{const f=document.getElementById('dform'),pg=f&&f.querySelector('.prog');
+ if(pg){const b=pg.querySelector('b'),sp=pg.querySelector('span'),bar=pg.querySelector('i'),T=7;
+  const upd=()=>{let n=0;['company','contact','phone','count','job'].forEach(k=>{const el=f.elements[k];if(el&&el.value.trim())n++});
+   ['place','start'].forEach(k=>{if(f.querySelector('input[name="'+k+'"]:checked'))n++});
+   bar.style.setProperty('--p',n/T);const done=n>=T;pg.classList.toggle('done',done);
+   if(done)sp.textContent='都填好了，可以送出';else{sp.innerHTML='還差 <b>'+(T-n)+'</b> 項就能送出'}};
+  f.addEventListener('input',upd);f.addEventListener('change',upd);f.addEventListener('reset',()=>setTimeout(upd));upd();}}
+// 桌機：主按鈕會被滑鼠輕輕吸過去
+{const box=document.querySelector('.cta'),hero=document.querySelector('.hero');
+ if(box&&hero&&matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+  let raf=0,mx=0,my=0;
+  hero.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
+   const r=box.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy),R=r.width*.9;
+   box.style.translate=d<R?(dx*.18*(1-d/R)).toFixed(1)+'px '+(dy*.3*(1-d/R)).toFixed(1)+'px':'0 0'})});
+  hero.addEventListener('pointerleave',()=>{box.style.translate='0 0'});}}
+</script>
+<style>
+/* 分離式按鈕：文字膠囊＋獨立圓形箭頭，滑過時圓形貼上來、箭頭換一顆 */
+.cta a,.go{gap:5px;padding:0;background:none;box-shadow:none;border:0;border-radius:0;min-height:0}
+.cta a:hover,.cta a:focus-visible{background:none;box-shadow:none;transform:none}
+.cta a:focus-visible,.go:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:999px}
+.cta-label,.go-label{display:inline-flex;align-items:center;height:56px;padding:0 30px;border-radius:999px;background:#d9601a;color:#fff;box-shadow:0 14px 28px -14px rgba(217,96,26,.7),inset 0 1px 0 rgba(255,255,255,.2);transition:background .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.go-label{background:var(--ink);box-shadow:0 14px 28px -16px rgba(20,28,36,.6)}
+.chip{position:relative;display:inline-grid;place-items:center;width:56px;height:56px;flex:none;border-radius:50%;background:#21150e;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s}
+.go .chip{background:#d9601a}
+.chip svg{grid-area:1/1;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.chip svg circle{fill:#fff;transform:none}
+.chip .a2{transform:translateX(-48px)}
+.cta a:hover .chip,.cta a:focus-visible .chip,.hero.linked .cta .chip,.go:hover .chip,.go:focus-visible .chip{transform:translateX(-5px) rotate(-45deg)}
+.cta a:hover .cta-label,.cta a:focus-visible .cta-label,.hero.linked .cta .cta-label{background:#c4520f;transform:translateX(5px)}
+.go:hover .go-label,.go:focus-visible .go-label{transform:translateX(5px)}
+.cta a:hover .a1,.cta a:focus-visible .a1,.hero.linked .cta .a1,.go:hover .a1,.go:focus-visible .a1{transform:translateX(48px)}
+.cta a:hover .a2,.cta a:focus-visible .a2,.hero.linked .cta .a2,.go:hover .a2,.go:focus-visible .a2{transform:none}
+.cta a:active .chip,.go:active .chip,.cta a:active .cta-label,.go:active .go-label{scale:.96}
+.go:hover{transform:none}
+@media (max-width:640px){.go{width:100%}.go-label{flex:1;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.chip,.chip svg,.cta-label,.go-label{transition:none}}
+</style>
+<style>
+/* 卡片疊上換頁：派遣服務、服務流程、服務區域停在原地，下一段像卡片蓋上來，被蓋住的那張縮小變暗。只在桌機寬度 */
+@media (min-width:761px){
+  body{timeline-scope:--c2,--c3,--c4}
+  #service,#flow,#area{position:sticky;top:var(--stick,0px)}
+  #flow,#area,#faq{border-radius:32px 32px 0 0;box-shadow:0 -34px 70px -44px rgba(30,42,53,.5)}
+  #flow{view-timeline:--c2}#area{view-timeline:--c3}#faq{view-timeline:--c4}
+  @media (prefers-reduced-motion:no-preference){
+    @supports (animation-timeline:view()){
+      #service,#flow,#area{animation:cardBack linear both;animation-range:cover 0px cover 100vh;transform-origin:50% 0}
+      #service{animation-timeline:--c2}#flow{animation-timeline:--c3}#area{animation-timeline:--c4}
+      #service::after,#flow::after,#area::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#141c24;opacity:0;pointer-events:none;animation:cardDim linear both;animation-range:cover 0px cover 100vh}
+      #service::after{animation-timeline:--c2}#flow::after{animation-timeline:--c3}#area::after{animation-timeline:--c4}
+      @keyframes cardBack{to{transform:scale(.94)}}
+      @keyframes cardDim{to{opacity:.38}}
+    }
+  }
+}
+</style>
+<script>
+/* 段落比螢幕高時，等捲到它的底部才停住，內容不會被下一張卡片蓋掉 */
+(()=>{const els=['service','flow','area'].map(id=>document.getElementById(id)).filter(Boolean);
+ const set=()=>els.forEach(el=>el.style.setProperty('--stick',Math.min(0,innerHeight-el.offsetHeight)+'px'));
+ set();addEventListener('resize',set);addEventListener('load',set);
+ if('ResizeObserver' in window){const ro=new ResizeObserver(set);els.forEach(el=>ro.observe(el))}})();
 </script>
 </body>
 </html>
