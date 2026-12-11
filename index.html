@@ -1959,8 +1959,8 @@ copyBtn.addEventListener('click',async()=>{
 @media (prefers-reduced-motion:reduce){.chip,.chip svg,.cta-label,.go-label{transition:none}}
 </style>
 <style>
-/* 卡片疊上換頁：派遣服務、服務流程、服務區域停在原地，下一段像卡片蓋上來，被蓋住的那張縮小變暗。只在桌機寬度 */
-@media (min-width:761px){
+/* 卡片疊上換頁：派遣服務、服務流程、服務區域停在原地，下一段像卡片蓋上來，被蓋住的那張縮小變暗。桌機和手機都有 */
+@media all{
   body{timeline-scope:--c2,--c3,--c4}
   #service,#flow,#area{position:sticky;top:var(--stick,0px)}
   #flow,#area,#faq{border-radius:32px 32px 0 0;box-shadow:0 -34px 70px -44px rgba(30,42,53,.5)}
@@ -1976,6 +1976,7 @@ copyBtn.addEventListener('click',async()=>{
     }
   }
 }
+@media (max-width:760px){#flow,#area,#faq{border-radius:24px 24px 0 0}}
 </style>
 <script>
 /* 段落比螢幕高時，等捲到它的底部才停住，內容不會被下一張卡片蓋掉 */
