@@ -10,6 +10,39 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<!-- Li san 提供的追蹤碼（2026-12-11）：表單送出 gate_enter、LINE 點擊、電話轉換 -->
+<script>
+  var visibleID = setInterval(function () {
+    var statusEl = document.getElementById('d-status');
+    var text = statusEl ? (statusEl.innerText || statusEl.textContent || '') : '';
+    if (text.includes('需求已經送到日玖')) {
+      clearInterval(visibleID);
+      if (typeof gtag === 'function') {
+        gtag('event', 'gate_enter', { 'send_to': 'G-QYLRYMVGY9' });
+      }
+    }
+  }, 1000);
+
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="line.me"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', '派遣LINE點擊', { 'send_to': 'G-QYLRYMVGY9' });
+        }
+      });
+    });
+  });
+
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="tel:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', { 'send_to': 'AW-18319232545/aOuOCJzKkckdEKGcpZ9E' });
+        }
+      });
+    });
+  });
+</script>
 <title>新竹桃園人力派遣公司｜產線、倉儲、行政文書派遣－日玖國際</title>
 <meta name="description" content="日玖國際是1991年成立的新竹人力派遣公司，替新竹、桃園、湖口、竹南的企業派遣製造業現場、物流倉儲和行政文書人力。長期派遣、派遣轉正職、代管薪資和勞健保都能談，電話03-5643252。">
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
@@ -240,7 +273,7 @@
      "name": "日玖國際是什麼樣的公司？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "日玖國際是1991年在新竹成立的人力派遣公司，在地超過30年，服務過300多家企業。總公司在新竹市東區關新路27號15樓之1，派遣服務涵蓋新竹、桃園、湖口、竹南。"
+      "text": "日玖國際是1991年在新竹成立的人力資源管理公司，在地超過30年，服務過300多家企業。業務有三塊：人力派遣、正職代招，以及工廠用的外勞服務。總公司在新竹市東區關新路27號15樓之1，派遣服務涵蓋新竹、桃園、湖口、竹南。"
      }
     },
     {
@@ -794,7 +827,7 @@ h1 .b{color:var(--ink);padding-left:.12em}
     <h2 id="faq-t" tabindex="-1">合作前<br>常被問的事</h2>
   </div>
   <div class="faq">
-    <details><summary>日玖國際是什麼樣的公司？</summary><p>日玖國際是1991年在新竹成立的人力派遣公司，在地超過30年，服務過300多家企業。總公司在新竹市東區關新路27號15樓之1，派遣服務涵蓋新竹、桃園、湖口、竹南。</p></details>
+    <details><summary>日玖國際是什麼樣的公司？</summary><p>日玖國際是1991年在新竹成立的人力資源管理公司，在地超過30年，服務過300多家企業。業務有三塊：人力派遣、正職代招，以及工廠用的外勞服務。總公司在新竹市東區關新路27號15樓之1，派遣服務涵蓋新竹、桃園、湖口、竹南。</p></details>
     <details><summary>派遣人員算誰的員工？</summary><p>算日玖的員工。人員跟日玖簽雇用契約，薪資和勞健保由日玖負責；上班地點在你的公司，工作上聽你們的主管安排。你的公司跟日玖簽派遣契約，費用付給日玖。</p></details>
     <details><summary>可以先派遣，之後轉成我們的正職嗎？</summary><p>可以，派遣轉正職是合作方式之一。先用派遣上工，做一段時間覺得合適，再談轉成你公司的正職。</p></details>
     <details><summary>缺多少人適合用派遣？</summary><p>缺額10人以上就適合。一次要補很多人的時候，日玖照你的班別和上工日一起安排，雇用契約、薪資和勞健保也由日玖處理。人數還沒定案也沒關係，需求表寫個大概就好。</p></details>
