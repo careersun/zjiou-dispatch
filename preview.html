@@ -10,6 +10,39 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<!-- Li san 提供的追蹤碼（2026-12-11）：表單送出 gate_enter、LINE 點擊、電話轉換 -->
+<script>
+  var visibleID = setInterval(function () {
+    var statusEl = document.getElementById('d-status');
+    var text = statusEl ? (statusEl.innerText || statusEl.textContent || '') : '';
+    if (text.includes('需求已經送到日玖')) {
+      clearInterval(visibleID);
+      if (typeof gtag === 'function') {
+        gtag('event', 'gate_enter', { 'send_to': 'G-QYLRYMVGY9' });
+      }
+    }
+  }, 1000);
+
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="line.me"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', '派遣LINE點擊', { 'send_to': 'G-QYLRYMVGY9' });
+        }
+      });
+    });
+  });
+
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="tel:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', { 'send_to': 'AW-18319232545/aOuOCJzKkckdEKGcpZ9E' });
+        }
+      });
+    });
+  });
+</script>
 <title>新竹桃園人力派遣公司｜產線、倉儲、行政文書派遣－日玖國際</title>
 <meta name="description" content="日玖國際是1991年成立的新竹人力派遣公司，替新竹、桃園、湖口、竹南的企業派遣製造業現場、物流倉儲和行政文書人力。長期派遣、派遣轉正職、代管薪資和勞健保都能談，電話03-5643252。">
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
