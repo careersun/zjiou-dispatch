@@ -1958,5 +1958,31 @@ copyBtn.addEventListener('click',async()=>{
 @media (max-width:640px){.go{width:100%}.go-label{flex:1;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.chip,.chip svg,.cta-label,.go-label{transition:none}}
 </style>
+<style>
+/* 卡片疊上換頁：派遣服務、服務流程、服務區域停在原地，下一段像卡片蓋上來，被蓋住的那張縮小變暗。只在桌機寬度 */
+@media (min-width:761px){
+  body{timeline-scope:--c2,--c3,--c4}
+  #service,#flow,#area{position:sticky;top:var(--stick,0px)}
+  #flow,#area,#faq{border-radius:32px 32px 0 0;box-shadow:0 -34px 70px -44px rgba(30,42,53,.5)}
+  #flow{view-timeline:--c2}#area{view-timeline:--c3}#faq{view-timeline:--c4}
+  @media (prefers-reduced-motion:no-preference){
+    @supports (animation-timeline:view()){
+      #service,#flow,#area{animation:cardBack linear both;animation-range:cover 0px cover 100vh;transform-origin:50% 0}
+      #service{animation-timeline:--c2}#flow{animation-timeline:--c3}#area{animation-timeline:--c4}
+      #service::after,#flow::after,#area::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#141c24;opacity:0;pointer-events:none;animation:cardDim linear both;animation-range:cover 0px cover 100vh}
+      #service::after{animation-timeline:--c2}#flow::after{animation-timeline:--c3}#area::after{animation-timeline:--c4}
+      @keyframes cardBack{to{transform:scale(.94)}}
+      @keyframes cardDim{to{opacity:.38}}
+    }
+  }
+}
+</style>
+<script>
+/* 段落比螢幕高時，等捲到它的底部才停住，內容不會被下一張卡片蓋掉 */
+(()=>{const els=['service','flow','area'].map(id=>document.getElementById(id)).filter(Boolean);
+ const set=()=>els.forEach(el=>el.style.setProperty('--stick',Math.min(0,innerHeight-el.offsetHeight)+'px'));
+ set();addEventListener('resize',set);addEventListener('load',set);
+ if('ResizeObserver' in window){const ro=new ResizeObserver(set);els.forEach(el=>ro.observe(el))}})();
+</script>
 </body>
 </html>
