@@ -1016,10 +1016,11 @@ body>section:not(.hero),body>footer{position:relative;z-index:1}
 #service{border-radius:32px 32px 0 0;box-shadow:0 -34px 70px -44px rgba(30,42,53,.5)}
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:scroll()){
-    .hero{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 100vh}
-    .hero .copy{animation:copyOut linear both;animation-timeline:scroll(root);animation-range:0 100vh}
-    @keyframes heroOut{to{opacity:.25}}
-    @keyframes copyOut{to{translate:0 -8vh}}
+    /* 頁面照樣縮小淡出；雙手畫布反向放大，螢幕上維持原尺寸，手臂一直伸出畫面外 */
+    .hero{overflow:visible;clip-path:inset(0 -60vw);animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 100vh;transform-origin:50% 35%}
+    .hero #dots{animation:dotsHold linear both;animation-timeline:scroll(root);animation-range:0 100vh;transform-origin:50% 35%}
+    @keyframes heroOut{to{transform:scale(.92);opacity:.25}}
+    @keyframes dotsHold{to{transform:scale(1.0869565)}}
   }
   .copy h1>span{animation:rise .95s cubic-bezier(.2,.8,.2,1) both}
   .copy h1 .a{animation-delay:.1s}.copy h1 .b{animation-delay:.22s}
@@ -1469,7 +1470,7 @@ window.__nudge={
   tease(){if(still||conn>.3)return false;teaseT=performance.now();rOff=lastT;return true}
 };
 if(!still){
-  const at=e=>{if(e.pointerType==='touch'&&e.type==='pointermove')return;const r=hero.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.in=true};
+  const at=e=>{if(e.pointerType==='touch'&&e.type==='pointermove')return;const r=cv.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.in=true};
   hero.addEventListener('pointermove',at);
   hero.addEventListener('pointerdown',at);
   hero.addEventListener('pointerleave',()=>{ptr.in=false});
