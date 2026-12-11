@@ -539,142 +539,207 @@ h1 .b{color:var(--ink);padding-left:.12em}
 </section>
 
 <style>
-/* ===== hero 以下的五段：同一套左右格線（左 5 標題、右 7 內容），和需求表一致 ===== */
-.sec{position:relative;padding:clamp(72px,9vw,128px) var(--edge);background:#fff;scroll-margin-top:0}
+/* ===== hero 以下五段（2026-12 視覺升級）：每段構圖不同，延續 hero 的點陣語言
+   service＝四張職務卡＋點陣圖示｜flow＝深色帶：五步時間軸＋三方關係圖｜area＝大字地名路線｜faq＝問答｜about＝點陣大字 1991＋數字 */
+.sec{position:relative;padding:clamp(80px,10vw,140px) var(--edge);background:#fff;scroll-margin-top:0}
 .sec.tint{background:var(--bg)}
-.sec .wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,80px);align-items:start}
-.sh .kick{display:block;color:#c2560f;font-size:14px;font-weight:700;margin-bottom:14px;letter-spacing:.02em}
-.sh h2{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(30px,3.2vw,46px);line-height:1.18;color:var(--ink);text-wrap:balance;outline:none}
-.sh p{margin-top:18px;color:var(--sub);font-size:16px;line-height:1.8;max-width:28em}
-@media (min-width:961px){.sh{position:sticky;top:48px}}
-.blk+.blk{margin-top:clamp(40px,4.5vw,60px)}
-.blk h3{font-size:14.5px;font-weight:700;color:#7f8b96;letter-spacing:.04em;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.sec .wrap{max-width:1180px;margin:0 auto}
+.sec-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(36px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.sh .kick{display:flex;align-items:center;gap:10px;color:#c2560f;font-size:14px;font-weight:700;margin-bottom:16px;letter-spacing:.06em}
+.sh .kick::before{content:"";width:22px;height:6px;background:radial-gradient(circle,currentColor 2px,transparent 2.4px) 0 50%/8px 6px repeat-x}
+.sh h2{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(34px,4vw,58px);line-height:1.14;letter-spacing:.01em;color:var(--ink);text-wrap:balance;outline:none}
+.sec-head>p{color:var(--sub);font-size:16.5px;line-height:1.85;max-width:34em;padding-bottom:6px}
+.blk+.blk{margin-top:clamp(48px,5vw,72px)}
+.blk h3{font-size:14.5px;font-weight:700;color:#7f8b96;letter-spacing:.06em;margin-bottom:18px;display:flex;align-items:center;gap:12px}
 .blk h3::after{content:"";flex:1;height:0;border-top:1px dashed #c9d1d8}
-/* 職務：2×2，點陣小角標呼應 hero */
-.jobs{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.jobs li{position:relative;padding:22px 22px 22px;border:1px solid #e1e6eb;border-radius:14px;background:#fff;overflow:hidden}
-.sec.tint .jobs li{background:#fff}
-.jobs li::after{content:"";position:absolute;right:-6px;top:-6px;width:64px;height:52px;background:radial-gradient(circle,#d3dae0 1.3px,transparent 1.7px) 0 0/9px 9px;-webkit-mask:linear-gradient(225deg,#000 20%,transparent 75%);mask:linear-gradient(225deg,#000 20%,transparent 75%)}
-.jobs b{display:block;font-size:19px;font-weight:900;font-family:"Noto Sans TC",sans-serif;color:var(--ink)}
-.jobs span{display:block;margin-top:6px;color:var(--sub);font-size:15px;line-height:1.65}
-/* 合作方式：一列一種，標題和說明左右排 */
-.ways{list-style:none;border-top:1px solid #e1e6eb}
-.ways li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid #e1e6eb}
-.ways b{font-size:17px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px}
-.ways b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--org);flex:none}
-.ways span{color:var(--sub);font-size:15.5px;line-height:1.7}
-/* 服務流程：五步，一列一步，編號用橘色等寬數字 */
-.steps{list-style:none;border-top:1px solid #e1e6eb}
-.steps li{display:grid;grid-template-columns:2.6em minmax(0,8.5em) minmax(0,1fr);gap:6px 20px;align-items:baseline;padding:20px 0;border-bottom:1px solid #e1e6eb}
-.steps .no{font-family:Inter,sans-serif;font-weight:600;font-size:15px;color:#c2560f;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.steps b{font-size:17px;font-weight:700;color:var(--ink)}
-.steps span{color:var(--sub);font-size:15.5px;line-height:1.7}
-/* 常見問題：點開看答案 */
-.faq{border-top:1px solid #e1e6eb}
-.faq details{border-bottom:1px solid #e1e6eb}
-.faq summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:20px 0;font-size:17px;font-weight:700;color:var(--ink)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;color:var(--org);font-family:Inter,sans-serif;font-weight:500;font-size:22px;line-height:1;transition:transform .25s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq summary:focus-visible{outline:2px solid var(--org);outline-offset:3px;border-radius:2px}
-.faq p{padding:0 2em 20px 0;color:var(--sub);font-size:15.5px;line-height:1.75}
-.faq p a{color:var(--ink);font-weight:600;white-space:nowrap}
-/* 服務區域：由北到南一條點陣路線 */
-.route{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:34px}
-.route::before{content:"";position:absolute;left:12.5%;right:12.5%;top:41px;height:3px;background:radial-gradient(circle,#b9c3cc 1.4px,transparent 1.8px) 0 50%/9px 3px repeat-x}
-.route li{position:relative;text-align:center}
-.route i{position:relative;z-index:1;display:block;width:17px;height:17px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid #3e5568}
-.route li.hq i{border-color:var(--org);box-shadow:0 0 0 6px rgba(244,122,42,.16)}
-.route b{display:block;margin-top:18px;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(24px,2.3vw,32px);color:var(--ink);letter-spacing:.02em}
-.route small{display:block;margin-top:4px;min-height:1.5em;font-size:13.5px;color:#7f8b96;font-weight:500}
+
+/* --- 派遣服務：四張職務卡，左上點陣圖示，滑過時點一顆顆亮成橘色 --- */
+.jobs{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.jobs li{position:relative;display:flex;flex-direction:column;min-height:clamp(240px,20vw,280px);padding:26px 24px 24px;border:1px solid #e1e6eb;border-radius:18px;background:linear-gradient(#fff,#f8f9fa);transition:border-color .3s,box-shadow .4s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.jobs li:hover{border-color:#cfd6dc;box-shadow:0 22px 44px -30px rgba(30,42,53,.35);transform:translateY(-2px)}
+.jobs .pic{width:clamp(64px,6vw,84px);height:auto;display:block}
+.jobs .pic circle{fill:#9aa6b1;transition:fill .35s ease;transition-delay:0s}
+.jobs li:hover .pic circle{fill:var(--org);transition-delay:var(--d)}
+.jobs .no{position:absolute;right:24px;top:26px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#aab6c1;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.jobs b{display:block;margin-top:auto;font-size:clamp(21px,1.8vw,24px);font-weight:900;font-family:"Noto Sans TC",sans-serif;color:var(--ink);letter-spacing:.02em}
+.jobs span{display:block;margin-top:8px;min-height:3.4em;color:var(--sub);font-size:15px;line-height:1.7}
+/* 合作方式：三欄並排，中間用細線分開 */
+.ways{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ways li{padding:4px 28px 4px 0}
+.ways li+li{padding-left:28px;border-left:1px solid #e1e6eb}
+.ways b{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:900;font-family:"Noto Sans TC",sans-serif;color:var(--ink)}
+.ways b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--org);flex:none}
+.ways span{display:block;margin-top:10px;padding-left:18px;color:var(--sub);font-size:15.5px;line-height:1.75}
+
+/* --- 服務流程：深色帶 --- */
+.sec.dark{background:#1b2630;color:#fff;overflow:clip}
+.sec.dark::before{content:"";position:absolute;inset:0 0 auto;height:280px;background:radial-gradient(circle,rgba(255,255,255,.13) 1.2px,transparent 1.6px) 0 0/14px 14px;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);pointer-events:none}
+.sec.dark .wrap{position:relative}
+.sec.dark .sh .kick{color:#ffa565}
+.sec.dark .sh h2{color:#fff}
+.sec.dark .sec-head>p{color:#a9b5c0}
+.sec.dark .blk h3{color:#8795a2}
+.sec.dark .blk h3::after{border-color:#3a4855}
+/* 五步：橫向時間軸，點陣線串起五個節點 */
+.steps{list-style:none;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.steps::before{content:"";position:absolute;left:22px;right:calc(20% - 42px);top:21px;height:4px;background:radial-gradient(circle,#56636f 1.5px,transparent 1.9px) 0 50%/10px 4px repeat-x}
+.steps li{position:relative}
+.steps .no{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#1b2630;border:1.5px solid #f47a2a;color:#ffa565;font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums;letter-spacing:.02em;transition:background .3s,color .3s}
+.steps li:hover .no{background:var(--org);color:#fff}
+.steps b{display:block;margin-top:22px;font-size:20px;font-weight:900;font-family:"Noto Sans TC",sans-serif;color:#fff;letter-spacing:.02em}
+.steps span:not(.no){display:block;margin-top:8px;color:#a9b5c0;font-size:15px;line-height:1.75;max-width:14em}
+/* 三方關係：三張卡排成三角形，點陣線標出彼此之間的契約 */
+.trio{position:relative;list-style:none;height:clamp(400px,36vw,440px)}
+.trio ul{list-style:none}
+.trio svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trio svg line{stroke:#56636f;stroke-width:2;stroke-dasharray:1 9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.trio svg line.hot{stroke:#f47a2a}
+.trio li{position:absolute;width:min(34%,340px);padding:22px 24px;border:1px solid #33414e;border-radius:16px;background:#22303b}
+.trio li:nth-child(1){left:50%;top:0;transform:translateX(-50%);border-color:rgba(244,122,42,.6);box-shadow:0 0 0 6px rgba(244,122,42,.08)}
+.trio li:nth-child(2){left:0;bottom:0}
+.trio li:nth-child(3){right:0;bottom:0}
+.trio b{display:block;font-size:19px;font-weight:900;font-family:"Noto Sans TC",sans-serif;color:#fff}
+.trio li:nth-child(1) b{color:#ffa565}
+.trio span{display:block;margin-top:8px;color:#a9b5c0;font-size:15px;line-height:1.7}
+.trio em{position:absolute;font-style:normal;font-size:13.5px;font-weight:700;letter-spacing:.06em;color:#c9d2da;background:#1b2630;padding:4px 10px;border-radius:999px;border:1px solid #3a4855;white-space:nowrap;transform:translate(-50%,-50%)}
+.trio em.e1{left:32.5%;top:52%}
+.trio em.e2{left:67.5%;top:52%}
+.trio em.e3{left:50%;top:90%}
+
+/* --- 服務區域：地名放大，點陣路線由北到南 --- */
+.route{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:46px;border-top:1px solid #e1e6eb}
+.route::before{content:"";position:absolute;left:0;right:0;top:-3px;height:5px;background:radial-gradient(circle,#b9c3cc 1.6px,transparent 2px) 0 50%/11px 5px repeat-x}
+.route li{position:relative}
+.route i{position:absolute;left:0;top:-56px;display:block;width:19px;height:19px;border-radius:50%;background:#fff;border:3.5px solid #3e5568}
+.route li.hq i{border-color:var(--org);box-shadow:0 0 0 7px rgba(244,122,42,.16)}
+.route b{display:block;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(46px,6.6vw,96px);line-height:1;color:var(--ink);letter-spacing:.02em}
+.route li.hq b{color:#d25d12}
+.route small{display:block;margin-top:14px;min-height:1.5em;font-size:14px;color:#7f8b96;font-weight:700;letter-spacing:.06em}
 .route li.hq small{color:#c2560f}
+.route-note{margin-top:clamp(40px,4vw,56px);max-width:44em;color:var(--sub);font-size:16px;line-height:1.8}
 .route-note a{color:var(--ink);font-weight:600;white-space:nowrap}
-.route-note{margin-top:34px;padding-top:22px;border-top:1px dashed #c9d1d8;color:var(--sub);font-size:15.5px;line-height:1.75}
-/* 關於日玖：數字格，最後一格放聯絡方式 */
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.nums>div{border:1px solid #e1e6eb;border-radius:14px;padding:22px 22px 20px;background:#fff;display:flex;flex-direction:column;gap:6px;min-height:132px;justify-content:flex-end}
-.nums b{font-family:Inter,"Noto Sans TC",sans-serif;font-weight:600;font-size:clamp(28px,2.6vw,38px);line-height:1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
-.nums b em{font-style:normal;font-family:"Noto Sans TC",sans-serif;font-size:.5em;font-weight:700;letter-spacing:0;margin-left:2px;color:var(--sub)}
-.nums span{color:#7f8b96;font-size:14px;font-weight:500}
-/* 聯絡格橫跨兩欄：5格在3欄（桌機）和2欄（平板、手機）都剛好排滿 */
-.nums .talk{grid-column:span 2;background:var(--ink);border-color:var(--ink);color:#fff;justify-content:space-between}
-.nums .talk span{color:#aab6c1}
-.nums .talk a{display:block;color:#fff;text-decoration:none;font-family:Inter,sans-serif;font-weight:600;font-size:clamp(22px,1.9vw,26px);letter-spacing:-.01em}
-.nums .talk a:hover{color:#ffb27a}
-.nums .talk small{display:block;margin-top:6px;color:#aab6c1;font-size:13px;line-height:1.6}
-.nums .talk a:focus-visible{outline:2px solid var(--org);outline-offset:3px}
+
+/* --- 常見問題 --- */
+.faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,80px);align-items:start}
+@media (min-width:961px){.faq-grid .sh{position:sticky;top:48px}}
+.faq{border-top:1px solid #dde3e8}
+.faq details{border-bottom:1px solid #dde3e8;transition:background .25s}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:24px 4px;font-size:18px;font-weight:700;color:var(--ink);transition:color .2s}
+.faq summary:hover{color:#c2560f}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #c9d1d8;background:linear-gradient(var(--org),var(--org)) 50%/11px 1.6px no-repeat,linear-gradient(var(--org),var(--org)) 50%/1.6px 11px no-repeat;transition:transform .3s,background-color .3s,border-color .3s;align-self:center}
+.faq details[open] summary::after{transform:rotate(45deg);border-color:var(--org)}
+.faq summary:focus-visible{outline:2px solid var(--org);outline-offset:3px;border-radius:2px}
+.faq p{padding:0 3em 24px 4px;color:var(--sub);font-size:15.5px;line-height:1.8}
+.faq p a{color:var(--ink);font-weight:600;white-space:nowrap}
+
+/* --- 關於日玖：1991 用點陣填字 --- */
+.nums{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:16px;align-items:stretch}
+.nums .yr{grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(26px,3vw,40px);border-radius:20px;background:var(--bg);overflow:hidden;position:relative}
+.nums .yr b{font-family:Inter,sans-serif;font-weight:800;font-size:clamp(110px,15vw,210px);line-height:.82;letter-spacing:-.05em;color:transparent;background:radial-gradient(circle,#1e2a35 2.2px,transparent 2.6px) 0 0/7px 7px;-webkit-background-clip:text;background-clip:text;transition:background-size .6s}
+.nums .yr:hover b{background-image:radial-gradient(circle,#f47a2a 2.2px,transparent 2.6px)}
+.nums .yr span{margin-top:18px;color:var(--sub);font-size:16px;font-weight:700;letter-spacing:.06em}
+.nums .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e1e6eb;border-radius:20px;background:#fff}
+.nums .row>div{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:clamp(22px,2.4vw,30px)}
+.nums .row>div+div{border-left:1px solid #e1e6eb}
+.nums .row b{font-family:Inter,"Noto Sans TC",sans-serif;font-weight:700;font-size:clamp(28px,2.7vw,40px);line-height:1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.nums .row span{color:#7f8b96;font-size:14px;font-weight:500}
+.nums .talk{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:clamp(22px,2.4vw,30px);border-radius:20px;background:linear-gradient(120deg,#c9530e,#e2661a);color:#fff}
+.nums .talk>span{font-size:15px;font-weight:700;letter-spacing:.04em;color:#fff3e8}
+.nums .talk a{display:block;color:#fff;text-decoration:none;font-family:Inter,sans-serif;font-weight:700;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.01em;background:linear-gradient(#fff,#fff) 0 100%/0 2px no-repeat;transition:background-size .35s}
+.nums .talk a:hover{background-size:100% 2px}
+.nums .talk a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.nums .talk small{display:block;margin-top:8px;color:#fff3e8;font-size:13.5px;line-height:1.6}
+
 @media (max-width:960px){
-  .sec .wrap{grid-template-columns:minmax(0,1fr);gap:30px}
-  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sec-head,.faq-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .jobs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jobs li{min-height:220px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:0}
+  .steps::before{left:22px;right:auto;top:22px;bottom:22px;width:4px;height:auto;background:radial-gradient(circle,#56636f 1.5px,transparent 1.9px) 50% 0/4px 10px repeat-y}
+  .steps li{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:22px;padding-bottom:26px}
+  .steps .no{grid-row:span 2;grid-column:1}
+  .steps b{grid-column:2;margin-top:10px}
+  .steps span:not(.no){grid-column:2;max-width:none}
+  .trio{height:auto;display:grid;gap:12px}
+  .trio svg,.trio em{display:none}
+  .trio ul{display:grid;gap:12px}
+  .trio li{position:static;width:auto;transform:none!important}
+  .nums{grid-template-columns:minmax(0,1fr)}
+  .nums .yr{grid-row:auto}
 }
 @media (max-width:600px){
-  .jobs{grid-template-columns:minmax(0,1fr);gap:10px}
-  .jobs li{padding:18px}
-  .ways li{grid-template-columns:minmax(0,1fr);padding:18px 0}
-  .steps li{grid-template-columns:2.4em minmax(0,1fr);padding:18px 0}
-  .steps span{grid-column:2}
-  /* 路線改直的，由上到下＝由北到南 */
-  .route{grid-template-columns:minmax(0,1fr);padding-top:0;gap:0}
-  .route::before{left:7px;right:auto;top:12px;bottom:12px;width:3px;height:auto;background:radial-gradient(circle,#b9c3cc 1.4px,transparent 1.8px) 50% 0/3px 9px repeat-y}
-  .route li{display:flex;align-items:baseline;gap:16px;text-align:left;padding:10px 0}
-  .route i{margin:0;flex:none;transform:translateY(-2px)}
-  .route b{margin-top:0;font-size:26px}
-  .route small{margin-top:0;min-height:0}
-  .nums>div{min-height:112px;padding:18px}
-  .nums .talk a{font-size:20px}
+  .jobs{grid-template-columns:minmax(0,1fr);gap:12px}
+  .jobs li{min-height:0;padding:22px}
+  .jobs b{margin-top:22px}
+  .ways{grid-template-columns:minmax(0,1fr);gap:22px}
+  .ways li,.ways li+li{padding:0;border:0}
+  .route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px;border-top:0;padding-top:0}
+  .route::before{display:none}
+  .route i{position:static;margin-bottom:14px}
+  .route b{font-size:15vw}
+  .nums .row{grid-template-columns:minmax(0,1fr)}
+  .nums .row>div+div{border-left:0;border-top:1px solid #e1e6eb}
+  .nums .row>div{flex-direction:row;align-items:baseline;justify-content:space-between}
+  .nums .talk{flex-direction:column;align-items:flex-start}
+  .faq summary{font-size:16.5px;padding:20px 2px}
 }
 </style>
 
 <section class="sec after" id="service" aria-labelledby="service-t">
 <div class="wrap">
-  <div class="sh">
-    <span class="kick">派遣服務</span>
-    <h2 id="service-t" tabindex="-1">派哪些人、<br>怎麼合作</h2>
+  <div class="sec-head">
+    <div class="sh">
+      <span class="kick">派遣服務</span>
+      <h2 id="service-t" tabindex="-1">派哪些人、<br>怎麼合作</h2>
+    </div>
     <p>日玖國際是新竹的人力派遣公司，替新竹、桃園、湖口、竹南的企業派遣製造業現場、物流倉儲和行政文書人力。缺額10人以上就適合用派遣，人要放多久、放多少，可以照你的排程來談。</p>
   </div>
-  <div>
-    <div class="blk">
-      <h3>桃竹企業常派的職務</h3>
-      <ul class="jobs">
-        <li><b>產線作業員</b><span>製造業和科技廠的組裝、加工、上下料</span></li>
-        <li><b>技術員／品檢</b><span>機台操作、設備巡檢，外觀檢查與量測</span></li>
-        <li><b>物流倉儲</b><span>進出貨、揀貨、盤點和包裝出貨</span></li>
-        <li><b>行政文書</b><span>資料建檔、文件整理、行政庶務</span></li>
-      </ul>
-    </div>
-    <div class="blk">
-      <h3>派遣合作方式</h3>
-      <ul class="ways">
-        <li><b>長期派遣</b><span>固定需要的人力，長期派到你的公司上班。</span></li>
-        <li><b>派遣轉正職</b><span>先用派遣上工，做得合適再轉成你公司的正職。</span></li>
-        <li><b>代管薪資與勞健保</b><span>人員的薪資發放、勞健保加退保交給日玖處理。</span></li>
-      </ul>
-    </div>
+  <div class="blk">
+    <h3>桃竹企業常派的職務</h3>
+    <ul class="jobs">
+      <li><svg class="pic" viewBox="0 0 66 66" aria-hidden="true"><circle cx="27" cy="3" r="2.2" style="--d:112ms"/><circle cx="33" cy="3" r="2.2" style="--d:140ms"/><circle cx="39" cy="3" r="2.2" style="--d:168ms"/><circle cx="9" cy="9" r="2.2" style="--d:56ms"/><circle cx="27" cy="9" r="2.2" style="--d:140ms"/><circle cx="33" cy="9" r="2.2" style="--d:168ms"/><circle cx="39" cy="9" r="2.2" style="--d:196ms"/><circle cx="57" cy="9" r="2.2" style="--d:280ms"/><circle cx="3" cy="15" r="2.2" style="--d:56ms"/><circle cx="9" cy="15" r="2.2" style="--d:84ms"/><circle cx="15" cy="15" r="2.2" style="--d:112ms"/><circle cx="21" cy="15" r="2.2" style="--d:140ms"/><circle cx="27" cy="15" r="2.2" style="--d:168ms"/><circle cx="33" cy="15" r="2.2" style="--d:196ms"/><circle cx="39" cy="15" r="2.2" style="--d:224ms"/><circle cx="45" cy="15" r="2.2" style="--d:252ms"/><circle cx="51" cy="15" r="2.2" style="--d:280ms"/><circle cx="57" cy="15" r="2.2" style="--d:308ms"/><circle cx="63" cy="15" r="2.2" style="--d:336ms"/><circle cx="9" cy="21" r="2.2" style="--d:112ms"/><circle cx="15" cy="21" r="2.2" style="--d:140ms"/><circle cx="21" cy="21" r="2.2" style="--d:168ms"/><circle cx="45" cy="21" r="2.2" style="--d:280ms"/><circle cx="51" cy="21" r="2.2" style="--d:308ms"/><circle cx="57" cy="21" r="2.2" style="--d:336ms"/><circle cx="3" cy="27" r="2.2" style="--d:112ms"/><circle cx="9" cy="27" r="2.2" style="--d:140ms"/><circle cx="15" cy="27" r="2.2" style="--d:168ms"/><circle cx="51" cy="27" r="2.2" style="--d:336ms"/><circle cx="57" cy="27" r="2.2" style="--d:364ms"/><circle cx="63" cy="27" r="2.2" style="--d:392ms"/><circle cx="3" cy="33" r="2.2" style="--d:140ms"/><circle cx="9" cy="33" r="2.2" style="--d:168ms"/><circle cx="15" cy="33" r="2.2" style="--d:196ms"/><circle cx="33" cy="33" r="2.2" style="--d:280ms"/><circle cx="51" cy="33" r="2.2" style="--d:364ms"/><circle cx="57" cy="33" r="2.2" style="--d:392ms"/><circle cx="63" cy="33" r="2.2" style="--d:420ms"/><circle cx="3" cy="39" r="2.2" style="--d:168ms"/><circle cx="9" cy="39" r="2.2" style="--d:196ms"/><circle cx="15" cy="39" r="2.2" style="--d:224ms"/><circle cx="51" cy="39" r="2.2" style="--d:392ms"/><circle cx="57" cy="39" r="2.2" style="--d:420ms"/><circle cx="63" cy="39" r="2.2" style="--d:448ms"/><circle cx="9" cy="45" r="2.2" style="--d:224ms"/><circle cx="15" cy="45" r="2.2" style="--d:252ms"/><circle cx="21" cy="45" r="2.2" style="--d:280ms"/><circle cx="45" cy="45" r="2.2" style="--d:392ms"/><circle cx="51" cy="45" r="2.2" style="--d:420ms"/><circle cx="57" cy="45" r="2.2" style="--d:448ms"/><circle cx="3" cy="51" r="2.2" style="--d:224ms"/><circle cx="9" cy="51" r="2.2" style="--d:252ms"/><circle cx="15" cy="51" r="2.2" style="--d:280ms"/><circle cx="21" cy="51" r="2.2" style="--d:308ms"/><circle cx="27" cy="51" r="2.2" style="--d:336ms"/><circle cx="33" cy="51" r="2.2" style="--d:364ms"/><circle cx="39" cy="51" r="2.2" style="--d:392ms"/><circle cx="45" cy="51" r="2.2" style="--d:420ms"/><circle cx="51" cy="51" r="2.2" style="--d:448ms"/><circle cx="57" cy="51" r="2.2" style="--d:476ms"/><circle cx="63" cy="51" r="2.2" style="--d:504ms"/><circle cx="9" cy="57" r="2.2" style="--d:280ms"/><circle cx="27" cy="57" r="2.2" style="--d:364ms"/><circle cx="33" cy="57" r="2.2" style="--d:392ms"/><circle cx="39" cy="57" r="2.2" style="--d:420ms"/><circle cx="57" cy="57" r="2.2" style="--d:504ms"/><circle cx="27" cy="63" r="2.2" style="--d:392ms"/><circle cx="33" cy="63" r="2.2" style="--d:420ms"/><circle cx="39" cy="63" r="2.2" style="--d:448ms"/></svg><span class="no">01</span><b>產線作業員</b><span>製造業和科技廠的組裝、加工、上下料</span></li>
+      <li><svg class="pic" viewBox="0 0 66 66" aria-hidden="true"><circle cx="15" cy="3" r="2.2" style="--d:56ms"/><circle cx="21" cy="3" r="2.2" style="--d:84ms"/><circle cx="27" cy="3" r="2.2" style="--d:112ms"/><circle cx="33" cy="3" r="2.2" style="--d:140ms"/><circle cx="39" cy="3" r="2.2" style="--d:168ms"/><circle cx="9" cy="9" r="2.2" style="--d:56ms"/><circle cx="45" cy="9" r="2.2" style="--d:224ms"/><circle cx="3" cy="15" r="2.2" style="--d:56ms"/><circle cx="51" cy="15" r="2.2" style="--d:280ms"/><circle cx="3" cy="21" r="2.2" style="--d:84ms"/><circle cx="39" cy="21" r="2.2" style="--d:252ms"/><circle cx="51" cy="21" r="2.2" style="--d:308ms"/><circle cx="3" cy="27" r="2.2" style="--d:112ms"/><circle cx="15" cy="27" r="2.2" style="--d:168ms"/><circle cx="33" cy="27" r="2.2" style="--d:252ms"/><circle cx="51" cy="27" r="2.2" style="--d:336ms"/><circle cx="3" cy="33" r="2.2" style="--d:140ms"/><circle cx="21" cy="33" r="2.2" style="--d:224ms"/><circle cx="27" cy="33" r="2.2" style="--d:252ms"/><circle cx="51" cy="33" r="2.2" style="--d:364ms"/><circle cx="9" cy="39" r="2.2" style="--d:196ms"/><circle cx="45" cy="39" r="2.2" style="--d:364ms"/><circle cx="15" cy="45" r="2.2" style="--d:252ms"/><circle cx="21" cy="45" r="2.2" style="--d:280ms"/><circle cx="27" cy="45" r="2.2" style="--d:308ms"/><circle cx="33" cy="45" r="2.2" style="--d:336ms"/><circle cx="39" cy="45" r="2.2" style="--d:364ms"/><circle cx="45" cy="45" r="2.2" style="--d:392ms"/><circle cx="51" cy="45" r="2.2" style="--d:420ms"/><circle cx="45" cy="51" r="2.2" style="--d:420ms"/><circle cx="51" cy="51" r="2.2" style="--d:448ms"/><circle cx="57" cy="51" r="2.2" style="--d:476ms"/><circle cx="51" cy="57" r="2.2" style="--d:476ms"/><circle cx="57" cy="57" r="2.2" style="--d:504ms"/><circle cx="63" cy="57" r="2.2" style="--d:532ms"/><circle cx="57" cy="63" r="2.2" style="--d:532ms"/></svg><span class="no">02</span><b>技術員／品檢</b><span>機台操作、設備巡檢，外觀檢查與量測</span></li>
+      <li><svg class="pic" viewBox="0 0 66 66" aria-hidden="true"><circle cx="3" cy="3" r="2.2" style="--d:0ms"/><circle cx="9" cy="3" r="2.2" style="--d:28ms"/><circle cx="15" cy="3" r="2.2" style="--d:56ms"/><circle cx="21" cy="3" r="2.2" style="--d:84ms"/><circle cx="27" cy="3" r="2.2" style="--d:112ms"/><circle cx="33" cy="3" r="2.2" style="--d:140ms"/><circle cx="39" cy="3" r="2.2" style="--d:168ms"/><circle cx="45" cy="3" r="2.2" style="--d:196ms"/><circle cx="51" cy="3" r="2.2" style="--d:224ms"/><circle cx="57" cy="3" r="2.2" style="--d:252ms"/><circle cx="63" cy="3" r="2.2" style="--d:280ms"/><circle cx="3" cy="9" r="2.2" style="--d:28ms"/><circle cx="27" cy="9" r="2.2" style="--d:140ms"/><circle cx="33" cy="9" r="2.2" style="--d:168ms"/><circle cx="39" cy="9" r="2.2" style="--d:196ms"/><circle cx="63" cy="9" r="2.2" style="--d:308ms"/><circle cx="3" cy="15" r="2.2" style="--d:56ms"/><circle cx="27" cy="15" r="2.2" style="--d:168ms"/><circle cx="33" cy="15" r="2.2" style="--d:196ms"/><circle cx="39" cy="15" r="2.2" style="--d:224ms"/><circle cx="63" cy="15" r="2.2" style="--d:336ms"/><circle cx="3" cy="21" r="2.2" style="--d:84ms"/><circle cx="63" cy="21" r="2.2" style="--d:364ms"/><circle cx="3" cy="27" r="2.2" style="--d:112ms"/><circle cx="63" cy="27" r="2.2" style="--d:392ms"/><circle cx="3" cy="33" r="2.2" style="--d:140ms"/><circle cx="63" cy="33" r="2.2" style="--d:420ms"/><circle cx="3" cy="39" r="2.2" style="--d:168ms"/><circle cx="39" cy="39" r="2.2" style="--d:336ms"/><circle cx="45" cy="39" r="2.2" style="--d:364ms"/><circle cx="51" cy="39" r="2.2" style="--d:392ms"/><circle cx="63" cy="39" r="2.2" style="--d:448ms"/><circle cx="3" cy="45" r="2.2" style="--d:196ms"/><circle cx="63" cy="45" r="2.2" style="--d:476ms"/><circle cx="3" cy="51" r="2.2" style="--d:224ms"/><circle cx="39" cy="51" r="2.2" style="--d:392ms"/><circle cx="45" cy="51" r="2.2" style="--d:420ms"/><circle cx="51" cy="51" r="2.2" style="--d:448ms"/><circle cx="63" cy="51" r="2.2" style="--d:504ms"/><circle cx="3" cy="57" r="2.2" style="--d:252ms"/><circle cx="63" cy="57" r="2.2" style="--d:532ms"/><circle cx="3" cy="63" r="2.2" style="--d:280ms"/><circle cx="9" cy="63" r="2.2" style="--d:308ms"/><circle cx="15" cy="63" r="2.2" style="--d:336ms"/><circle cx="21" cy="63" r="2.2" style="--d:364ms"/><circle cx="27" cy="63" r="2.2" style="--d:392ms"/><circle cx="33" cy="63" r="2.2" style="--d:420ms"/><circle cx="39" cy="63" r="2.2" style="--d:448ms"/><circle cx="45" cy="63" r="2.2" style="--d:476ms"/><circle cx="51" cy="63" r="2.2" style="--d:504ms"/><circle cx="57" cy="63" r="2.2" style="--d:532ms"/><circle cx="63" cy="63" r="2.2" style="--d:560ms"/></svg><span class="no">03</span><b>物流倉儲</b><span>進出貨、揀貨、盤點和包裝出貨</span></li>
+      <li><svg class="pic" viewBox="0 0 66 66" aria-hidden="true"><circle cx="3" cy="3" r="2.2" style="--d:0ms"/><circle cx="9" cy="3" r="2.2" style="--d:28ms"/><circle cx="15" cy="3" r="2.2" style="--d:56ms"/><circle cx="21" cy="3" r="2.2" style="--d:84ms"/><circle cx="27" cy="3" r="2.2" style="--d:112ms"/><circle cx="33" cy="3" r="2.2" style="--d:140ms"/><circle cx="39" cy="3" r="2.2" style="--d:168ms"/><circle cx="3" cy="9" r="2.2" style="--d:28ms"/><circle cx="39" cy="9" r="2.2" style="--d:196ms"/><circle cx="45" cy="9" r="2.2" style="--d:224ms"/><circle cx="3" cy="15" r="2.2" style="--d:56ms"/><circle cx="39" cy="15" r="2.2" style="--d:224ms"/><circle cx="51" cy="15" r="2.2" style="--d:280ms"/><circle cx="3" cy="21" r="2.2" style="--d:84ms"/><circle cx="39" cy="21" r="2.2" style="--d:252ms"/><circle cx="45" cy="21" r="2.2" style="--d:280ms"/><circle cx="51" cy="21" r="2.2" style="--d:308ms"/><circle cx="57" cy="21" r="2.2" style="--d:336ms"/><circle cx="3" cy="27" r="2.2" style="--d:112ms"/><circle cx="15" cy="27" r="2.2" style="--d:168ms"/><circle cx="21" cy="27" r="2.2" style="--d:196ms"/><circle cx="27" cy="27" r="2.2" style="--d:224ms"/><circle cx="33" cy="27" r="2.2" style="--d:252ms"/><circle cx="57" cy="27" r="2.2" style="--d:364ms"/><circle cx="3" cy="33" r="2.2" style="--d:140ms"/><circle cx="57" cy="33" r="2.2" style="--d:392ms"/><circle cx="3" cy="39" r="2.2" style="--d:168ms"/><circle cx="15" cy="39" r="2.2" style="--d:224ms"/><circle cx="21" cy="39" r="2.2" style="--d:252ms"/><circle cx="27" cy="39" r="2.2" style="--d:280ms"/><circle cx="33" cy="39" r="2.2" style="--d:308ms"/><circle cx="39" cy="39" r="2.2" style="--d:336ms"/><circle cx="45" cy="39" r="2.2" style="--d:364ms"/><circle cx="57" cy="39" r="2.2" style="--d:420ms"/><circle cx="3" cy="45" r="2.2" style="--d:196ms"/><circle cx="57" cy="45" r="2.2" style="--d:448ms"/><circle cx="3" cy="51" r="2.2" style="--d:224ms"/><circle cx="15" cy="51" r="2.2" style="--d:280ms"/><circle cx="21" cy="51" r="2.2" style="--d:308ms"/><circle cx="27" cy="51" r="2.2" style="--d:336ms"/><circle cx="33" cy="51" r="2.2" style="--d:364ms"/><circle cx="39" cy="51" r="2.2" style="--d:392ms"/><circle cx="57" cy="51" r="2.2" style="--d:476ms"/><circle cx="3" cy="57" r="2.2" style="--d:252ms"/><circle cx="57" cy="57" r="2.2" style="--d:504ms"/><circle cx="3" cy="63" r="2.2" style="--d:280ms"/><circle cx="9" cy="63" r="2.2" style="--d:308ms"/><circle cx="15" cy="63" r="2.2" style="--d:336ms"/><circle cx="21" cy="63" r="2.2" style="--d:364ms"/><circle cx="27" cy="63" r="2.2" style="--d:392ms"/><circle cx="33" cy="63" r="2.2" style="--d:420ms"/><circle cx="39" cy="63" r="2.2" style="--d:448ms"/><circle cx="45" cy="63" r="2.2" style="--d:476ms"/><circle cx="51" cy="63" r="2.2" style="--d:504ms"/><circle cx="57" cy="63" r="2.2" style="--d:532ms"/></svg><span class="no">04</span><b>行政文書</b><span>資料建檔、文件整理、行政庶務</span></li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3>派遣合作方式</h3>
+    <ul class="ways">
+      <li><b>長期派遣</b><span>固定需要的人力，長期派到你的公司上班。</span></li>
+      <li><b>派遣轉正職</b><span>先用派遣上工，做得合適再轉成你公司的正職。</span></li>
+      <li><b>代管薪資與勞健保</b><span>人員的薪資發放、勞健保加退保交給日玖處理。</span></li>
+    </ul>
   </div>
 </div>
 </section>
 
-<section class="sec tint after" id="flow" aria-labelledby="flow-t">
+<section class="sec dark after" id="flow" aria-labelledby="flow-t">
 <div class="wrap">
-  <div class="sh">
-    <span class="kick">服務流程</span>
-    <h2 id="flow-t" tabindex="-1">從找人，<br>到上工以後</h2>
+  <div class="sec-head">
+    <div class="sh">
+      <span class="kick">服務流程</span>
+      <h2 id="flow-t" tabindex="-1">從找人，<br>到上工以後</h2>
+    </div>
     <p>日玖國際的派遣服務分五步：人才招募、職前準備、行政法令作業、工作追蹤、員工關懷。找人、雇用和後續照顧由日玖負責，人員在你的現場、照你的安排做事。</p>
   </div>
-  <div>
-    <div class="blk">
-      <h3>日玖做的五件事</h3>
-      <ol class="steps">
-        <li><span class="no">01</span><b>人才招募</b><span>照你的職務、人數和班別找人，先篩過一輪。</span></li>
-        <li><span class="no">02</span><b>職前準備</b><span>上工前跟人員講清楚工作內容、班別和報到方式。</span></li>
-        <li><span class="no">03</span><b>行政法令作業</b><span>雇用契約、薪資發放、勞健保加退保，由日玖辦理。</span></li>
-        <li><span class="no">04</span><b>工作追蹤</b><span>人員上工後，跟你確認出勤和做得順不順。</span></li>
-        <li><span class="no">05</span><b>員工關懷</b><span>持續關心人員的狀況，有問題早一點處理。</span></li>
-      </ol>
-    </div>
-    <div class="blk">
-      <h3>三方各自負責什麼</h3>
-      <ul class="ways">
+  <div class="blk">
+    <h3>日玖做的五件事</h3>
+    <ol class="steps">
+      <li><span class="no">01</span><b>人才招募</b><span>照你的職務、人數和班別找人，先篩過一輪。</span></li>
+      <li><span class="no">02</span><b>職前準備</b><span>上工前跟人員講清楚工作內容、班別和報到方式。</span></li>
+      <li><span class="no">03</span><b>行政法令作業</b><span>雇用契約、薪資發放、勞健保加退保，由日玖辦理。</span></li>
+      <li><span class="no">04</span><b>工作追蹤</b><span>人員上工後，跟你確認出勤和做得順不順。</span></li>
+      <li><span class="no">05</span><b>員工關懷</b><span>持續關心人員的狀況，有問題早一點處理。</span></li>
+    </ol>
+  </div>
+  <div class="blk">
+    <h3>三方各自負責什麼</h3>
+    <div class="trio">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="hot" x1="50" y1="14" x2="15" y2="90"/><line class="hot" x1="50" y1="14" x2="85" y2="90"/><line x1="15" y1="90" x2="85" y2="90"/></svg>
+      <em class="e1" aria-hidden="true">派遣契約</em><em class="e2" aria-hidden="true">雇用契約</em><em class="e3" aria-hidden="true">工作指示</em>
+      <ul>
         <li><b>日玖國際</b><span>跟派遣人員簽雇用契約、支付薪資；跟你的公司簽派遣契約。</span></li>
         <li><b>你的公司</b><span>給人員工作指示，派遣費用付給日玖。</span></li>
         <li><b>派遣人員</b><span>到你的現場上班，照現場的安排執行工作。</span></li>
@@ -686,25 +751,25 @@ h1 .b{color:var(--ink);padding-left:.12em}
 
 <section class="sec after" id="area" aria-labelledby="area-t">
 <div class="wrap">
-  <div class="sh">
-    <span class="kick">服務區域</span>
-    <h2 id="area-t" tabindex="-1">新竹、桃園、<br>湖口、竹南</h2>
+  <div class="sec-head">
+    <div class="sh">
+      <span class="kick">服務區域</span>
+      <h2 id="area-t" tabindex="-1">新竹、桃園、<br>湖口、竹南</h2>
+    </div>
     <p>日玖國際總公司在新竹市東區關新路，派遣服務涵蓋新竹、桃園、湖口、竹南。</p>
   </div>
-  <div>
-    <ol class="route" aria-label="服務區域，由北到南">
-      <li><i aria-hidden="true"></i><b>桃園</b><small>&nbsp;</small></li>
-      <li><i aria-hidden="true"></i><b>湖口</b><small>&nbsp;</small></li>
-      <li class="hq"><i aria-hidden="true"></i><b>新竹</b><small>總公司</small></li>
-      <li><i aria-hidden="true"></i><b>竹南</b><small>&nbsp;</small></li>
-    </ol>
-    <p class="route-note">總公司地址：新竹市東區關新路27號15樓之1。公司在這幾區，需求表的工作地點直接選就好；如果不確定算不算在範圍內，打<a href="tel:035643252">03-5643252</a>問一聲。</p>
-  </div>
+  <ol class="route" aria-label="服務區域，由北到南">
+    <li><i aria-hidden="true"></i><b>桃園</b><small>&nbsp;</small></li>
+    <li><i aria-hidden="true"></i><b>湖口</b><small>&nbsp;</small></li>
+    <li class="hq"><i aria-hidden="true"></i><b>新竹</b><small>總公司</small></li>
+    <li><i aria-hidden="true"></i><b>竹南</b><small>&nbsp;</small></li>
+  </ol>
+  <p class="route-note">總公司地址：新竹市東區關新路27號15樓之1。公司在這幾區，需求表的工作地點直接選就好；如果不確定算不算在範圍內，打<a href="tel:035643252">03-5643252</a>問一聲。</p>
 </div>
 </section>
 
 <section class="sec tint after" id="faq" aria-labelledby="faq-t">
-<div class="wrap">
+<div class="wrap faq-grid">
   <div class="sh">
     <span class="kick">常見問題</span>
     <h2 id="faq-t" tabindex="-1">合作前<br>常被問的事</h2>
@@ -724,17 +789,21 @@ h1 .b{color:var(--ink);padding-left:.12em}
 
 <section class="sec after" id="about" aria-labelledby="about-t">
 <div class="wrap">
-  <div class="sh">
-    <span class="kick">關於日玖</span>
-    <h2 id="about-t" tabindex="-1">從1991年起，<br>一直在桃竹做人力</h2>
+  <div class="sec-head">
+    <div class="sh">
+      <span class="kick">關於日玖</span>
+      <h2 id="about-t" tabindex="-1">從1991年起，<br>一直在桃竹做人力</h2>
+    </div>
     <p>日玖國際1991年在新竹成立，在新竹、桃園一帶做人力派遣已經超過30年，服務過300多家企業。</p>
   </div>
   <div class="nums">
-    <div><b>1991</b><span>成立</span></div>
-    <div><b>300+</b><span>服務過的企業</span></div>
-    <div><b data-copy="dispatch">3,000+</b><span>每月派遣人次</span></div>
-    <div><b data-copy="recruit">1,500+</b><span>每月招募人數</span></div>
-    <div class="talk"><span>想先用講的</span><div><a href="tel:035643252">03-5643252</a><small>週一至週五<br>09:00–17:45，紅字休<br>LINE @cxr5608i</small></div></div>
+    <div class="yr"><b>1991</b><span>成立</span></div>
+    <div class="row">
+      <div><b>300+</b><span>服務過的企業</span></div>
+      <div><b data-copy="dispatch">3,000+</b><span>每月派遣人次</span></div>
+      <div><b data-copy="recruit">1,500+</b><span>每月招募人數</span></div>
+    </div>
+    <div class="talk"><span>想先用講的</span><div><a href="tel:035643252">03-5643252</a><small>週一至週五 09:00–17:45，紅字休<br>LINE @cxr5608i</small></div></div>
   </div>
 </div>
 </section>
