@@ -563,6 +563,8 @@ h1 .b{color:var(--ink);padding-left:.12em}
 .steps li{position:relative}
 .steps .no{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#1b2630;border:1.5px solid #f47a2a;color:#ffa565;font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums;letter-spacing:.02em;transition:background .3s,color .3s}
 .steps li:hover .no{background:var(--org);color:#fff}
+.steps li.lit .no{background:var(--org);color:#fff;transform:scale(1.08);box-shadow:0 0 0 6px rgba(244,122,42,.18)}
+.steps .no{transition:background .4s,color .4s,transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
 .steps b{display:block;margin-top:22px;font-size:20px;font-weight:900;font-family:"Noto Sans TC",sans-serif;color:#fff;letter-spacing:.02em}
 .steps span:not(.no){display:block;margin-top:8px;color:#a9b5c0;font-size:15px;line-height:1.75;max-width:14em}
 /* 三方關係：淺色圖板，三張卡排成三角形；連線上的光點照方向流動（費用、薪資往前走，工作指示從公司到人員） */
@@ -2054,6 +2056,6 @@ copyBtn.addEventListener('click',async()=>{
  if('ResizeObserver' in window){const ro=new ResizeObserver(set);els.forEach(el=>ro.observe(el))}})();
 </script>
 <script>(()=>{const t=document.querySelector('.trio');if(!t)return;if(!('IntersectionObserver'in window)){t.classList.add('on');return}new IntersectionObserver(e=>t.classList.toggle('on',e[0].isIntersecting),{rootMargin:'80px 0px'}).observe(t)})();</script>
-<script>(()=>{if(!(matchMedia('(hover:none)').matches||location.hash=='#touchtest')||!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit');else if(e.boundingClientRect.top>0)e.target.classList.remove('lit')}),{rootMargin:'0px 0px -35% 0px'});document.querySelectorAll('.jobs li,.nums .yr').forEach(li=>io.observe(li))})();</script>
+<script>(()=>{if(!(matchMedia('(hover:none)').matches||location.hash=='#touchtest')||!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit');else if(e.boundingClientRect.top>0)e.target.classList.remove('lit')}),{rootMargin:'0px 0px -35% 0px'});document.querySelectorAll('.jobs li,.steps li,.nums .yr').forEach(li=>io.observe(li))})();</script>
 </body>
 </html>
