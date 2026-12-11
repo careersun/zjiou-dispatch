@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="lock">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -371,48 +371,12 @@ nav a.l:hover{color:#000}
 </style>
 <style>
 /* 進場遮罩：半透明霧白蓋在 hero 上，淡淡提示進去後點 logo 可以提需求；點一下（或往下滑、按鍵）淡出才進首頁。每次進站都出現 */
-.gate{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%;margin:0;padding:0 24px;border:0;background:rgba(245,246,247,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#67737f;font:inherit;text-align:center;cursor:pointer;transition:opacity .6s ease,visibility 0s linear .6s}
-.gate.off{opacity:0;visibility:hidden;pointer-events:none}
-.gate .g1{display:block;width:100%;text-align:center;font-family:"Noto Sans TC",sans-serif;font-size:clamp(17px,1.5vw,21px);font-weight:500;letter-spacing:.06em;line-height:1.6;color:#46525d;opacity:0;animation:gin .9s .25s ease forwards}
-.gate .g2{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.08em;color:#8d99a5;opacity:0;animation:gin .9s .6s ease forwards}
 /* 卡通手套點一下（微微往左上傾斜；svg 四周留6px，旋轉後的描邊才不會在手機上被裁掉）：指尖往下壓、陰影收緊，接觸點閃一下，再擴散兩圈細水波；一輪2.2秒 */
-.gate .tap{position:relative;display:block;flex:none;width:48px;height:76px;margin:0 auto 6px;opacity:0;animation:gin .9s .1s ease forwards}
-.gate .tap svg{position:absolute;left:-6px;top:12px;width:60px;height:70px;overflow:visible;transform-origin:25px 9px;filter:drop-shadow(0 4px 6px rgba(30,42,53,.14));animation:press 2.2s cubic-bezier(.4,0,.2,1) infinite}
-.gate .tap .o{fill:#fff;stroke:#1e2a35;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-.gate .tap .l{fill:none;stroke:#1e2a35;stroke-width:2.1;stroke-linecap:round}
-.gate .rp{position:absolute;left:19px;top:21px}
-.gate .rp b{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--org);opacity:0;animation:tapd 2.2s ease-out infinite}
-.gate .rp i{position:absolute;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--org);opacity:0;transform:scale(.12);animation:tapw 2.2s cubic-bezier(.2,.7,.3,1) infinite}
-.gate .rp i:nth-of-type(2){animation-delay:.22s}
 @keyframes press{0%,16%,58%,100%{transform:none;filter:drop-shadow(0 4px 6px rgba(30,42,53,.14))}28%{transform:translateY(2px) scale(.94);filter:drop-shadow(0 1px 2px rgba(30,42,53,.2))}}
 @keyframes tapd{0%,25%{opacity:0;transform:scale(.4)}29%{opacity:.45;transform:scale(1)}62%,100%{opacity:0;transform:scale(1.5)}}
 @keyframes tapw{0%,27%{opacity:0;transform:scale(.12)}31%{opacity:.8}88%,100%{opacity:0;transform:scale(1)}}
 @keyframes gin{from{opacity:0;transform:translateY(6px)}to{opacity:.9;transform:none}}
-@media (prefers-reduced-motion:reduce){.gate .g1,.gate .g2,.gate .tap{opacity:.9}}
-.gate:focus-visible{outline:none}
-@media (max-width:760px){.gate .g1{font-size:16px}}
 </style>
-<button class="gate" type="button" id="gate" aria-label="進入畫面後請點擊，可立即提出需求"><span class="tap" aria-hidden="true"><span class="rp"><b></b><i></i><i></i></span><svg viewBox="-6 -6 60 70"><g transform="rotate(-12 19 3)"><rect class="o" x="17.5" y="44" width="20" height="8.5" rx="4.2"/><path class="o" d="M14 27V8a5 5 0 0 1 10 0v11C27 16.5 31.5 17 32.5 20.5C35.5 19.5 39 21.5 39 25C41.5 26.5 42.5 29.5 42 32V37C42 43 37 46.5 31 46.5H22C18.5 46.5 16 45 14 42.5L6 34.5C3.5 32 4.5 27.5 8.5 27.5C10.5 27.5 12.5 28.5 14 30Z"/><path class="l" d="M24 19c.3 3 .9 5.4 2.2 7.4M32.5 20.5c.2 2.4.7 4.3 1.7 5.8M25 35.5l.4 5.5M29.6 35l.2 6M34.2 35.5l-.2 5"/></g></svg></span><span class="g1">進入畫面後請點擊<br>可立即提出需求</span></button>
-<script>
-{
-const g=document.getElementById('gate');
-{
-  const close=()=>{
-    if(!g.isConnected||g.classList.contains('off'))return;
-    g.classList.add('off');
-    if(typeof gtag==='function')gtag('event','gate_enter');
-    setTimeout(()=>g.remove(),700);
-  };
-  g.addEventListener('click',close);
-  window.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-  window.addEventListener('wheel',e=>{if(e.deltaY>0)close()},{passive:true});
-  let sy=null;
-  window.addEventListener('touchstart',e=>{sy=e.touches[0].clientY},{passive:true});
-  window.addEventListener('touchmove',e=>{if(sy!=null&&sy-e.touches[0].clientY>24)close()},{passive:true});
-  requestAnimationFrame(()=>g.focus({preventScroll:true}));
-}
-}
-</script>
 <section class="hero">
 <canvas id="dots" aria-hidden="true"></canvas>
 <nav>
@@ -492,6 +456,17 @@ h1 .b{color:var(--ink);padding-left:.12em}
   fill:color-mix(in srgb,var(--ink),var(--org) calc(var(--wave-light,0)*100%));
 }
 
+/* 主要按鈕：實心橘色，從廣告進來一眼就知道要按這裡 */
+.cta a{background:#d9601a;color:#fff;padding:15px 22px 15px 28px;border-radius:999px;box-shadow:0 12px 26px -12px rgba(217,96,26,.6),inset 0 1px 0 rgba(255,255,255,.18);transition:background .25s,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.cta a:hover,.cta a:focus-visible{background:#c4520f;transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(196,82,15,.65)}
+.cta a:active{transform:translateY(0) scale(.98)}
+.cta .trail i{background:rgba(255,255,255,.4);animation-name:runw}
+.cta svg circle{fill:#fff}
+.cta a:hover .trail i,.cta a:focus-visible .trail i,.hero.linked .cta .trail i{background:#fff;animation-name:hotw}
+.cta a:hover svg circle,.cta a:focus-visible svg circle,.hero.linked .cta svg circle{fill:#fff}
+.cta a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:999px}
+@keyframes runw{0%,22%,100%{background:rgba(255,255,255,.4)}9%{background:#fff}}
+@keyframes hotw{0%,45%,100%{background:#fff;transform:scale(1)}18%{background:#ffe2cc;transform:scale(1.6)}}
 </style>
 <div class="copy">
   <h1><span class="k">新竹桃園｜人力派遣</span><span class="a">交期不會等你</span><span class="b">人在哪裡？</span></h1>
@@ -1014,6 +989,28 @@ html.menu .sheet{opacity:1;visibility:visible;transition:opacity .28s ease}
 <p class="fine">© 2026 日玖國際</p>
 </footer>
 
+<style>
+/* 捲過首屏後浮在畫面下方的填表按鈕；表單出現在畫面上時自動收起 */
+.dock{position:fixed;z-index:45;right:var(--edge);bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:7px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 40px -18px rgba(30,42,53,.45),0 0 0 1px rgba(30,42,53,.07);transform:translateY(24px);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .45s}
+.dock.on{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.dock a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-family:"Noto Sans TC",sans-serif;font-weight:700;font-size:16px;letter-spacing:.03em;text-decoration:none;transition:background .25s,border-color .25s,color .25s,transform .2s}
+.dock .d-form{background:#d9601a;color:#fff}
+.dock .d-form:hover{background:#c4520f;transform:translateY(-1px)}
+.dock .d-form svg{display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.dock .d-form:hover svg{transform:translateX(3px)}
+.dock .d-line{color:var(--ink);border:1px solid #d5dce2}
+.dock .d-line:hover{border-color:#06c755;color:#05a347}
+.dock a:active{transform:scale(.97)}
+.dock a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+html.menu .dock{visibility:hidden}
+@media (max-width:760px){
+  .dock{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));border-radius:18px;padding:6px}
+  .dock a{padding:0 12px;border-radius:13px}
+  .dock .d-form{flex:1.7}.dock .d-line{flex:1}
+  .foot{padding-bottom:104px}
+}
+</style>
+<div class="dock" id="dock"><a class="d-form" href="#demand">填寫人力需求<svg width="13" height="11" viewBox="0 0 13 11" aria-hidden="true"><g fill="currentColor"><circle cx="1.5" cy="5.5" r="1.4"/><circle cx="5.5" cy="5.5" r="1.4"/><circle cx="9.5" cy="5.5" r="1.4"/><circle cx="7" cy="1.6" r="1.4"/><circle cx="7" cy="9.4" r="1.4"/></g></svg></a><a class="d-line" href="https://line.me/R/ti/p/@cxr5608i">LINE 諮詢</a></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="網站選單" hidden>
   <div class="sheet-top">
     <img src="logo.png" alt="日玖國際 CareerSun" width="116" height="36">
@@ -1036,7 +1033,7 @@ html.menu .sheet{opacity:1;visibility:visible;transition:opacity .28s ease}
 {
 const cv=document.getElementById('dots'),ctx=cv.getContext('2d'),hero=cv.parentElement,meet=document.querySelector('.meet'),markEl=meet.querySelector('.mark'),copyEl=document.querySelector('.copy'),ctaEl=document.querySelector('.cta a');
 // 互動狀態：游標實際位置 ptr、平滑後的位置 ps、散開強度 pa（進出時淡入淡出）、兩手接上的程度 conn（0~1）
-const ptr={x:-1e4,y:-1e4,in:false},ps={x:-1e4,y:-1e4};let pa=0,conn=0,overMark=false,overCta=false,tilt=0;
+const ptr={x:-1e4,y:-1e4,in:false},ps={x:-1e4,y:-1e4};let pa=0,conn=0,overMark=false,overCta=false,tilt=0,yaw=0,gyro=null;
 // 回饋動畫：kickT＝擋下捲動的時間點，teaseT＝閒置提示開始的時間點；teaseA/teaseR/teaseJ＝提示時手往前、往後、微抖的量
 let kickTap=0,kickT=-1e9,teaseT=-1e9,teaseA=0,teaseR=0,teaseJ=0,flash=0;
 let zones=[],quietMask=null,tagHole=null,sayA=0,logoImg=null,logoData=null,logoZ=null,cyFix=null;
@@ -1164,7 +1161,7 @@ function layout(){
     tagHole[j*cols+i]=1-q;
   }}
   // 只在手會出現的那幾列算點（含呼吸擺動的餘裕），上方文字區整段跳過
-  {const pad=.5*IW*b.k*.04+lr0*.04+8,half=.53*IH*b.k/2;
+  {const half=.53*IH*b.k/2,pad=.5*IW*b.k*.04+lr0*.04+8+half*.4;
    let a=Math.max(0,Math.floor((cy-half-pad)/rowStep)),z=Math.min(rows,Math.ceil((cy+half+pad)/rowStep)+1);
    a&=~1;j0=a;nr=Math.max(2,z-a);}
   MW=2*cols+2;
@@ -1256,8 +1253,16 @@ function drawField(g,keys,t){
     const dx=tipX-(tp[0]-rc[0])*IW*k,dy=cy-dh/2+fy,tipY=dy+(tp[1]-rc[1])*IH*k;
     g.setTransform(cols/W,0,0,rows/H,0,0);
     g.translate(tipX,tipY);g.rotate(rot);g.scale(sc,sc);g.translate(-tipX,-tipY);
-    g.drawImage(tiles[key],dx,dy,dw,dh);
-    tipPos[n]={x:tipX,y:tipY};
+    // 立體：整組畫面繞 logo 中線轉（yaw），手切成直條各自算透視，離鏡頭近的放大、遠的縮小變淡
+    const ct=Math.cos(yaw),st=Math.sin(yaw),F=Math.max(W,900)*1.1,T=tiles[key],tw=T.width,th=T.height,N=W<760?16:28;
+    const P=x=>F/(F+(x-lx)*st),PX=x=>lx+(x-lx)*ct*P(x);
+    for(let s=0;s<N;s++){
+      const x0=dx+dw*s/N,x1=dx+dw*(s+1)/N,pm=P((x0+x1)/2),X0=PX(x0),X1=PX(x1);
+      g.globalAlpha=Math.min(1,Math.max(.3,pm*pm*pm));
+      g.drawImage(T,tw*s/N,0,tw/N,th,Math.min(X0,X1),cy+(dy-cy)*pm,Math.abs(X1-X0)+.5,dh*pm);
+    }
+    g.globalAlpha=1;
+    const pt=P(tipX);tipPos[n]={x:PX(tipX),y:cy+(tipY-cy)*pt};
   });
 }
 
@@ -1326,7 +1331,7 @@ function render(T){
     else if(sayOn&&sayI<.25){if(!sayLow)sayLow=performance.now();else if(performance.now()-sayLow>340){sayLow=0;setSay(false)}}
     else sayLow=0;
     const gs=1+.03*glow,gx=logoZ.x,gy=logoZ.y;
-    const paths=[new Path2D(),new Path2D()];
+    const paths=[new Path2D(),new Path2D()],cy3=Math.cos(yaw);
     const LR=LS*(DPR<1.5?.47:.42);
     for(let n=0;n<logoData.length;n+=6){
       const o=logoData[n+3],s=logoData[n+4],j=logoData[n+5];
@@ -1334,9 +1339,10 @@ function render(T){
       let v=logoData[n+2]*pulse*(.95+.05*Math.sin(t*2.6+s*36)*(1-hold));
       let lv=0;for(let q=4;q>0;q--)if(v>=LEVELS[q]-.13){lv=q;break}
       if(!lv)continue;
-      const rad=(lv===1?LR*.38:LR*LEVELS[lv])*gs,q=push(gx+(logoData[n]+shift-gx)*gs,gy+(logoData[n+1]-gy)*gs,.35*(1-conn)),x=q[0],y=q[1];
+      const rad=(lv===1?LR*.38:LR*LEVELS[lv])*gs,q=push(gx+(logoData[n]+shift-gx)*gs*cy3,gy+(logoData[n+1]-gy)*gs,.35*(1-conn)),x=q[0],y=q[1];
       paths[o].moveTo(x+rad,y);paths[o].arc(x,y,rad,0,6.2832);
     }
+    ctx.save();ctx.translate(Math.sin(yaw)*-9,5);ctx.globalAlpha=.1;ctx.fillStyle=LOGO_INK;ctx.fill(paths[0]);ctx.fill(paths[1]);ctx.restore();
     ctx.fillStyle=LOGO_INK;ctx.fill(paths[0]);
     ctx.fillStyle=ORG;ctx.fill(paths[1]);
   }
@@ -1347,7 +1353,7 @@ function render(T){
     for(let n=0;n<N;n++){
       const a=rot+n/N*6.2832,w=.55+.45*Math.sin(n*.9-t*3);
       const rad=dot*w*Math.min(1,conn*1.4);if(rad<.3)continue;
-      const x=logoZ.x+Math.cos(a)*rr,y=logoZ.y+Math.sin(a)*rr;
+      const x=logoZ.x+Math.cos(a)*rr*Math.cos(yaw),y=logoZ.y+Math.sin(a)*rr;
       ctx.moveTo(x+rad,y);ctx.arc(x,y,rad,0,6.2832);
     }
     ctx.globalAlpha=Math.min(1,conn*1.2+flash);ctx.fill();ctx.globalAlpha=1;
@@ -1383,6 +1389,10 @@ function loop(now){
   pa+=((ptr.in?1:0)-pa)*ease(ptr.in?9:4,dt);
   sayA+=((sayOn?1:0)-sayA)*ease(sayOn?5:3,dt);
   {const tt=ptr.in&&H?Math.max(-.5,Math.min(.5,(ps.y-band().cy)/H)):0;tilt+=(tt-tilt)*ease(2.5,dt)}
+  // 轉的角度：滑鼠或手指在哪邊就轉向哪邊；沒有操作時自己慢慢左右轉，手機可用傾斜控制
+  {const cx=logoZ?logoZ.x:W/2,amp=W<760?.36:.46;
+   const tg=ptr.in&&W?Math.max(-1,Math.min(1,(ps.x-cx)/(W*.5)))*amp:Math.max(-amp,Math.min(amp,(gyro!=null?gyro*amp*.8:0)+.24*Math.sin((now-t0)/1000*2*Math.PI/12)));
+   yaw+=(tg-yaw)*ease(ptr.in?3.4:1.4,dt)}
   // 靠近 logo 時逐步接上；停在 logo 或 CTA 上就完全接上
   let target=0;
   if(overMark||overCta)target=1;
@@ -1414,6 +1424,7 @@ if(!still){
   hero.addEventListener('pointermove',at);
   hero.addEventListener('pointerdown',at);
   hero.addEventListener('pointerleave',()=>{ptr.in=false});
+  window.addEventListener('deviceorientation',e=>{if(e.gamma!=null)gyro=Math.max(-1,Math.min(1,e.gamma/28))},{passive:true});
   hero.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(()=>{ptr.in=false},900)});
   markEl.addEventListener('pointerenter',()=>overMark=true);
   markEl.addEventListener('pointerleave',()=>overMark=false);
@@ -1694,7 +1705,14 @@ function goTo(id){
 // 鍵盤用 Tab 離開 hero、跳進下面的內容，就當作要往下看：解鎖並捲到那個元素
 document.addEventListener('focusin',e=>{if(locked&&e.target.closest&&e.target.closest('.after')){unlock();e.target.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}});
 function goForm(e){e.preventDefault();goTo('demand')}
-document.querySelectorAll('.cta a,.meet .mark').forEach(a=>a.addEventListener('click',goForm));
+document.querySelectorAll('.cta a,.meet .mark,.dock .d-form').forEach(a=>a.addEventListener('click',goForm));
+// 浮動填表按鈕：首屏的主按鈕捲出畫面後出現，表單在畫面上時收起
+{const dock=document.getElementById('dock'),ctaA=document.querySelector('.cta a'),card=document.querySelector('#demand .card')||sec;
+ if(dock&&ctaA&&'IntersectionObserver' in window){
+  let heroOn=true,formOn=false;const sync=()=>dock.classList.toggle('on',!heroOn&&!formOn);
+  new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;sync()}).observe(ctaA);
+  new IntersectionObserver(es=>{formOn=es[0].isIntersecting;sync()},{rootMargin:'0px 0px -25% 0px'}).observe(card);
+ }}
 // 選單、頁尾的段落連結：點了也算解鎖，然後捲到那一段
 document.querySelectorAll('nav a.l,a.jump').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();const id=a.getAttribute('href').slice(1);
