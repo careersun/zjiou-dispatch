@@ -533,6 +533,10 @@ h1 .b{color:var(--ink);padding-left:.12em}
 .jobs .pic{width:clamp(64px,6vw,84px);height:auto;display:block}
 .jobs .pic circle{fill:#9aa6b1;transition:fill .35s ease;transition-delay:0s}
 .jobs li:hover .pic circle{fill:var(--org);transition-delay:var(--d)}
+.jobs li.lit{border-color:rgba(244,122,42,.45);box-shadow:0 22px 44px -30px rgba(244,122,42,.45);transform:translateY(-2px)}
+.jobs li.lit .pic circle{fill:var(--org);transition-delay:var(--d)}
+.jobs li.lit .no{color:var(--org)}
+.jobs .no{transition:color .35s}
 .jobs .no{position:absolute;right:24px;top:26px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#aab6c1;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .jobs b{display:block;margin-top:auto;font-size:clamp(21px,1.8vw,24px);font-weight:900;font-family:"Noto Sans TC",sans-serif;color:var(--ink);letter-spacing:.02em}
 .jobs span{display:block;margin-top:8px;min-height:3.4em;color:var(--sub);font-size:15px;line-height:1.7}
@@ -2049,5 +2053,6 @@ copyBtn.addEventListener('click',async()=>{
  if('ResizeObserver' in window){const ro=new ResizeObserver(set);els.forEach(el=>ro.observe(el))}})();
 </script>
 <script>(()=>{const t=document.querySelector('.trio');if(!t)return;if(!('IntersectionObserver'in window)){t.classList.add('on');return}new IntersectionObserver(e=>t.classList.toggle('on',e[0].isIntersecting),{rootMargin:'80px 0px'}).observe(t)})();</script>
+<script>(()=>{if(!matchMedia('(hover:none)').matches||!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.jobs li').forEach(li=>io.observe(li))})();</script>
 </body>
 </html>
