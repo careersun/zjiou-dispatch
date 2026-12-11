@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>AW test</title>
+<script>
+// 攔截所有送往 Google 的追蹤請求：只記錄，不真的送出
+window.__log=[];
+var BL=/google-analytics\.com|analytics\.google\.com|googleadservices\.com|doubleclick\.net|google\.com\/(pagead|ccm|rmkt|measurement)|\/g\/collect|googletagmanager\.com\/(td|a\?|ccm)|google\.com\.tw\/(pagead|ccm|rmkt)/;
+function L(k,u){u=String(u);var m=u.match(/[?&]tid=([^&]+)/);var id=m?m[1]:'';var e=(u.match(/[?&]en=([^&]+)/)||[])[1]||'';var lab=(u.match(/[?&]label=([^&]+)/)||[])[1]||'';__log.push(k+' | '+u.split('?')[0].replace(/^https?:\/\//,'')+' | tid='+id+' en='+decodeURIComponent(e)+' label='+lab);}
+var of=window.fetch;window.fetch=function(u,o){var s=String(u&&u.url||u);if(BL.test(s)){L('fetch',s);if(o&&o.body&&typeof o.body=='string')__log.push('   body: '+o.body.slice(0,200));return Promise.resolve(new Response('',{status:204}))}return of.apply(this,arguments)};
+var sb=navigator.sendBeacon&&navigator.sendBeacon.bind(navigator);navigator.sendBeacon=function(u,d){if(BL.test(String(u))){L('beacon',u);if(typeof d=='string')__log.push('   body: '+d.slice(0,200));return true}return sb(u,d)};
+var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(BL.test(String(u))){L('xhr',u);u='data:,'}return xo.apply(this,[m,u].concat([].slice.call(arguments,2)))};
+['HTMLImageElement','HTMLIFrameElement','HTMLScriptElement'].forEach(function(c){var P=window[c].prototype,d=Object.getOwnPropertyDescriptor(P,'src');Object.defineProperty(P,'src',{configurable:true,get:function(){return d.get.call(this)},set:function(v){if(BL.test(String(v))){L(c.replace('HTML','').replace('Element','').toLowerCase(),v);return}d.set.call(this,v)}})});
+var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(n=='src'&&BL.test(String(v))){L('attr',v);return}return sa.apply(this,arguments)};
+var V=(location.search.match(/v=(\w)/)||[])[1]||'A';
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N4Q6Z6J9"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+var S=function(src){var s=document.createElement('script');s.async=1;s.src=src;document.head.appendChild(s)};
+if(V=='A'){S('https://www.googletagmanager.com/gtag/js?id=AW-18319232545');gtag('config','AW-18319232545');}
+if(V=='B'){S('https://www.googletagmanager.com/gtag/js?id=AW-18319232545');}
+if(V=='C'){S('https://www.googletagmanager.com/gtag/js?id=AW-18319232545');gtag('config','AW-18319232545',{send_page_view:false});}
+function conv(){if(V=='D'){new Image().src='https://www.googleadservices.com/pagead/conversion/18319232545/?label=aOuOCJzKkckdEKGcpZ9E&guid=ON&script=0';}else{gtag('event','conversion',{'send_to':'AW-18319232545/aOuOCJzKkckdEKGcpZ9E'});}}
+function cp(){gtag('event','click_phone',{link_location:'test',send_to:'G-QYLRYMVGY9'});}
+function cpn(){gtag('event','click_phone',{link_location:'test'});}
+setInterval(function(){document.getElementById('log').textContent='variant '+V+'\n'+__log.join('\n')},500);
+</script></head><body style="font:13px monospace">
+<button id="b1" onclick="conv()">電話轉換</button> <button id="b2" onclick="cp()">click_phone 指定G-QYLR</button> <button id="b3" onclick="cpn()">click_phone 不指定</button>
+<pre id="log" style="white-space:pre-wrap"></pre></body></html>
