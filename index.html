@@ -1254,7 +1254,7 @@ function drawField(g,keys,t){
     g.setTransform(cols/W,0,0,rows/H,0,0);
     g.translate(tipX,tipY);g.rotate(rot);g.scale(sc,sc);g.translate(-tipX,-tipY);
     // 立體：整組畫面繞 logo 中線轉（yaw），手切成直條各自算透視，離鏡頭近的放大、遠的縮小變淡
-    const ct=Math.cos(yaw),st=Math.sin(yaw),F=Math.max(W,900)*1.1,T=tiles[key],tw=T.width,th=T.height,N=W<760?16:28;
+    const ct=Math.cos(yaw),st=Math.sin(yaw),F=Math.max(W,900)*.85,T=tiles[key],tw=T.width,th=T.height,N=W<760?16:28;
     const P=x=>F/(F+(x-lx)*st),PX=x=>lx+(x-lx)*ct*P(x);
     for(let s=0;s<N;s++){
       const x0=dx+dw*s/N,x1=dx+dw*(s+1)/N,pm=P((x0+x1)/2),X0=PX(x0),X1=PX(x1);
@@ -1390,7 +1390,7 @@ function loop(now){
   sayA+=((sayOn?1:0)-sayA)*ease(sayOn?5:3,dt);
   {const tt=ptr.in&&H?Math.max(-.5,Math.min(.5,(ps.y-band().cy)/H)):0;tilt+=(tt-tilt)*ease(2.5,dt)}
   // 轉的角度：滑鼠或手指在哪邊就轉向哪邊；沒有操作時自己慢慢左右轉，手機可用傾斜控制
-  {const cx=logoZ?logoZ.x:W/2,amp=W<760?.36:.46;
+  {const cx=logoZ?logoZ.x:W/2,amp=W<760?.45:.6;
    const tg=ptr.in&&W?Math.max(-1,Math.min(1,(ps.x-cx)/(W*.5)))*amp:Math.max(-amp,Math.min(amp,(gyro!=null?gyro*amp*.8:0)+.24*Math.sin((now-t0)/1000*2*Math.PI/12)));
    yaw+=(tg-yaw)*ease(ptr.in?3.4:1.4,dt)}
   // 靠近 logo 時逐步接上；停在 logo 或 CTA 上就完全接上
