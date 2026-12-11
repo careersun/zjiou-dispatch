@@ -1511,7 +1511,7 @@ function count(el){
   const o=st.get(el),from=o.shown,to=o.target;cancelAnimationFrame(o.raf);
   if(still||from===to){o.shown=to;el.textContent=fmt(to);return}
   const t0=performance.now(),D=1200;
-  const f=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);
+  const f=now=>{const p=Math.max(0,Math.min(1,(now-t0)/D)),e=1-Math.pow(1-p,3);
     o.shown=from+(to-from)*e;el.textContent=fmt(o.shown);if(p<1)o.raf=requestAnimationFrame(f)};
   o.raf=requestAnimationFrame(f);
 }
