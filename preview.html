@@ -595,6 +595,9 @@ h1 .b{color:var(--ink);padding-left:.12em}
 .trio em.e3{left:50%;top:88%}
 .trio em.e3 i{background:#3e6a8e}
 .trio li.lk,.trio li.br{display:none}
+/* 畫面外暫停流動，捲動時不白花效能 */
+.trio .run,.trio li.lk::after,.trio li.br::after{animation-play-state:paused}
+.trio.on .run,.trio.on li.lk::after,.trio.on li.br::after{animation-play-state:running}
 
 /* --- 服務區域：地名放大，點陣路線由北到南 --- */
 .route{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:46px;border-top:1px solid #e1e6eb}
@@ -659,14 +662,14 @@ h1 .b{color:var(--ink);padding-left:.12em}
   .trio .co{order:1}.trio .l1{order:2}.trio .zj{order:3}.trio .l2{order:4}.trio .wk{order:5}
   .trio li.lk{position:relative;display:flex;align-items:center;height:66px;padding-left:62px;overflow:hidden}
   .trio li.lk::before{content:"";position:absolute;left:42px;top:0;bottom:0;width:3px;background:radial-gradient(circle,#b9c3cc 1.3px,transparent 1.7px) 50% 0/3px 8px repeat-y}
-  .trio li.lk::after{content:"";position:absolute;left:42px;top:-24px;width:3px;height:24px;border-radius:3px;background:linear-gradient(transparent,#f47a2a);animation:trioDrop 1.6s linear infinite}
+  .trio li.lk::after{content:"";position:absolute;left:42px;top:-24px;width:3px;height:24px;border-radius:3px;background:linear-gradient(transparent,#f47a2a);animation:trioDrop 1.6s linear infinite;will-change:transform}
   .trio li.l2::after{animation-delay:-.8s}
   .trio li.lk span{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--ink);background:#fff;padding:5px 12px;border-radius:999px;border:1px solid #e3e8ed}
   .trio li.br{display:block;position:absolute;right:6px;top:52px;bottom:52px;width:38px;border:2px dashed #c3ccd5;border-left:0;border-radius:0 16px 16px 0}
-  .trio li.br::after{content:"";position:absolute;right:-6px;top:0;width:10px;height:10px;border-radius:50%;background:#3e6a8e;box-shadow:0 0 0 4px rgba(62,106,142,.18);animation:trioSide 3.2s linear infinite}
+  .trio li.br::after{content:"";position:absolute;right:-8px;top:-2px;bottom:12px;width:14px;background:radial-gradient(circle at 7px 7px,#3e6a8e 4.5px,rgba(62,106,142,.2) 5px,rgba(62,106,142,.2) 8px,transparent 8.5px) 0 0/14px 14px no-repeat;animation:trioSide 3.2s linear infinite;will-change:transform}
   .trio li.br span{position:absolute;right:-13px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:13px;font-weight:700;letter-spacing:.2em;color:#3e6a8e;background:#f6f8fa;padding:8px 2px}
-  @keyframes trioDrop{to{top:100%}}
-  @keyframes trioSide{from{top:0}to{top:calc(100% - 10px)}}
+  @keyframes trioDrop{to{transform:translateY(90px)}}
+  @keyframes trioSide{to{transform:translateY(100%)}}
   .nums{grid-template-columns:minmax(0,1fr)}
   .nums .yr{grid-row:auto}
 }
@@ -2043,5 +2046,6 @@ copyBtn.addEventListener('click',async()=>{
  set();addEventListener('resize',set);addEventListener('load',set);
  if('ResizeObserver' in window){const ro=new ResizeObserver(set);els.forEach(el=>ro.observe(el))}})();
 </script>
+<script>(()=>{const t=document.querySelector('.trio');if(!t)return;if(!('IntersectionObserver'in window)){t.classList.add('on');return}new IntersectionObserver(e=>t.classList.toggle('on',e[0].isIntersecting),{rootMargin:'80px 0px'}).observe(t)})();</script>
 </body>
 </html>
