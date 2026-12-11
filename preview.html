@@ -636,6 +636,7 @@ h1 .b{color:var(--ink);padding-left:.12em}
 .nums .yr{grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(26px,3vw,40px);border-radius:20px;background:var(--bg);overflow:hidden;position:relative}
 .nums .yr b{font-family:Inter,sans-serif;font-weight:800;font-size:clamp(110px,15vw,210px);line-height:.82;letter-spacing:-.05em;color:transparent;background:radial-gradient(circle,#1e2a35 2.2px,transparent 2.6px) 0 0/7px 7px;-webkit-background-clip:text;background-clip:text;transition:background-size .6s}
 .nums .yr:hover b{background-image:radial-gradient(circle,#f47a2a 2.2px,transparent 2.6px)}
+.nums .yr b{position:relative}.nums .yr b::after{content:"1991";position:absolute;inset:0;color:transparent;background:radial-gradient(circle,#f47a2a 2.2px,transparent 2.6px) 0 0/7px 7px;-webkit-background-clip:text;background-clip:text;opacity:0;transition:opacity .7s ease}.nums .yr.lit b::after{opacity:1}
 .nums .yr span{margin-top:18px;color:var(--sub);font-size:16px;font-weight:700;letter-spacing:.06em}
 .nums .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e1e6eb;border-radius:20px;background:#fff}
 .nums .row>div{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:clamp(22px,2.4vw,30px)}
@@ -2053,6 +2054,6 @@ copyBtn.addEventListener('click',async()=>{
  if('ResizeObserver' in window){const ro=new ResizeObserver(set);els.forEach(el=>ro.observe(el))}})();
 </script>
 <script>(()=>{const t=document.querySelector('.trio');if(!t)return;if(!('IntersectionObserver'in window)){t.classList.add('on');return}new IntersectionObserver(e=>t.classList.toggle('on',e[0].isIntersecting),{rootMargin:'80px 0px'}).observe(t)})();</script>
-<script>(()=>{if(!(matchMedia('(hover:none)').matches||location.hash=='#touchtest')||!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.jobs li').forEach(li=>io.observe(li))})();</script>
+<script>(()=>{if(!(matchMedia('(hover:none)').matches||location.hash=='#touchtest')||!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.jobs li,.nums .yr').forEach(li=>io.observe(li))})();</script>
 </body>
 </html>
