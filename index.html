@@ -1020,7 +1020,8 @@ body>section:not(.hero),body>footer{position:relative;z-index:1}
     .hero{overflow:visible;clip-path:inset(0 -60vw);animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 100vh;transform-origin:50% 35%}
     .hero #dots{animation:dotsHold linear both;animation-timeline:scroll(root);animation-range:0 100vh;transform-origin:50% 35%}
     @keyframes heroOut{to{transform:scale(.92);opacity:.25}}
-    @keyframes dotsHold{to{transform:scale(1.0869565)}}
+    @keyframes dotsHold{25%{transform:scale(1.0204082)}50%{transform:scale(1.0416667)}75%{transform:scale(1.0638298)}to{transform:scale(1.0869565)}}
+    body{overflow-x:clip}
   }
   .copy h1>span{animation:rise .95s cubic-bezier(.2,.8,.2,1) both}
   .copy h1 .a{animation-delay:.1s}.copy h1 .b{animation-delay:.22s}
