@@ -1739,20 +1739,44 @@ function unlock(){
   clearTimeout(idleTimer);clearTimeout(hintTimer);clearTimeout(ripDelay);clearTimeout(ripAuto);hideHint();rip.classList.remove('wave');ripEnd=Infinity;
 }
 // 跳到某一段：先解鎖，跳過區塊上方的大留白，讓內容（小標）停在離頂端約32px，表單能多露出一點；焦點移到該段標題
+// 需求表在手機上：標題停在離頂端約18px，下面接說明和表單卡片（照 Li san 給的手機畫面）
+// 捲完再量一次位置，差太多就補到定位：iPhone 捲動中網址列收合、或平滑捲動被打斷時，才不會停在半路
 function goTo(id){
   const el=document.getElementById(id);if(!el)return;
   unlock();
-  const inner=el.querySelector('.wrap')||el;
+  const inner=el.querySelector('.wrap')||el,h=el.querySelector('h2');
   const Y=e=>e.getBoundingClientRect().top+window.scrollY;
-  let top=Math.max(Y(el),Y(inner)-32);
-  // 需求表：螢幕不夠高時再往下捲，讓「送出需求」整顆露在畫面底部，最多捲到第一個欄位名稱還留在頂端
-  const go=el.querySelector('.go'),first=el.querySelector('.card label');
-  if(go&&first&&window.innerWidth>960){
-    const fit=go.getBoundingClientRect().bottom+window.scrollY+16-window.innerHeight;
-    top=Math.max(top,Math.min(fit,Y(first)-14));
-  }
-  window.scrollTo({top,behavior:still?'auto':'smooth'});
-  const h=el.querySelector('h2');if(h)h.focus({preventScroll:true});
+  const target=()=>{
+    let top=Math.max(Y(el),Y(inner)-32);
+    const go=el.querySelector('.go'),first=el.querySelector('.card label');
+    if(go&&first&&h){
+      if(window.innerWidth>960){
+        // 電腦：螢幕不夠高時再往下捲，讓「送出需求」整顆露在畫面底部，最多捲到第一個欄位名稱還留在頂端
+        const fit=go.getBoundingClientRect().bottom+window.scrollY+16-window.innerHeight;
+        top=Math.max(top,Math.min(fit,Y(first)-14));
+      }else top=Y(h)-18;
+    }
+    return Math.max(0,Math.min(top,document.documentElement.scrollHeight-window.innerHeight));
+  };
+  let t=target();
+  window.scrollTo({top:t,behavior:still?'auto':'smooth'});
+  let last=-1,calm=0,tries=0,fixed=false;
+  const finish=()=>{
+    t=target();
+    if(Math.abs(window.scrollY-t)>2)window.scrollTo(0,t);
+    if(h)h.focus({preventScroll:true});
+  };
+  // 等捲動停下來（連續幾格位置不變，或最多約2.5秒）再補位
+  const watch=()=>{
+    if(fixed)return;
+    const y=window.scrollY;
+    tries++;
+    // 平滑捲動頭幾格可能還沒開始動，先等約0.3秒再開始算「停下來」
+    calm=(Math.abs(y-last)<1&&tries>18)?calm+1:0;last=y;
+    if(calm>=4||tries>150){fixed=true;finish();return}
+    requestAnimationFrame(watch);
+  };
+  requestAnimationFrame(watch);
 }
 // 鍵盤用 Tab 離開 hero、跳進下面的內容，就當作要往下看：解鎖並捲到那個元素
 document.addEventListener('focusin',e=>{if(locked&&e.target.closest&&e.target.closest('.after')){unlock();e.target.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}});
