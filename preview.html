@@ -469,7 +469,7 @@ h1 .b{color:var(--ink);padding-left:.12em}
 <div class="copy">
   <h1><span class="k">新竹桃園｜人力派遣</span><span class="a">交期不會等你</span><span class="b">人在哪裡？</span></h1>
   <p>班表排好了，人卻一直補不齊。擴編或補缺額，日玖依你的班別、職務和預計上工日安排派遣。</p>
-  <div class="cta"><span class="ripple" id="ripple" aria-hidden="true"><i></i><i></i><i></i></span><a href="#demand"><span class="cta-label">告訴我們缺多少人</span><span class="trail" aria-hidden="true"><i style="--s:2px;--i:0"></i><i style="--s:2.5px;--i:1"></i><i style="--s:3px;--i:2"></i><i style="--s:3.5px;--i:3"></i><i style="--s:4px;--i:4"></i><i style="--s:4.5px;--i:5"></i></span><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><circle cx="2" cy="7" r="1.6"/><circle cx="6.5" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="2.5" r="1.6"/><circle cx="15.5" cy="7" r="1.7"/><circle cx="11" cy="11.5" r="1.6"/></svg></a></div>
+  <div class="cta"><span class="ripple" id="ripple" aria-hidden="true"><i></i><i></i><i></i></span><a href="#demand"><span class="cta-label">告訴我們缺多少人</span><span class="chip" aria-hidden="true"><svg class="a1" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><circle cx="2" cy="7" r="1.6"/><circle cx="6.5" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="2.5" r="1.6"/><circle cx="15.5" cy="7" r="1.7"/><circle cx="11" cy="11.5" r="1.6"/></svg><svg class="a2" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><circle cx="2" cy="7" r="1.6"/><circle cx="6.5" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="2.5" r="1.6"/><circle cx="15.5" cy="7" r="1.7"/><circle cx="11" cy="11.5" r="1.6"/></svg></span></a></div>
 </div>
 <div class="meet">
   <a class="mark" href="#demand" aria-label="填寫人力需求"></a>
@@ -907,7 +907,7 @@ fieldset.f{border:0;min-width:0}
     </div>
     <div class="actions">
       <p class="sum" id="d-sum" role="alert"></p>
-      <button class="go" type="submit" id="d-go">送出需求<svg width="16" height="12" viewBox="0 0 18 14" aria-hidden="true"><circle cx="2" cy="7" r="1.6"/><circle cx="6.5" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="2.5" r="1.6"/><circle cx="15.5" cy="7" r="1.7"/><circle cx="11" cy="11.5" r="1.6"/></svg></button>
+      <button class="go" type="submit" id="d-go"><span class="go-label">送出需求</span><span class="chip" aria-hidden="true"><svg class="a1" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><circle cx="2" cy="7" r="1.6"/><circle cx="6.5" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="2.5" r="1.6"/><circle cx="15.5" cy="7" r="1.7"/><circle cx="11" cy="11.5" r="1.6"/></svg><svg class="a2" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><circle cx="2" cy="7" r="1.6"/><circle cx="6.5" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="2.5" r="1.6"/><circle cx="15.5" cy="7" r="1.7"/><circle cx="11" cy="11.5" r="1.6"/></svg></span></button>
       <button class="ghost" type="button" id="d-copy">複製填寫內容</button>
       <p class="note">想自己用 Email 或訊息傳，可以按「複製填寫內容」貼過去；比較急的話，直接打<a href="tel:035643252">03-5643252</a>。</p>
     </div>
@@ -1883,7 +1883,7 @@ function validOrStop(){
   return true;
 }
 
-const GO_TXT=goBtn.firstChild.textContent;
+const GO_TXT=goBtn.querySelector('.go-label').textContent;
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!validOrStop())return;
@@ -1893,7 +1893,7 @@ form.addEventListener('submit',async e=>{
     say('<b>線上表單還在設定中，請先打<a href="tel:035643252">03-5643252</a></b>這次填的內容還沒有送到日玖。來電時照著表單講就可以，也可以按「複製填寫內容」留著備用。');
     return;
   }
-  goBtn.disabled=true;goBtn.firstChild.textContent='送出中…';
+  goBtn.disabled=true;goBtn.querySelector('.go-label').textContent='送出中…';
   try{
     await sendToSheet(data);
     // GA4：試算表確認寫入後才記一筆名單（不送公司名、電話這類個資）
@@ -1905,7 +1905,7 @@ form.addEventListener('submit',async e=>{
     form.reset();toggles();delete form.dataset.tried;
   }catch(err){
     say('<b>這次沒有送出去</b>可能是網路不穩，請稍後再按一次送出，或直接打<a href="tel:035643252">03-5643252</a>。你填的內容都還在。');
-  }finally{goBtn.disabled=false;goBtn.firstChild.textContent=GO_TXT}
+  }finally{goBtn.disabled=false;goBtn.querySelector('.go-label').textContent=GO_TXT}
 });
 
 const copyBtn=document.getElementById('d-copy'),COPY_TXT=copyBtn.textContent;
@@ -1936,5 +1936,27 @@ copyBtn.addEventListener('click',async()=>{
    box.style.translate=d<R?(dx*.18*(1-d/R)).toFixed(1)+'px '+(dy*.3*(1-d/R)).toFixed(1)+'px':'0 0'})});
   hero.addEventListener('pointerleave',()=>{box.style.translate='0 0'});}}
 </script>
+<style>
+/* 分離式按鈕：文字膠囊＋獨立圓形箭頭，滑過時圓形貼上來、箭頭換一顆 */
+.cta a,.go{gap:5px;padding:0;background:none;box-shadow:none;border:0;border-radius:0;min-height:0}
+.cta a:hover,.cta a:focus-visible{background:none;box-shadow:none;transform:none}
+.cta a:focus-visible,.go:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:999px}
+.cta-label,.go-label{display:inline-flex;align-items:center;height:56px;padding:0 30px;border-radius:999px;background:#d9601a;color:#fff;box-shadow:0 14px 28px -14px rgba(217,96,26,.7),inset 0 1px 0 rgba(255,255,255,.2);transition:background .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.go-label{background:var(--ink);box-shadow:0 14px 28px -16px rgba(20,28,36,.6)}
+.chip{position:relative;display:inline-grid;place-items:center;width:56px;height:56px;flex:none;border-radius:50%;background:#21150e;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s}
+.go .chip{background:#d9601a}
+.chip svg{grid-area:1/1;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.chip svg circle{fill:#fff;transform:none}
+.chip .a2{transform:translateX(-48px)}
+.cta a:hover .chip,.cta a:focus-visible .chip,.hero.linked .cta .chip,.go:hover .chip,.go:focus-visible .chip{transform:translateX(-5px) rotate(-45deg)}
+.cta a:hover .cta-label,.cta a:focus-visible .cta-label,.hero.linked .cta .cta-label{background:#c4520f;transform:translateX(5px)}
+.go:hover .go-label,.go:focus-visible .go-label{transform:translateX(5px)}
+.cta a:hover .a1,.cta a:focus-visible .a1,.hero.linked .cta .a1,.go:hover .a1,.go:focus-visible .a1{transform:translateX(48px)}
+.cta a:hover .a2,.cta a:focus-visible .a2,.hero.linked .cta .a2,.go:hover .a2,.go:focus-visible .a2{transform:none}
+.cta a:active .chip,.go:active .chip,.cta a:active .cta-label,.go:active .go-label{scale:.96}
+.go:hover{transform:none}
+@media (max-width:640px){.go{width:100%}.go-label{flex:1;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.chip,.chip svg,.cta-label,.go-label{transition:none}}
+</style>
 </body>
 </html>
