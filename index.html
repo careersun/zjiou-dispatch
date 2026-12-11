@@ -1283,16 +1283,8 @@ function drawField(g,keys,t){
     const dx=tipX-(tp[0]-rc[0])*IW*k,dy=cy-dh/2+fy,tipY=dy+(tp[1]-rc[1])*IH*k;
     g.setTransform(cols/W,0,0,rows/H,0,0);
     g.translate(tipX,tipY);g.rotate(rot);g.scale(sc,sc);g.translate(-tipX,-tipY);
-    // 立體：整組畫面繞 logo 中線轉（yaw），手切成直條各自算透視，離鏡頭近的放大、遠的縮小變淡
-    const ct=Math.cos(yaw),st=Math.sin(yaw),F=Math.max(W,900)*.85,T=tiles[key],tw=T.width,th=T.height,N=W<760?16:28;
-    const P=x=>F/(F+(x-lx)*st),PX=x=>lx+(x-lx)*ct*P(x);
-    for(let s=0;s<N;s++){
-      const x0=dx+dw*s/N,x1=dx+dw*(s+1)/N,pm=P((x0+x1)/2),X0=PX(x0),X1=PX(x1);
-      g.globalAlpha=Math.min(1,Math.max(.3,pm*pm*pm));
-      g.drawImage(T,tw*s/N,0,tw/N,th,Math.min(X0,X1),cy+(dy-cy)*pm,Math.abs(X1-X0)+.5,dh*pm);
-    }
-    g.globalAlpha=1;
-    const pt=P(tipX);tipPos[n]={x:PX(tipX),y:cy+(tipY-cy)*pt};
+    g.drawImage(tiles[key],dx,dy,dw,dh);
+    tipPos[n]={x:tipX,y:tipY};
   });
 }
 
@@ -1305,7 +1297,8 @@ function render(T){
   ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
   const pL=new Path2D(),pR=new Path2D(),cx0=logoZ?logoZ.x:W/2;
   RR=W<760?54:110;
-  const iP=introT&&!still?Math.min(1,(performance.now()-introT)/1900):1;
+  const iP=introT&&!still?Math.min(1,(performance.now()-introT)/IDUR):1;
+  const fL=iP<1?new Path2D():null,fR=iP<1?new Path2D():null,FL=.38;
   const tick=Math.floor(t*7),near=pa>=.002,RR2=RR*RR,said=sayA>.002&&tagHole;
   m32.fill(0);
   const OP=0xFF000000,LAY=nr*MW;
@@ -1317,13 +1310,23 @@ function render(T){
     for(let i=0;i<cols;i++){
       const idx=j*cols+i,quiet=quietMask[idx]*(said?1-sayA*tagHole[idx]:1);
       if(!quiet)continue;
-      if(iP<1&&seed[idx]*.3+(1-Math.abs(i/cols-.5)*2)*.7>iP*1.25-.05)continue;
       const si=i-shift<0?0:i-shift>=cols?cols-1:i-shift;
       const lum=dA[(dRow+si)*4]/255;
       let v=(1-lum-.16)/.4;if(v<=0)continue;if(v>1)v=1;
       v*=(.92+.08*Math.sin(t*3.2+seed[idx]*40))*quiet;
       let lv=0;for(let q=4;q>0;q--)if(v>=LEVELS[q]-.13){lv=q;break}
       if(!lv)continue;
+      if(iP<1){
+        // 粒子由下往上一層層堆疊：每顆點從遠處（近鏡頭、放大）飛回自己的位置
+        const s0=((1-jj/nr)*.68+seed[idx]*.32)*(1-FL),pr=(iP-s0)/FL;
+        if(pr<=0)continue;
+        if(pr<1){
+          const e=1-(1-pr)*(1-pr)*(1-pr),q=1-e,x=(i+.5+odd*.5)*step,z=hash(idx,7);
+          const px=x+(hash(idx,3)-.5)*W*.9*q,py=y+((hash(3,idx)-.5)*H*.7-H*.25)*q;
+          const sz=radD[lv]/DPR*(1+2.4*z*q)*(.6+.4*e);
+          (x<cx0?fL:fR).rect(px-sz,py-sz,sz*2,sz*2);continue;
+        }
+      }
       if(yNear){
         const x=(i+.5+odd*.5)*step,dx=x-ps.x,dy=y-ps.y;
         if(dx*dx+dy*dy<RR2){
@@ -1352,6 +1355,16 @@ function render(T){
   compX.globalCompositeOperation='source-over';
   ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(compC,0,j0*RD);ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.fillStyle=INK_L;ctx.fill(pL);ctx.fillStyle=INK_R;ctx.fill(pR);
+  if(fL){
+    ctx.globalAlpha=.8;ctx.fillStyle=INK_L;ctx.fill(fL);ctx.fillStyle=INK_R;ctx.fill(fR);ctx.globalAlpha=1;
+    // 堆疊的那一層：一條細細的橘色掃描線往上走
+    const yT=j0*rowStep,yB=(j0+nr)*rowStep,r=((iP-FL)/(1-FL)-.16)/.68;
+    if(r>-.05&&r<1.05){
+      const y=yB-(yB-yT)*Math.max(0,Math.min(1,r)),a=Math.min(1,(r+.05)*8)*Math.min(1,(1.05-r)*8);
+      const g=ctx.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(227,119,40,0)');g.addColorStop(.2,'rgba(227,119,40,.55)');g.addColorStop(.8,'rgba(227,119,40,.55)');g.addColorStop(1,'rgba(227,119,40,0)');
+      ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(0,y-.75,W,1.5);ctx.globalAlpha=a*.12;ctx.fillRect(0,y-10,W,20);ctx.globalAlpha=1;
+    }
+  }
   if(logoData){
     // logo 點陣：橘、深色兩組，帶一點閃爍和掃描錯位
     const rr=rhythm(t),glow=Math.max(glowAt(rr),flash),hold=glow;
@@ -1362,21 +1375,22 @@ function render(T){
     if(sayI>.5){sayLow=0;if(!sayOn)setSay(true)}
     else if(sayOn&&sayI<.25){if(!sayLow)sayLow=performance.now();else if(performance.now()-sayLow>340){sayLow=0;setSay(false)}}
     else sayLow=0;
-    const lin=iP<1?smooth(.55,1,iP):1;
+    const lin=iP<1?smooth(.45,1,iP):1;
     const gs=(1+.03*glow)*(.8+.2*lin),gx=logoZ.x,gy=logoZ.y;
-    const paths=[new Path2D(),new Path2D()],cy3=Math.cos(yaw);
+    const paths=[new Path2D(),new Path2D()];
     const LR=LS*(DPR<1.5?.47:.42);
     for(let n=0;n<logoData.length;n+=6){
       const o=logoData[n+3],s=logoData[n+4],j=logoData[n+5];
       const shift=hold<.5&&hash(j,tick)>.975?(hash(tick,j)-.5)*4*LS:0;
       let v=logoData[n+2]*pulse*(.95+.05*Math.sin(t*2.6+s*36)*(1-hold));
-      if(lin<1){if(s>lin*1.05)continue;}
       let lv=0;for(let q=4;q>0;q--)if(v>=LEVELS[q]-.13){lv=q;break}
       if(!lv)continue;
-      const rad=(lv===1?LR*.38:LR*LEVELS[lv])*gs,q=push(gx+(logoData[n]+shift-gx)*gs*cy3,gy+(logoData[n+1]-gy)*gs,.35*(1-conn)),x=q[0],y=q[1];
+      let ox=0,oy=0,sc=1;
+      if(lin<1){const pr=(lin*1.4-s*.4)/1;if(pr<=0)continue;if(pr<1){const q2=1-(1-(1-pr)**3),a2=hash(n,5)*6.2832,dd=logoZ.r*(.6+1.6*hash(5,n))*q2;ox=Math.cos(a2)*dd;oy=Math.sin(a2)*dd;sc=1+1.5*q2}}
+      const rad=(lv===1?LR*.38:LR*LEVELS[lv])*gs*sc,q=push(gx+(logoData[n]+shift-gx)*gs+ox,gy+(logoData[n+1]-gy)*gs+oy,.35*(1-conn)),x=q[0],y=q[1];
       paths[o].moveTo(x+rad,y);paths[o].arc(x,y,rad,0,6.2832);
     }
-    ctx.save();ctx.translate(Math.sin(yaw)*-9,5);ctx.globalAlpha=.1;ctx.fillStyle=LOGO_INK;ctx.fill(paths[0]);ctx.fill(paths[1]);ctx.restore();
+    ctx.save();ctx.translate(0,5);ctx.globalAlpha=.1;ctx.fillStyle=LOGO_INK;ctx.fill(paths[0]);ctx.fill(paths[1]);ctx.restore();
     ctx.fillStyle=LOGO_INK;ctx.fill(paths[0]);
     ctx.fillStyle=ORG;ctx.fill(paths[1]);
   }
@@ -1387,7 +1401,7 @@ function render(T){
     for(let n=0;n<N;n++){
       const a=rot+n/N*6.2832,w=.55+.45*Math.sin(n*.9-t*3);
       const rad=dot*w*Math.min(1,conn*1.4);if(rad<.3)continue;
-      const x=logoZ.x+Math.cos(a)*rr*Math.cos(yaw),y=logoZ.y+Math.sin(a)*rr;
+      const x=logoZ.x+Math.cos(a)*rr,y=logoZ.y+Math.sin(a)*rr;
       ctx.moveTo(x+rad,y);ctx.arc(x,y,rad,0,6.2832);
     }
     ctx.globalAlpha=Math.min(1,conn*1.2+flash);ctx.fill();ctx.globalAlpha=1;
@@ -1410,7 +1424,7 @@ const ctaBox=document.querySelector('.cta');
 
 const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let t0=performance.now(),last=t0,running=false,visible=true;
-const coarse=matchMedia('(pointer:coarse)').matches;let scrollT=0,introT=0;
+const coarse=matchMedia('(pointer:coarse)').matches;let scrollT=0,introT=0;const IDUR=2800;
 if(coarse)addEventListener('scroll',()=>{scrollT=performance.now()},{passive:true});
 // 以時間計算的緩動：不同螢幕更新率（60/120Hz）手感一致
 const ease=(rate,dt)=>1-Math.exp(-rate*dt);
@@ -1426,10 +1440,6 @@ function loop(now){
   pa+=((ptr.in?1:0)-pa)*ease(ptr.in?9:4,dt);
   sayA+=((sayOn?1:0)-sayA)*ease(sayOn?5:3,dt);
   {const tt=ptr.in&&H?Math.max(-.5,Math.min(.5,(ps.y-band().cy)/H)):0;tilt+=(tt-tilt)*ease(2.5,dt)}
-  // 轉的角度：滑鼠或手指在哪邊就轉向哪邊；沒有操作時自己慢慢左右轉，手機可用傾斜控制
-  {const cx=logoZ?logoZ.x:W/2,amp=W<760?.45:.6;
-   const tg=ptr.in&&W?Math.max(-1,Math.min(1,(ps.x-cx)/(W*.5)))*amp:Math.max(-amp,Math.min(amp,(gyro!=null?gyro*amp*.8:0)+.24*Math.sin((now-t0)/1000*2*Math.PI/12)));
-   yaw+=(tg-yaw)*ease(ptr.in?3.4:1.4,dt)}
   // 靠近 logo 時逐步接上；停在 logo 或 CTA 上就完全接上
   let target=0;
   if(overMark||overCta)target=1;
@@ -1461,7 +1471,6 @@ if(!still){
   hero.addEventListener('pointermove',at);
   hero.addEventListener('pointerdown',at);
   hero.addEventListener('pointerleave',()=>{ptr.in=false});
-  window.addEventListener('deviceorientation',e=>{if(e.gamma!=null)gyro=Math.max(-1,Math.min(1,e.gamma/28))},{passive:true});
   hero.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(()=>{ptr.in=false},900)});
   markEl.addEventListener('pointerenter',()=>overMark=true);
   markEl.addEventListener('pointerleave',()=>overMark=false);
