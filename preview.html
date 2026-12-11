@@ -555,9 +555,9 @@ h1 .b{color:var(--ink);padding-left:.12em}
 
 /* --- 派遣服務：四張職務卡，左上點陣圖示，滑過時點一顆顆亮成橘色 --- */
 .jobs{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.jobs li{position:relative;display:flex;flex-direction:column;min-height:clamp(250px,22vw,300px);padding:26px 24px 26px;border:1px solid #e1e6eb;border-radius:18px;background:linear-gradient(#fff,#f8f9fa);transition:border-color .3s,box-shadow .4s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.jobs li{position:relative;display:flex;flex-direction:column;min-height:clamp(240px,20vw,280px);padding:26px 24px 24px;border:1px solid #e1e6eb;border-radius:18px;background:linear-gradient(#fff,#f8f9fa);transition:border-color .3s,box-shadow .4s,transform .4s cubic-bezier(.2,.8,.2,1)}
 .jobs li:hover{border-color:#cfd6dc;box-shadow:0 22px 44px -30px rgba(30,42,53,.35);transform:translateY(-2px)}
-.jobs .pic{width:clamp(56px,5vw,68px);height:auto;display:block}
+.jobs .pic{width:clamp(64px,6vw,84px);height:auto;display:block}
 .jobs .pic circle{fill:#9aa6b1;transition:fill .35s ease;transition-delay:0s}
 .jobs li:hover .pic circle{fill:var(--org);transition-delay:var(--d)}
 .jobs .no{position:absolute;right:24px;top:26px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#aab6c1;font-variant-numeric:tabular-nums;letter-spacing:.04em}
@@ -613,8 +613,7 @@ h1 .b{color:var(--ink);padding-left:.12em}
 .route i{position:absolute;left:0;top:-56px;display:block;width:19px;height:19px;border-radius:50%;background:#fff;border:3.5px solid #3e5568}
 .route li.hq i{border-color:var(--org);box-shadow:0 0 0 7px rgba(244,122,42,.16)}
 .route b{display:block;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(46px,6.6vw,96px);line-height:1;color:var(--ink);letter-spacing:.02em}
-.route li:not(.hq) b{color:#c7cfd6;transition:color .3s}
-.route li:not(.hq):hover b{color:var(--ink)}
+.route li.hq b{color:#d25d12}
 .route small{display:block;margin-top:14px;min-height:1.5em;font-size:14px;color:#7f8b96;font-weight:700;letter-spacing:.06em}
 .route li.hq small{color:#c2560f}
 .route-note{margin-top:clamp(40px,4vw,56px);max-width:44em;color:var(--sub);font-size:16px;line-height:1.8}
