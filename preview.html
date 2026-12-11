@@ -2054,6 +2054,6 @@ copyBtn.addEventListener('click',async()=>{
  if('ResizeObserver' in window){const ro=new ResizeObserver(set);els.forEach(el=>ro.observe(el))}})();
 </script>
 <script>(()=>{const t=document.querySelector('.trio');if(!t)return;if(!('IntersectionObserver'in window)){t.classList.add('on');return}new IntersectionObserver(e=>t.classList.toggle('on',e[0].isIntersecting),{rootMargin:'80px 0px'}).observe(t)})();</script>
-<script>(()=>{if(!(matchMedia('(hover:none)').matches||location.hash=='#touchtest')||!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.jobs li,.nums .yr').forEach(li=>io.observe(li))})();</script>
+<script>(()=>{if(!(matchMedia('(hover:none)').matches||location.hash=='#touchtest')||!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit');else if(e.boundingClientRect.top>0)e.target.classList.remove('lit')}),{rootMargin:'0px 0px -35% 0px'});document.querySelectorAll('.jobs li,.nums .yr').forEach(li=>io.observe(li))})();</script>
 </body>
 </html>
