@@ -533,6 +533,10 @@ h1 .b{color:var(--ink);padding-left:.12em}
 .jobs .pic{width:clamp(64px,6vw,84px);height:auto;display:block}
 .jobs .pic circle{fill:#9aa6b1;transition:fill .35s ease;transition-delay:0s}
 .jobs li:hover .pic circle{fill:var(--org);transition-delay:var(--d)}
+.jobs li.lit{border-color:rgba(244,122,42,.45);box-shadow:0 22px 44px -30px rgba(244,122,42,.45);transform:translateY(-2px)}
+.jobs li.lit .pic circle{fill:var(--org);transition-delay:var(--d)}
+.jobs li.lit .no{color:var(--org)}
+.jobs .no{transition:color .35s}
 .jobs .no{position:absolute;right:24px;top:26px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#aab6c1;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .jobs b{display:block;margin-top:auto;font-size:clamp(21px,1.8vw,24px);font-weight:900;font-family:"Noto Sans TC",sans-serif;color:var(--ink);letter-spacing:.02em}
 .jobs span{display:block;margin-top:8px;min-height:3.4em;color:var(--sub);font-size:15px;line-height:1.7}
@@ -559,6 +563,8 @@ h1 .b{color:var(--ink);padding-left:.12em}
 .steps li{position:relative}
 .steps .no{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#1b2630;border:1.5px solid #f47a2a;color:#ffa565;font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums;letter-spacing:.02em;transition:background .3s,color .3s}
 .steps li:hover .no{background:var(--org);color:#fff}
+.steps li.lit .no{background:var(--org);color:#fff;transform:scale(1.08);box-shadow:0 0 0 6px rgba(244,122,42,.18)}
+.steps .no{transition:background .4s,color .4s,transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
 .steps b{display:block;margin-top:22px;font-size:20px;font-weight:900;font-family:"Noto Sans TC",sans-serif;color:#fff;letter-spacing:.02em}
 .steps span:not(.no){display:block;margin-top:8px;color:#a9b5c0;font-size:15px;line-height:1.75;max-width:14em}
 /* 三方關係：淺色圖板，三張卡排成三角形；連線上的光點照方向流動（費用、薪資往前走，工作指示從公司到人員） */
@@ -632,6 +638,7 @@ h1 .b{color:var(--ink);padding-left:.12em}
 .nums .yr{grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(26px,3vw,40px);border-radius:20px;background:var(--bg);overflow:hidden;position:relative}
 .nums .yr b{font-family:Inter,sans-serif;font-weight:800;font-size:clamp(110px,15vw,210px);line-height:.82;letter-spacing:-.05em;color:transparent;background:radial-gradient(circle,#1e2a35 2.2px,transparent 2.6px) 0 0/7px 7px;-webkit-background-clip:text;background-clip:text;transition:background-size .6s}
 .nums .yr:hover b{background-image:radial-gradient(circle,#f47a2a 2.2px,transparent 2.6px)}
+.nums .yr b{position:relative}.nums .yr b::after{content:"1991";content:"1991"/"";position:absolute;inset:0;color:transparent;background:radial-gradient(circle,#f47a2a 2.2px,transparent 2.6px) 0 0/7px 7px;-webkit-background-clip:text;background-clip:text;opacity:0;transition:opacity .7s ease}.nums .yr.lit b::after{opacity:1}
 .nums .yr span{margin-top:18px;color:var(--sub);font-size:16px;font-weight:700;letter-spacing:.06em}
 .nums .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e1e6eb;border-radius:20px;background:#fff}
 .nums .row>div{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:clamp(22px,2.4vw,30px)}
@@ -2049,5 +2056,6 @@ copyBtn.addEventListener('click',async()=>{
  if('ResizeObserver' in window){const ro=new ResizeObserver(set);els.forEach(el=>ro.observe(el))}})();
 </script>
 <script>(()=>{const t=document.querySelector('.trio');if(!t)return;if(!('IntersectionObserver'in window)){t.classList.add('on');return}new IntersectionObserver(e=>t.classList.toggle('on',e[0].isIntersecting),{rootMargin:'80px 0px'}).observe(t)})();</script>
+<script>(()=>{if(!(matchMedia('(hover:none)').matches||location.hash=='#touchtest')||!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit');else if(e.boundingClientRect.top>0)e.target.classList.remove('lit')}),{rootMargin:'0px 0px -35% 0px'});document.querySelectorAll('.jobs li,.steps li,.nums .yr').forEach(li=>io.observe(li))})();</script>
 </body>
 </html>
