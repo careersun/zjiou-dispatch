@@ -342,14 +342,20 @@
 <meta name="claude:search" content="日玖國際的人力派遣網站，給新竹、桃園一帶缺人的企業和 HR。首屏是點陣畫成的兩隻手從兩側伸向日玖 logo；點 logo、按鈕或選單後往下看到派遣服務、服務流程、服務區域、常見問題、關於日玖，最後是人力需求表和頁尾。手機版有整頁選單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- 首屏大標專用：只含大標那幾個字的 Noto Sans TC（約4KB），先載，大標一開頁就是正確字型 -->
+<!-- 首屏字型：只含首屏那幾十個字的 Noto Sans TC（每個字重約15KB），首屏一開就是正確字型；完整字型等首屏畫完再載（效能優化 2026-12-14） -->
 <link rel="preload" href="fonts/hero-900.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:"Noto Sans TC Hero";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/hero-900.woff2) format("woff2");unicode-range:U+4e0d,U+4ea4,U+4eba,U+4f60,U+529b,U+54ea,U+5712,U+5728,U+65b0,U+6703,U+671f,U+6843,U+6d3e,U+7af9,U+7b49,U+88e1,U+9063,U+ff1f,U+ff5c}
-@font-face{font-family:"Noto Sans TC Hero";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/hero-700.woff2) format("woff2");unicode-range:U+4e0d,U+4ea4,U+4eba,U+4f60,U+529b,U+54ea,U+5712,U+5728,U+65b0,U+6703,U+671f,U+6843,U+6d3e,U+7af9,U+7b49,U+88e1,U+9063,U+ff1f,U+ff5c}
+<style id="herofont">
+@font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/hero-400.woff2) format("woff2");unicode-range:U+3001-3002,U+4e00,U+4e0a-4e0b,U+4e0d,U+4e86,U+4ea4,U+4eba,U+4f5c,U+4f60,U+4f9d,U+5011,U+5225,U+529b,U+52d9,U+52df,U+5340,U+537b,U+544a,U+548c,U+54ea,U+554f,U+5712,U+5728,U+57df,U+586b,U+591a,U+597d,U+5b89,U+5beb,U+5c11,U+5de5,U+5e38,U+6211,U+6216,U+62db,U+6392,U+64f4,U+6578,U+65b0,U+65bc,U+65e5,U+6703,U+6708,U+670d,U+671f,U+6843,U+6b21,U+6bcf,U+6c42,U+6d3e,U+6d41,U+7396,U+73ed,U+7684,U+76f4,U+7a0b,U+7af9,U+7b49,U+7de8,U+7f3a,U+8077,U+8868,U+88dc,U+88e1,U+898b,U+8a08,U+8a34,U+8a62,U+8aee,U+9063,U+95dc,U+9700,U+9810,U+984c-984d,U+9ede,U+9f4a,U+ff0c,U+ff1f,U+ff5c}
+@font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/hero-500.woff2) format("woff2");unicode-range:U+3001-3002,U+4e00,U+4e0a-4e0b,U+4e0d,U+4e86,U+4ea4,U+4eba,U+4f5c,U+4f60,U+4f9d,U+5011,U+5225,U+529b,U+52d9,U+52df,U+5340,U+537b,U+544a,U+548c,U+54ea,U+554f,U+5712,U+5728,U+57df,U+586b,U+591a,U+597d,U+5b89,U+5beb,U+5c11,U+5de5,U+5e38,U+6211,U+6216,U+62db,U+6392,U+64f4,U+6578,U+65b0,U+65bc,U+65e5,U+6703,U+6708,U+670d,U+671f,U+6843,U+6b21,U+6bcf,U+6c42,U+6d3e,U+6d41,U+7396,U+73ed,U+7684,U+76f4,U+7a0b,U+7af9,U+7b49,U+7de8,U+7f3a,U+8077,U+8868,U+88dc,U+88e1,U+898b,U+8a08,U+8a34,U+8a62,U+8aee,U+9063,U+95dc,U+9700,U+9810,U+984c-984d,U+9ede,U+9f4a,U+ff0c,U+ff1f,U+ff5c}
+@font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/hero-700.woff2) format("woff2");unicode-range:U+3001-3002,U+4e00,U+4e0a-4e0b,U+4e0d,U+4e86,U+4ea4,U+4eba,U+4f5c,U+4f60,U+4f9d,U+5011,U+5225,U+529b,U+52d9,U+52df,U+5340,U+537b,U+544a,U+548c,U+54ea,U+554f,U+5712,U+5728,U+57df,U+586b,U+591a,U+597d,U+5b89,U+5beb,U+5c11,U+5de5,U+5e38,U+6211,U+6216,U+62db,U+6392,U+64f4,U+6578,U+65b0,U+65bc,U+65e5,U+6703,U+6708,U+670d,U+671f,U+6843,U+6b21,U+6bcf,U+6c42,U+6d3e,U+6d41,U+7396,U+73ed,U+7684,U+76f4,U+7a0b,U+7af9,U+7b49,U+7de8,U+7f3a,U+8077,U+8868,U+88dc,U+88e1,U+898b,U+8a08,U+8a34,U+8a62,U+8aee,U+9063,U+95dc,U+9700,U+9810,U+984c-984d,U+9ede,U+9f4a,U+ff0c,U+ff1f,U+ff5c}
+@font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/hero-900.woff2) format("woff2");unicode-range:U+3001-3002,U+4e00,U+4e0a-4e0b,U+4e0d,U+4e86,U+4ea4,U+4eba,U+4f5c,U+4f60,U+4f9d,U+5011,U+5225,U+529b,U+52d9,U+52df,U+5340,U+537b,U+544a,U+548c,U+54ea,U+554f,U+5712,U+5728,U+57df,U+586b,U+591a,U+597d,U+5b89,U+5beb,U+5c11,U+5de5,U+5e38,U+6211,U+6216,U+62db,U+6392,U+64f4,U+6578,U+65b0,U+65bc,U+65e5,U+6703,U+6708,U+670d,U+671f,U+6843,U+6b21,U+6bcf,U+6c42,U+6d3e,U+6d41,U+7396,U+73ed,U+7684,U+76f4,U+7a0b,U+7af9,U+7b49,U+7de8,U+7f3a,U+8077,U+8868,U+88dc,U+88e1,U+898b,U+8a08,U+8a34,U+8a62,U+8aee,U+9063,U+95dc,U+9700,U+9810,U+984c-984d,U+9ede,U+9f4a,U+ff0c,U+ff1f,U+ff5c}
 </style>
-<!-- 字型改成不擋畫面：先用系統字顯示，字型載好再換上（效能優化 2026-12-14） -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<!-- 完整字型（Inter + Noto Sans TC）：首屏畫完（約1.2秒）且頁面載完才載入，放在首屏字型之前，首屏那幾個字繼續用上面的檔案 -->
+<script>
+(function(){var done=false;function add(){if(done)return;done=true;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap";var h=document.getElementById("herofont");h.parentNode.insertBefore(l,h)}
+function later(){setTimeout(add,Math.max(0,1200-performance.now()))}
+if(document.readyState==="complete")later();else{addEventListener("load",later,{once:true});setTimeout(add,2500)}})();
+</script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"></noscript>
 <style>
 /* VOICE: 直接說出老闆和 HR 缺人的那一刻，不喊口號
@@ -435,7 +441,7 @@ nav a.l:hover{color:#000}
 
 <style>
 .copy{position:absolute;z-index:3;left:50%;transform:translateX(-50%);top:clamp(86px,10.8vh,123px);width:min(calc(100vw - 2*var(--edge)),900px);text-align:center}
-h1{font-family:"Noto Sans TC Hero","Noto Sans TC",sans-serif;font-weight:900;letter-spacing:.005em;line-height:1.1;font-size:clamp(50px,min(7.6vw,12vh),116px)}
+h1{font-family:"Noto Sans TC",sans-serif;font-weight:900;letter-spacing:.005em;line-height:1.1;font-size:clamp(50px,min(7.6vw,12vh),116px)}
 /* 矮的橫向螢幕：主標上方多了一行小標，文字整組往上收一點，logo 和數字列才不會擠在一起 */
 @media (min-width:761px) and (max-height:760px){.copy{top:78px}h1 .k{margin-bottom:6px}}
 h1 span{display:block;width:fit-content;margin-inline:auto}
