@@ -43,3 +43,5 @@
 - [派遣指南](https://staffing.zjiou.com.tw/guide/)：給用派遣的企業和 HR 的文章
 - [新竹桃園人力派遣公司怎麼挑？簽約前可以先問的6件事](https://staffing.zjiou.com.tw/guide/choose-staffing-agency.html)：誰簽雇用契約、勞健保誰保、能不能照班別補人、上工後誰追蹤，以及要派單位要知道的勞基法第9、17-1、22-1、63-1條
 - [用派遣，要派單位要負什麼責任？勞基法3個重點](https://staffing.zjiou.com.tw/guide/client-company-obligations.html)：勞基法第17-1條（簽勞動契約前不得面試或指定人選）、第22-1條（派遣公司欠薪時的給付）、第63-1條（職業災害連帶補償）照條文整理
+- [人力派遣費用怎麼算？報價可以拆成4項來看](https://staffing.zjiou.com.tw/guide/staffing-cost.html)：派遣報價拆成人員薪資、雇主負擔的保險和勞退（勞工退休金條例第14條）、派遣服務費、加班和假日出勤（勞基法第24、39條）；日玖依職務和人數報價
+- [派遣轉正職怎麼談？要派單位先知道4件事](https://staffing.zjiou.com.tw/guide/temp-to-hire.html)：轉正時間、轉正費用、跟派遣公司的契約、年資銜接，以及勞動派遣權益指導原則對違約金和離職後任職的規定；日玖的轉正費用依職務報價
