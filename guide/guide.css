@@ -132,3 +132,5 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--org);outline-offset
   .body .faq p{padding-right:4px}
 }
 .post h1 span{display:inline-block}
+.note{margin-top:clamp(40px,5vw,56px);font-size:14px;color:#7f8b96;line-height:1.8}
+.note+.src{margin-top:16px}
