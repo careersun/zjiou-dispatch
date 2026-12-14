@@ -342,7 +342,15 @@
 <meta name="claude:search" content="日玖國際的人力派遣網站，給新竹、桃園一帶缺人的企業和 HR。首屏是點陣畫成的兩隻手從兩側伸向日玖 logo；點 logo、按鈕或選單後往下看到派遣服務、服務流程、服務區域、常見問題、關於日玖，最後是人力需求表和頁尾。手機版有整頁選單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!-- 首屏大標專用：只含大標那幾個字的 Noto Sans TC（約4KB），先載，大標一開頁就是正確字型 -->
+<link rel="preload" href="fonts/hero-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Noto Sans TC Hero";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/hero-900.woff2) format("woff2");unicode-range:U+4e0d,U+4ea4,U+4eba,U+4f60,U+529b,U+54ea,U+5712,U+5728,U+65b0,U+6703,U+671f,U+6843,U+6d3e,U+7af9,U+7b49,U+88e1,U+9063,U+ff1f,U+ff5c}
+@font-face{font-family:"Noto Sans TC Hero";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/hero-700.woff2) format("woff2");unicode-range:U+4e0d,U+4ea4,U+4eba,U+4f60,U+529b,U+54ea,U+5712,U+5728,U+65b0,U+6703,U+671f,U+6843,U+6d3e,U+7af9,U+7b49,U+88e1,U+9063,U+ff1f,U+ff5c}
+</style>
+<!-- 字型改成不擋畫面：先用系統字顯示，字型載好再換上（效能優化 2026-12-14） -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"></noscript>
 <style>
 /* VOICE: 直接說出老闆和 HR 缺人的那一刻，不喊口號
    IDEA: 兩隻手伸向日玖的 logo＝企業與人才在這裡接上
@@ -413,7 +421,7 @@ nav a.l:hover{color:#000}
 <section class="hero">
 <canvas id="dots" aria-hidden="true"></canvas>
 <nav>
-  <a class="brand" href="#"><img src="logo.png" alt="日玖國際 CareerSun" width="116" height="36"></a>
+  <a class="brand" href="#"><img src="logo.webp" alt="日玖國際 CareerSun" width="116" height="36"></a>
   <div class="links">
     <a class="l" href="#service">派遣服務</a>
     <a class="l" href="#flow">服務流程</a>
@@ -427,7 +435,7 @@ nav a.l:hover{color:#000}
 
 <style>
 .copy{position:absolute;z-index:3;left:50%;transform:translateX(-50%);top:clamp(86px,10.8vh,123px);width:min(calc(100vw - 2*var(--edge)),900px);text-align:center}
-h1{font-family:"Noto Sans TC",sans-serif;font-weight:900;letter-spacing:.005em;line-height:1.1;font-size:clamp(50px,min(7.6vw,12vh),116px)}
+h1{font-family:"Noto Sans TC Hero","Noto Sans TC",sans-serif;font-weight:900;letter-spacing:.005em;line-height:1.1;font-size:clamp(50px,min(7.6vw,12vh),116px)}
 /* 矮的橫向螢幕：主標上方多了一行小標，文字整組往上收一點，logo 和數字列才不會擠在一起 */
 @media (min-width:761px) and (max-height:760px){.copy{top:78px}h1 .k{margin-bottom:6px}}
 h1 span{display:block;width:fit-content;margin-inline:auto}
@@ -1040,7 +1048,7 @@ html.menu .sheet{opacity:1;visibility:visible;transition:opacity .28s ease}
 <footer class="foot after">
 <div class="wrap">
   <div class="who">
-    <img src="logo.png" alt="日玖國際 CareerSun" width="109" height="34">
+    <img src="logo.webp" alt="日玖國際 CareerSun" width="109" height="34">
     <p>新竹、桃園、湖口、竹南的企業人力派遣。1991年成立，在地超過30年。</p>
     <address>新竹市東區關新路27號15樓之1</address>
   </div>
@@ -1129,7 +1137,7 @@ body>section:not(.hero),body>footer{position:relative;z-index:1}
 <div class="dock" id="dock"><a class="d-form" href="#demand">填寫人力需求<svg width="13" height="11" viewBox="0 0 13 11" aria-hidden="true"><g fill="currentColor"><circle cx="1.5" cy="5.5" r="1.4"/><circle cx="5.5" cy="5.5" r="1.4"/><circle cx="9.5" cy="5.5" r="1.4"/><circle cx="7" cy="1.6" r="1.4"/><circle cx="7" cy="9.4" r="1.4"/></g></svg></a><a class="d-line" href="https://line.me/R/ti/p/@cxr5608i">LINE 諮詢</a></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="網站選單" hidden>
   <div class="sheet-top">
-    <img src="logo.png" alt="日玖國際 CareerSun" width="116" height="36">
+    <img src="logo.webp" alt="日玖國際 CareerSun" width="116" height="36">
     <button class="sheet-x" type="button" id="sheetX" aria-label="關閉選單"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" fill="none"/></svg></button>
   </div>
   <nav aria-label="選單">
@@ -1569,12 +1577,14 @@ if(!still){
   new IntersectionObserver(es=>{visible=es[es.length-1].boundingClientRect.top>0;if(visible)start()},{rootMargin:'0px 0px -100% 0px'}).observe(cover);
 }
 const ro=new ResizeObserver(()=>{if(resize())queueHeroLayout()});
-const li=new Image();li.onload=()=>{logoImg=li;sampleLogo();if(still)render(0)};li.src='mark-dots.png';
+const li=new Image();li.onload=()=>{logoImg=li;sampleLogo();if(still)render(0)};li.src='mark-dots.webp';
 if(document.fonts)document.fonts.ready.then(queueHeroLayout);
 
+// 效能：等整頁載完、瀏覽器有空檔才開始算雙手粒子，大標和按鈕先出來（2026-12-14）
 const hands=new Image();
 hands.decoding='async';
-hands.onload=()=>{
+const idle=cb=>'requestIdleCallback' in window?requestIdleCallback(cb,{timeout:900}):setTimeout(cb,200);
+const boot=()=>{
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     resize();
     makeTiles(hands);
@@ -1584,7 +1594,10 @@ hands.onload=()=>{
     if(still)render(0);else start();
   }));
 };
-hands.src='hands.jpg';
+let booted=false;const go=()=>{if(booted)return;booted=true;idle(boot)};
+// 最多等1.5秒：網路慢、整頁遲遲載不完時也不讓雙手等太久
+hands.onload=()=>{if(document.readyState==='complete')go();else{addEventListener('load',go,{once:true});setTimeout(go,1500)}};
+hands.src='hands.webp';
 }
 </script>
 <script>
