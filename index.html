@@ -1201,7 +1201,7 @@ const cA=fA.getContext('2d',{willReadFrequently:true});
 let W,H,DPR,step,rowStep,cols,rows,R,seed,tiles=null,IW=1600,IH=900;
 // 細點陣（像分子）：點距對齊實體像素，奇數列錯開半格（蜂巢排列），點跟點之間留空隙
 // 畫法：每格只算點的大小等級，寫進小遮罩，再用四種大小的點陣花紋一次蓋上去；游標推開的點才一顆顆畫
-let SD=4,RD=5,pats=[],patTiles=[],radD=[0,0,0,0,0],j0=0,nr=0,MW=0,maskC=null,maskX=null,maskImg=null,m32=null,tmpC=null,tmpX=null,compC=null,compX=null,inkGrad=null;
+let SD=4,RD=5,patTiles=[],radD=[0,0,0,0,0],j0=0,nr=0,compImg=null,c32=null,stamps=null;
 // 舊點距：只拿來算兩側短句的字級，讓版面維持原樣
 const baseStep=()=>H>W?2.2:Math.max(2.8,W/440);
 
@@ -1294,13 +1294,23 @@ function layout(){
   {const half=.53*IH*b.k/2,pad=.5*IW*b.k*.04+lr0*.04+8+half*.4;
    let a=Math.max(0,Math.floor((cy-half-pad)/rowStep)),z=Math.min(rows,Math.ceil((cy+half+pad)/rowStep)+1);
    a&=~1;j0=a;nr=Math.max(2,z-a);}
-  MW=2*cols+2;
-  if(!maskC){maskC=document.createElement('canvas');tmpC=document.createElement('canvas');compC=document.createElement('canvas')}
-  maskC.width=MW;maskC.height=4*nr;maskX=maskC.getContext('2d');
-  maskImg=maskX.createImageData(MW,4*nr);m32=new Uint32Array(maskImg.data.buffer);
-  tmpC.width=compC.width=cv.width;tmpC.height=compC.height=nr*RD;
-  tmpX=tmpC.getContext('2d');compX=compC.getContext('2d');
-  for(let q=1;q<5;q++)pats[q]=tmpX.createPattern(patTiles[q],'repeat');
+  // 點陣直接寫進像素緩衝：每種大小的點先取出一份樣板，畫面上每格照樣板蓋上去，一次貼回畫布
+  compImg=ctx.createImageData(cv.width,nr*RD);c32=new Uint32Array(compImg.data.buffer);
+  const col=h=>{const n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255]},cl=col(INK_L),cr=col(INK_R);
+  const px=(c,a)=>((a<<24)|(c[2]<<16)|(c[1]<<8)|c[0])>>>0,hS=Math.floor(SD/2);
+  stamps=[null];
+  for(let q=1;q<5;q++){
+    const a=patTiles[q].getContext('2d').getImageData(0,0,SD,RD*2).data,per=[];
+    for(let odd=0;odd<2;odd++){
+      const off=[],L=[],Rr=[];
+      for(let yy=0;yy<RD;yy++)for(let dx=0;dx<SD;dx++){
+        const tx=odd?(SD-hS+dx)%SD:dx,al=a[((odd*RD+yy)*SD+tx)*4+3];
+        if(al){off.push(dx,yy);L.push(px(cl,al));Rr.push(px(cr,al))}
+      }
+      per.push({off:Int32Array.from(off),L:Uint32Array.from(L),R:Uint32Array.from(Rr),n:L.length});
+    }
+    stamps.push(per);
+  }
 }
 
 // 短句放在兩隻手臂上方：字級用 logo 那組細點的點距來算（桌機約14顆、手機約11顆高），也不能超出兩側空間；
@@ -1400,12 +1410,12 @@ function render(T){
   const iP=introT&&!still?Math.min(1,(performance.now()-introT)/IDUR):1;
   const fL=iP<1?new Path2D():null,fR=iP<1?new Path2D():null,FL=.38;
   const tick=Math.floor(t*7),near=pa>=.002,RR2=RR*RR,said=sayA>.002&&tagHole;
-  m32.fill(0);
-  const OP=0xFF000000,LAY=nr*MW;
+  c32.fill(0);
+  const cw=compImg.width,sx=Math.round(cx0*DPR);
   for(let jj=0;jj<nr;jj++){
     const j=j0+jj,odd=j&1;
     const shift=hash(j,0)>.985?Math.round((hash(0,j)-.5)*2):0;
-    const y=(j+.5)*rowStep,rowBase=jj*MW+odd,dRow=jj*cols;
+    const y=(j+.5)*rowStep,dRow=jj*cols,rowPix=jj*RD*cw,hS=odd?SD-Math.floor(SD/2):0;
     const yNear=near&&Math.abs(y-ps.y)<RR;
     for(let i=0;i<cols;i++){
       const idx=j*cols+i,quiet=quietMask[idx]*(said?1-sayA*tagHole[idx]:1);
@@ -1434,26 +1444,14 @@ function render(T){
           pp.moveTo(p[0]+rad,p[1]);pp.arc(p[0],p[1],rad,0,6.2832);continue;
         }
       }
-      const k=(lv-1)*LAY+rowBase+2*i;m32[k]=OP;m32[k+1]=OP;
+      const st=stamps[lv][odd],o=st.off,ox=i*SD+hS,base=rowPix+ox;
+      const C=ox+SD>cw?null:ox+SD<=sx?st.L:ox>=sx?st.R:null;
+      if(C){for(let n=0,m=0;n<st.n;n++,m+=2)c32[base+o[m+1]*cw+o[m]]=C[n]}
+      else{for(let n=0,m=0;n<st.n;n++,m+=2){const x=ox+o[m];if(x<cw)c32[base+o[m+1]*cw+o[m]]=x<sx?st.L[n]:st.R[n]}}
     }
   }
-  maskX.putImageData(maskImg,0,0);
-  const cw=compC.width,ch=compC.height;
-  compX.setTransform(1,0,0,1,0,0);compX.globalCompositeOperation='source-over';compX.clearRect(0,0,cw,ch);
-  tmpX.imageSmoothingEnabled=false;
-  for(let q=1;q<5;q++){
-    tmpX.globalCompositeOperation='copy';
-    tmpX.drawImage(maskC,0,(q-1)*nr,MW,nr,0,0,MW*SD/2,nr*RD);
-    tmpX.globalCompositeOperation='source-in';tmpX.fillStyle=pats[q];tmpX.fillRect(0,0,cw,ch);
-    compX.drawImage(tmpC,0,0);
-  }
-  // 左手霧藍、右手暖橘：以 logo 中線為界一次上色
-  const sx=Math.round(cx0*DPR);
-  compX.globalCompositeOperation='source-in';
-  if(!inkGrad||inkGrad.x!==sx){const g=compX.createLinearGradient(sx-.5,0,sx+.5,0);g.addColorStop(0,INK_L);g.addColorStop(.5,INK_L);g.addColorStop(.5,INK_R);g.addColorStop(1,INK_R);inkGrad={x:sx,g}}
-  compX.fillStyle=inkGrad.g;compX.fillRect(0,0,cw,ch);
-  compX.globalCompositeOperation='source-over';
-  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(compC,0,j0*RD);ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.putImageData(compImg,0,j0*RD);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.fillStyle=INK_L;ctx.fill(pL);ctx.fillStyle=INK_R;ctx.fill(pR);
   if(fL){
     ctx.globalAlpha=.8;ctx.fillStyle=INK_L;ctx.fill(fL);ctx.fillStyle=INK_R;ctx.fill(fR);ctx.globalAlpha=1;
