@@ -1,0 +1,133 @@
+/* 派遣指南（/guide/）共用樣式：沿用派遣首頁的顏色、字體、頁尾和浮動按鈕 */
+:root{--edge:max(22px,calc((100vw - 1180px)/2));color-scheme:light;--bg:#f5f6f7;--ink:#1e2a35;--mute:#8d99a5;--sub:#67737f;--org:#f47a2a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:24px}
+body{background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--org);outline-offset:3px;border-radius:4px}
+
+/* 上方列 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px var(--edge) 0;font-size:14px}
+.top .brand img{height:36px;width:auto;display:block}
+.top .links{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px)}
+.top a.l{color:#46525d;text-decoration:none;transition:color .2s}
+.top a.l:hover{color:#000}
+.top a.l[aria-current]{color:var(--ink);font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:11px;min-height:44px;padding:5px 6px 5px 16px;border:1px solid rgba(74,33,13,.15);border-radius:999px;background:#ff681f;color:#21150e;text-decoration:none;font-size:14px;font-weight:700;line-height:1;letter-spacing:.025em;white-space:nowrap;box-shadow:inset 0 1px rgba(255,255,255,.19);transition:background-color .22s}
+.pill:hover{background:#ff7833}
+.pill i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2d201a;color:#ffc3a2}
+.pill i::before{content:"";width:2px;height:2px;border-radius:50%;background:currentColor;box-shadow:-4px 0,4px 0,1px -3px,1px 3px}
+@media (max-width:760px){
+  .top{padding-top:20px}
+  .top .brand img{height:30px}
+  .top a.l.home{display:none}
+  .pill{gap:8px;padding-left:12px;font-size:13px}
+  .pill i{width:26px;height:26px}
+}
+
+/* 麵包屑 */
+.crumb{padding:clamp(36px,5vw,64px) var(--edge) 0;font-size:13.5px;color:#7f8b96}
+.crumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px 10px;max-width:760px;margin:0 auto}
+.crumb li+li::before{content:"／";margin-right:10px;color:#b7c0c8}
+.crumb a{color:#7f8b96;text-decoration:none}
+.crumb a:hover{color:#c2560f}
+.crumb [aria-current]{color:var(--sub)}
+
+/* 文章 */
+.post{padding:18px var(--edge) clamp(64px,8vw,110px)}
+.post>*{max-width:760px;margin-inline:auto}
+.kick{display:flex;align-items:center;gap:10px;color:#c2560f;font-size:14px;font-weight:700;letter-spacing:.06em;margin-bottom:14px}
+.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--org)}
+.post h1{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(30px,4.2vw,50px);line-height:1.22;letter-spacing:.01em;text-wrap:balance}
+.meta{margin-top:18px;color:#7f8b96;font-size:14px}
+.answer{margin-top:clamp(28px,3.4vw,40px);padding:clamp(22px,2.6vw,30px);border-radius:20px;background:#fff;border:1px solid #e3e8ed;box-shadow:0 22px 44px -36px rgba(30,42,53,.4)}
+.answer b{display:block;margin-bottom:10px;color:#c2560f;font-size:14px;letter-spacing:.06em}
+.answer p{font-size:17.5px;line-height:1.9;color:var(--ink)}
+.body{margin-top:clamp(28px,3vw,36px)}
+.body p,.body li{font-size:17px;line-height:1.95;color:#3a4652;line-break:strict;text-wrap:pretty}
+.body p+p{margin-top:16px}
+.body h2{margin:clamp(52px,6vw,72px) 0 20px;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(25px,2.6vw,32px);line-height:1.3;color:var(--ink);text-wrap:balance}
+.body h3{display:flex;gap:12px;align-items:baseline;margin:40px 0 12px;font-size:clamp(19px,1.8vw,21px);font-weight:900;line-height:1.5;color:var(--ink)}
+.body h3 .n{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff3e8;color:#c2560f;font-family:Inter,sans-serif;font-size:14px;font-weight:600;transform:translateY(-2px)}
+.body ul{margin:16px 0;padding-left:0;list-style:none;display:grid;gap:12px}
+.body ul li{position:relative;padding:16px 18px 16px 40px;border-radius:14px;background:#fff;border:1px solid #e3e8ed}
+.body ul li::before{content:"";position:absolute;left:18px;top:1.55em;width:7px;height:7px;border-radius:50%;background:var(--org)}
+.body a{color:var(--ink);font-weight:600;text-decoration-color:var(--org);text-underline-offset:4px}
+.body a:hover{color:#c2560f}
+.law{font-size:14px;color:#7f8b96}
+
+/* 常見問題 */
+.faq{margin-top:8px;border-top:1px solid #dde3e8}
+.faq details{border-bottom:1px solid #dde3e8}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:22px 2px;font-size:17.5px;font-weight:700;color:var(--ink);transition:color .2s}
+.faq summary:hover{color:#c2560f}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #c9d1d8;background:linear-gradient(var(--org),var(--org)) 50%/11px 1.6px no-repeat,linear-gradient(var(--org),var(--org)) 50%/1.6px 11px no-repeat;transition:transform .3s,border-color .3s;align-self:center}
+.faq details[open] summary::after{transform:rotate(45deg);border-color:var(--org)}
+.body .faq p{padding:0 3em 22px 2px;font-size:16px;line-height:1.85}
+
+/* 聯絡區塊 */
+.talk{margin-top:clamp(52px,6vw,72px);padding:clamp(26px,3vw,38px);border-radius:24px;background:linear-gradient(120deg,#c9530e,#e2661a);color:#fff}
+.talk h2{margin:0;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(24px,2.4vw,30px);line-height:1.3;color:#fff}
+.talk p{margin-top:10px;color:#fff3e8;font-size:15.5px;line-height:1.8}
+.talk .tel{display:inline-block;margin-top:18px;color:#fff;text-decoration:none;font-family:Inter,sans-serif;font-weight:700;font-size:clamp(28px,3vw,36px);letter-spacing:-.01em}
+.talk .tel:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.talk small{display:block;margin-top:4px;color:#fff3e8;font-size:13.5px}
+.talk .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.talk .btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-family:"Noto Sans TC",sans-serif;font-weight:700;font-size:15.5px;text-decoration:none;transition:transform .2s,background .2s}
+.talk .btns .f{background:#fff;color:#b8490a}
+.talk .btns .ln{border:1px solid rgba(255,255,255,.6);color:#fff}
+.talk .btns a:hover{transform:translateY(-1px)}
+.talk .btns .ln:hover{background:rgba(255,255,255,.12)}
+
+.src{margin-top:clamp(44px,5vw,60px);padding-top:22px;border-top:1px dashed #c3cbd2;font-size:14px;color:#7f8b96;line-height:1.8}
+.src b{display:block;font-weight:500;margin-bottom:6px}
+.src a{color:var(--sub)}
+.more{margin-top:28px;font-size:15px}
+.more a{color:var(--ink);font-weight:700;text-decoration:none}
+.more a:hover{color:#c2560f}
+
+/* 列表頁 */
+.list-head{padding:18px var(--edge) 0}
+.list-head>*{max-width:1180px;margin-inline:auto}
+.list-head h1{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(36px,5vw,64px);line-height:1.15}
+.list-head p.lead{margin-top:18px;max-width:34em;color:var(--sub);font-size:16.5px;line-height:1.85}
+.cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;max-width:1180px;margin:clamp(36px,4vw,52px) auto 0;padding:0 var(--edge) clamp(72px,9vw,120px);box-sizing:content-box}
+.cards a{display:flex;flex-direction:column;height:100%;min-height:250px;padding:clamp(24px,2.4vw,30px);border-radius:22px;background:#fff;border:1px solid #e3e8ed;color:var(--ink);text-decoration:none;transition:border-color .3s,box-shadow .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.cards a:hover{border-color:#cfd6dc;box-shadow:0 22px 44px -30px rgba(30,42,53,.35);transform:translateY(-2px)}
+.cards .tag{font-size:13px;font-weight:700;color:#c2560f;letter-spacing:.06em}
+.cards h2{margin-top:14px;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(20px,1.8vw,23px);line-height:1.45}
+.cards p{margin-top:12px;color:var(--sub);font-size:15px;line-height:1.75}
+.cards .go{margin-top:auto;padding-top:22px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.cards a:hover .go{color:#c2560f}
+
+/* 頁尾（同首頁） */
+.foot{background:#eaeef2;padding:clamp(48px,6vw,72px) var(--edge) 28px;color:var(--sub);font-size:14.5px}
+.foot .wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,80px)}
+.foot .who img{display:block;height:34px;width:auto}
+.foot .who p{margin-top:14px;line-height:1.75;max-width:24em}
+.foot .who address{margin-top:8px;font-style:normal;line-height:1.75}
+.foot .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.foot h4{font-size:13.5px;font-weight:500;color:#7f8b96;margin-bottom:12px;letter-spacing:.04em}
+.foot ul{list-style:none;display:grid;gap:9px}
+.foot a{color:var(--ink);text-decoration:none}
+.foot a:hover{color:#c2560f}
+.foot .tel{font-family:Inter,sans-serif;font-weight:600;font-size:20px}
+.foot .fine{max-width:1180px;margin:clamp(36px,4vw,52px) auto 0;font-size:13px;color:#8d99a5}
+@media (max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr);gap:32px}}
+
+/* 浮動按鈕：捲過開頭後出現，聯絡區塊在畫面上時收起 */
+.dock{position:fixed;z-index:45;right:var(--edge);bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:7px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 40px -18px rgba(30,42,53,.45),0 0 0 1px rgba(30,42,53,.07);transform:translateY(24px);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .45s}
+.dock.on{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.dock a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-family:"Noto Sans TC",sans-serif;font-weight:700;font-size:16px;letter-spacing:.03em;text-decoration:none;transition:background .25s,border-color .25s,color .25s}
+.dock .d-form{background:#d9601a;color:#fff}
+.dock .d-form:hover{background:#c4520f}
+.dock .d-line{color:var(--ink);border:1px solid #d5dce2}
+.dock .d-line:hover{border-color:#06c755;color:#05a347}
+@media (max-width:760px){
+  .dock{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));border-radius:18px;padding:6px}
+  .dock a{padding:0 12px;border-radius:13px}
+  .dock .d-form{flex:1.7}.dock .d-line{flex:1}
+  .foot{padding-bottom:104px}
+  .body .faq p{padding-right:4px}
+}

@@ -40,3 +40,5 @@
 ## 頁面
 
 - [新竹桃園人力派遣公司](https://staffing.zjiou.com.tw/)：派遣服務、服務流程、服務區域、常見問題、關於日玖、人力需求表
+- [派遣指南](https://staffing.zjiou.com.tw/guide/)：給用派遣的企業和 HR 的文章
+- [新竹桃園人力派遣公司怎麼挑？簽約前可以先問的6件事](https://staffing.zjiou.com.tw/guide/choose-staffing-agency.html)：誰簽雇用契約、勞健保誰保、能不能照班別補人、上工後誰追蹤，以及要派單位要知道的勞基法第9、17-1、22-1、63-1條
