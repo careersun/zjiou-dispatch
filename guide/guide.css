@@ -131,3 +131,4 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--org);outline-offset
   .foot{padding-bottom:104px}
   .body .faq p{padding-right:4px}
 }
+.post h1 span{display:inline-block}
