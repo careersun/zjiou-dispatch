@@ -2,6 +2,21 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<script>
+// 進站來源：記下訪客這次是從哪裡點進來的（30天內有效），填表時一起送出
+(function(){try{
+ var p=new URLSearchParams(location.search),ua=navigator.userAgent,r=document.referrer,h='',s='';
+ try{h=r?new URL(r).hostname:''}catch(e){}
+ if(p.get('utm_source'))s=[p.get('utm_source'),p.get('utm_medium'),p.get('utm_campaign')].filter(Boolean).join('/');
+ else if(p.get('gclid')||p.get('gbraid')||p.get('wbraid'))s='google_ads';
+ else if(p.get('fbclid'))s='facebook';
+ else if(/\bLine\//i.test(ua))s='line';
+ else if(/FBAN|FBAV|FB_IAB/i.test(ua))s='facebook';
+ else if(/Instagram/i.test(ua))s='instagram';
+ else if(h&&h!==location.hostname)s=/(^|\.)google\./.test(h)?'google搜尋':h;
+ if(s)localStorage.setItem('zj_src',JSON.stringify({s:s,t:Date.now()}));
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google 代碼（日玖派遣網站，GTM-N4Q6Z6J9），跟首頁同一組 -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N4Q6Z6J9"></script>
