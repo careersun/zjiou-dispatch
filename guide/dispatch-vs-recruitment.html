@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>
+// 進站來源：記下訪客這次是從哪裡點進來的（30天內有效），填表時一起送出
+(function(){try{
+ var p=new URLSearchParams(location.search),ua=navigator.userAgent,r=document.referrer,h='',s='';
+ try{h=r?new URL(r).hostname:''}catch(e){}
+ if(p.get('utm_source'))s=[p.get('utm_source'),p.get('utm_medium'),p.get('utm_campaign')].filter(Boolean).join('/');
+ else if(p.get('gclid')||p.get('gbraid')||p.get('wbraid'))s='google_ads';
+ else if(p.get('fbclid'))s='facebook';
+ else if(/\bLine\//i.test(ua))s='line';
+ else if(/FBAN|FBAV|FB_IAB/i.test(ua))s='facebook';
+ else if(/Instagram/i.test(ua))s='instagram';
+ else if(h&&h!==location.hostname)s=/(^|\.)google\./.test(h)?'google搜尋':h;
+ if(s)localStorage.setItem('zj_src',JSON.stringify({s:s,t:Date.now()}));
+}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google 代碼（日玖派遣網站，GTM-N4Q6Z6J9），跟首頁同一組 -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N4Q6Z6J9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google Ads AW-18319232545：只載入、不 config（同首頁，config 會把流量送到正職代招的 G-TY2JWB4JN2） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18319232545"></script>
+<!-- 同首頁 Li san 提供的追蹤碼：LINE 點擊、電話轉換（這幾頁沒有需求表，所以不放 gate_enter） -->
+<script>
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="line.me"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', '派遣LINE點擊', { 'send_to': 'G-QYLRYMVGY9' });
+        }
+      });
+    });
+  });
+
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="tel:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', { 'send_to': 'AW-18319232545/aOuOCJzKkckdEKGcpZ9E' });
+        }
+      });
+    });
+  });
+</script>
+<title>人力派遣和正職代招差在哪？從雇主、費用、缺額來選｜日玖國際</title>
+<meta name="description" content="人力派遣和正職代招差在人員的雇主是誰、費用付多久、能不能先面試。用一張表比較兩種方式，整理什麼情況適合派遣、什麼情況適合代招，附勞基法條文。">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://staffing.zjiou.com.tw/guide/dispatch-vs-recruitment.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="日玖國際">
+<meta property="og:title" content="人力派遣和正職代招差在哪？從雇主、費用、缺額來選｜日玖國際">
+<meta property="og:description" content="人力派遣和正職代招差在人員的雇主是誰、費用付多久、能不能先面試。用一張表比較兩種方式，整理什麼情況適合派遣、什麼情況適合代招，附勞基法條文。">
+<meta property="og:url" content="https://staffing.zjiou.com.tw/guide/dispatch-vs-recruitment.html">
+<meta property="og:image" content="https://staffing.zjiou.com.tw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "EmploymentAgency",
+   "@id": "https://staffing.zjiou.com.tw/#org",
+   "name": "日玖國際",
+   "url": "https://staffing.zjiou.com.tw/",
+   "logo": "https://staffing.zjiou.com.tw/logo.png",
+   "telephone": "+886-3-564-3252"
+  },
+  {
+   "@type": "Article",
+   "@id": "https://staffing.zjiou.com.tw/guide/dispatch-vs-recruitment.html#article",
+   "headline": "人力派遣和正職代招差在哪？從雇主、費用、缺額來選",
+   "description": "人力派遣和正職代招差在人員的雇主是誰、費用付多久、能不能先面試。用一張表比較兩種方式，整理什麼情況適合派遣、什麼情況適合代招，附勞基法條文。",
+   "inLanguage": "zh-Hant-TW",
+   "datePublished": "2026-12-18",
+   "dateModified": "2026-12-18",
+   "mainEntityOfPage": "https://staffing.zjiou.com.tw/guide/dispatch-vs-recruitment.html",
+   "image": "https://staffing.zjiou.com.tw/og.png",
+   "author": {
+    "@id": "https://staffing.zjiou.com.tw/#org"
+   },
+   "publisher": {
+    "@id": "https://staffing.zjiou.com.tw/#org"
+   },
+   "about": [
+    "人力派遣",
+    "正職代招",
+    "要派單位"
+   ],
+   "citation": [
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&pcode=N0030001"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "日玖國際 人力派遣",
+     "item": "https://staffing.zjiou.com.tw/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "派遣指南",
+     "item": "https://staffing.zjiou.com.tw/guide/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "人力派遣和正職代招差在哪？從雇主、費用、缺額來選",
+     "item": "https://staffing.zjiou.com.tw/guide/dispatch-vs-recruitment.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://staffing.zjiou.com.tw/guide/dispatch-vs-recruitment.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "人力派遣和正職代招差在哪？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "差在人員是誰的員工。派遣人員由派遣公司僱用，在你的公司上班，派遣費按合作期間持續支付。正職代招找到的人由你的公司直接僱用，日玖旗下 JOB365 的代招費用只收第一個月。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "缺10個人，該找派遣還是代招？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "缺額10人以上，薪資和勞健保也想交給派遣公司處理，適合派遣。如果這些人要直接成為你的正職，可以找代招。兩種都有缺的話，可以跟顧問一起談。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "派遣人員可以先面試再決定嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "派遣公司跟人員簽勞動契約之前，要派單位不得面試或指定特定人選，這是勞基法第17-1條的規定。正職代招的人選由你的公司面試、決定要不要錄取。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "派遣和代招，哪一種比較便宜？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "要看用人多久。派遣費按合作期間持續支付，裡面包含人員薪資和雇主負擔的保險、勞退。代招費用只收第一個月，之後薪資和勞健保由你的公司自己負擔。比較時要把這些一起算進去。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "先用派遣，之後可以轉成正職嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以談。派遣轉正職是日玖的合作方式之一，轉正費用依職務報價。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css?v=2">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../logo.png" alt="日玖國際 CareerSun" width="116" height="36"></a>
+  <div class="links">
+    <a class="l home" href="../">派遣服務</a>
+    <a class="l" href="./">派遣指南</a>
+    <a class="pill" href="https://line.me/R/ti/p/%40cxr5608i"><span>LINE 諮詢</span><i aria-hidden="true"></i></a>
+  </div>
+</header>
+<nav class="crumb" aria-label="目前位置"><ol>
+  <li><a href="../">人力派遣</a></li>
+  <li><a href="./">派遣指南</a></li>
+  <li><span aria-current="page">派遣和正職代招的差別</span></li>
+</ol></nav>
+<main class="post">
+<article>
+<p class="kick">派遣指南</p>
+<h1><span>人力派遣和正職代招</span><span>差在哪？</span></h1>
+<p class="meta">日玖國際　<time datetime="2026-12-18">2026年12月18日</time></p>
+<div class="answer"><b>先說重點</b><p>派遣人員是派遣公司的員工，薪資和勞健保由派遣公司處理，費用按合作期間持續支付。正職代招找到的人是你公司的員工，代招費用只收第一個月。缺額10人以上、人事作業想交給外部，適合派遣；要補自己的正職，適合代招。</p></div>
+<div class="body">
+<p>日玖國際兩種服務都有：派遣由日玖負責，正職代招由旗下團隊 JOB365中基層獵才負責。下表的費用、職務和地區，是這兩項服務的現況。</p>
+
+<h2>派遣和正職代招比較表</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">比較項目</th><th scope="col">人力派遣</th><th scope="col">正職代招</th></tr></thead>
+<tbody>
+<tr><th scope="row">人員的雇主</th><td>派遣公司</td><td>你的公司</td></tr>
+<tr><th scope="row">薪資、勞健保</th><td>派遣公司辦理</td><td>你的公司辦理</td></tr>
+<tr><th scope="row">工作上聽誰安排</th><td>你的主管</td><td>你的主管</td></tr>
+<tr><th scope="row">事前面試</th><td>派遣公司跟人員簽約前，不得面試或指定人選</td><td>由你面試，決定要不要錄取</td></tr>
+<tr><th scope="row">費用怎麼付</th><td>合作期間持續付派遣費</td><td>人選報到才收費，只收第一個月，最多約一個月薪資</td></tr>
+<tr><th scope="row">怎麼報價</th><td>依職務和人數報價</td><td>依職務每天500～2,000元，按第一個月實際在職天數計算</td></tr>
+<tr><th scope="row">適合的缺額</th><td>10人以上</td><td>一個職缺就可以委託</td></tr>
+<tr><th scope="row">常見職務</th><td>產線作業員、技術員、品檢、物流倉儲、行政文書</td><td>會計、客服、設備工程師、助理工程師、行政助理</td></tr>
+<tr><th scope="row">服務地區</th><td>新竹、桃園、湖口、竹南</td><td>全台</td></tr>
+</tbody>
+</table></div>
+
+<h2>人員算誰的員工</h2>
+<p>派遣人員跟派遣公司簽勞動契約，人在你的公司上班。勞基法第2條把派遣公司叫做「派遣事業單位」，你的公司是「要派單位」，負責現場的指揮和管理。</p>
+<p>正職代招只處理找人、篩人和安排面試。人選錄取後，直接跟你的公司簽約，薪資和勞健保也由你的公司負責。</p>
+<p>用派遣時，你的公司還是有法律責任。例如派遣人員發生職業災害，要派單位要跟派遣公司連帶負補償責任，細節可以看<a href="client-company-obligations.html">要派單位要負什麼責任</a>。</p>
+
+<h2>費用要怎麼比</h2>
+<p>派遣費和代招費包含的東西不同，不能只看報價的數字。派遣費裡有人員薪資、雇主負擔的保險和勞退，再加上派遣服務費，人員上班期間都要付。各項怎麼拆，可以看<a href="staffing-cost.html">人力派遣費用怎麼算</a>。</p>
+<p>代招費用付的是找人這件事。JOB365 在人選報到後才開始計費，依職務每天500～2,000元，只算第一個月的實際在職天數，最多約一個月薪資。人員的薪資、勞健保和勞退，由你的公司另外負擔。</p>
+
+<h2>什麼情況適合派遣</h2>
+<ul>
+<li>一次缺10人以上，需要照班別和上工日一起安排。</li>
+<li>薪資發放、勞健保加退保想交給派遣公司處理。</li>
+<li>想先用派遣上工，做得合適再談<a href="temp-to-hire.html">派遣轉正職</a>。</li>
+</ul>
+
+<h2>什麼情況適合正職代招</h2>
+<ul>
+<li>職缺是公司自己的正職編制，人員要直接跟公司簽約。</li>
+<li>只缺一、兩個人，例如會計、客服或行政助理。</li>
+<li>想自己面試、自己決定錄取誰，但沒有時間找人和篩履歷。</li>
+</ul>
+<p>代招的流程和收費，可以看 <a href="https://job365hire.com.tw/hire/">JOB365 正職代招</a>。</p>
+
+<h2>常見問題</h2>
+<div class="faq">
+<details><summary>人力派遣和正職代招差在哪？</summary><p>差在人員是誰的員工。派遣人員由派遣公司僱用，在你的公司上班，派遣費按合作期間持續支付。正職代招找到的人由你的公司直接僱用，日玖旗下 JOB365 的代招費用只收第一個月。</p></details>
+<details><summary>缺10個人，該找派遣還是代招？</summary><p>缺額10人以上，薪資和勞健保也想交給派遣公司處理，適合派遣。如果這些人要直接成為你的正職，可以找代招。兩種都有缺的話，可以跟顧問一起談。</p></details>
+<details><summary>派遣人員可以先面試再決定嗎？</summary><p>派遣公司跟人員簽勞動契約之前，要派單位不得面試或指定特定人選，這是勞基法第17-1條的規定。正職代招的人選由你的公司面試、決定要不要錄取。</p></details>
+<details><summary>派遣和代招，哪一種比較便宜？</summary><p>要看用人多久。派遣費按合作期間持續支付，裡面包含人員薪資和雇主負擔的保險、勞退。代招費用只收第一個月，之後薪資和勞健保由你的公司自己負擔。比較時要把這些一起算進去。</p></details>
+<details><summary>先用派遣，之後可以轉成正職嗎？</summary><p>可以談。派遣轉正職是日玖的合作方式之一，轉正費用依職務報價。</p></details>
+</div>
+
+<section class="talk" aria-labelledby="talk-t">
+<h2 id="talk-t">想談派遣，可以這樣聯絡</h2>
+<p>填派遣頁下方的人力需求表，或直接打電話、加派遣 LINE。</p>
+<a class="tel" href="tel:035643252">03-5643252</a>
+<small>週一至週五09:00–17:45，紅字休</small>
+<div class="btns"><a class="f" href="../#demand">填寫人力需求</a><a class="ln" href="https://line.me/R/ti/p/%40cxr5608i">派遣 LINE @cxr5608i</a></div>
+</section>
+
+<p class="note">本文依2026年12月的法規整理，實際適用以主管機關解釋為準。</p>
+<div class="src"><b>參考來源</b><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&amp;pcode=N0030001" target="_blank" rel="noopener">勞動基準法第2、17-1、63-1條（全國法規資料庫）</a></div>
+<p class="more"><a href="./">← 看其他派遣指南</a></p>
+</div>
+</article>
+</main>
+<footer class="foot">
+<div class="wrap">
+  <div class="who">
+    <img src="../logo.png" alt="日玖國際 CareerSun" width="109" height="34">
+    <p>新竹、桃園、湖口、竹南的企業人力派遣。1991年成立，在地超過30年。</p>
+    <address>新竹市東區關新路27號15樓之1</address>
+  </div>
+  <div class="cols">
+    <div>
+      <h4>聯絡日玖</h4>
+      <ul>
+        <li><a class="tel" href="tel:035643252">03-5643252</a></li>
+        <li>週一至週五 <span style="white-space:nowrap">09:00–17:45</span>，紅字休</li>
+        <li><a href="https://line.me/R/ti/p/%40cxr5608i" target="_blank" rel="noopener">派遣 LINE @cxr5608i</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>這個網站</h4>
+      <ul>
+        <li><a href="../#service">派遣服務</a></li>
+        <li><a href="../#flow">服務流程</a></li>
+        <li><a href="../#area">服務區域</a></li>
+        <li><a href="../#faq">常見問題</a></li>
+        <li><a href="../#about">關於日玖</a></li>
+        <li><a href="./">派遣指南</a></li>
+        <li><a href="../#demand">填寫人力需求</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<p class="fine">© 2026 日玖國際</p>
+</footer>
+<div class="dock" id="dock"><a class="d-form" href="../#demand">填寫人力需求</a><a class="d-line" href="https://line.me/R/ti/p/%40cxr5608i">LINE 諮詢</a></div>
+<script>
+(()=>{const d=document.getElementById('dock'),t=document.querySelector('.talk');let past=false,talkOn=false;
+const sync=()=>d.classList.toggle('on',past&&!talkOn);
+const on=()=>{past=scrollY>360;sync()};addEventListener('scroll',on,{passive:true});on();
+if(t&&'IntersectionObserver' in window)new IntersectionObserver(e=>{talkOn=e[0].isIntersecting;sync()}).observe(t);})();
+</script>
+</body>
+</html>

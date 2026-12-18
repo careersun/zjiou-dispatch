@@ -91,7 +91,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--org);outline-offset
 .list-head{padding:18px var(--edge) 0}
 .list-head>*{max-width:1180px;margin-inline:auto}
 .list-head h1{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(36px,5vw,64px);line-height:1.15}
-.list-head p.lead{margin-top:18px;max-width:34em;color:var(--sub);font-size:16.5px;line-height:1.85}
+.list-head p.lead{margin-top:18px;padding-right:max(0px,calc(100% - 34em));color:var(--sub);font-size:16.5px;line-height:1.85}
 .cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;max-width:1180px;margin:clamp(36px,4vw,52px) auto 0;padding:0 var(--edge) clamp(72px,9vw,120px);box-sizing:content-box}
 .cards a{display:flex;flex-direction:column;height:100%;min-height:250px;padding:clamp(24px,2.4vw,30px);border-radius:22px;background:#fff;border:1px solid #e3e8ed;color:var(--ink);text-decoration:none;transition:border-color .3s,box-shadow .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .cards a:hover{border-color:#cfd6dc;box-shadow:0 22px 44px -30px rgba(30,42,53,.35);transform:translateY(-2px)}
@@ -134,3 +134,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--org);outline-offset
 .post h1 span{display:inline-block}
 .note{margin-top:clamp(40px,5vw,56px);font-size:14px;color:#7f8b96;line-height:1.8}
 .note+.src{margin-top:16px}
+
+/* 比較表 */
+.table-wrap{margin:8px 0 0;overflow-x:auto;border:1px solid #e3e8ed;border-radius:20px;background:#fff}
+.table-wrap table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:16px;line-height:1.75}
+.table-wrap th,.table-wrap td{padding:16px 20px;border-bottom:1px solid #e9edf1;text-align:left;vertical-align:top;color:#3a4652;line-break:strict}
+.table-wrap thead th{color:var(--ink);font-weight:900;background:#fbf5ef}
+.table-wrap tbody th{color:var(--ink);font-weight:700}
+.table-wrap th:first-child{width:25%}
+.table-wrap tbody tr:last-child>*{border-bottom:0}
+@media (max-width:560px){.table-wrap table{font-size:14.5px;line-height:1.65}.table-wrap th,.table-wrap td{padding:13px 10px}.table-wrap th:first-child{width:27%;padding-left:14px}}
