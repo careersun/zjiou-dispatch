@@ -1857,7 +1857,7 @@ function unlock(){
 // 跳到某一段：先解鎖，跳過區塊上方的大留白，讓內容（小標）停在離頂端約32px，表單能多露出一點；焦點移到該段標題
 // 需求表在手機上：標題停在離頂端約10px（上面的小標剛好捲出畫面），下面接說明和表單卡片（照 Li san 給的手機畫面）
 // 捲完再量一次位置，差太多就補到定位：iPhone 捲動中網址列收合、或平滑捲動被打斷時，才不會停在半路
-function goTo(id){
+function goTo(id,jump){
   const el=document.getElementById(id);if(!el)return;
   unlock();
   const inner=el.querySelector('.wrap')||el,h=el.querySelector('h2');
@@ -1875,7 +1875,7 @@ function goTo(id){
     return Math.max(0,Math.min(top,document.documentElement.scrollHeight-window.innerHeight));
   };
   let t=target();
-  window.scrollTo({top:t,behavior:still?'auto':'smooth'});
+  window.scrollTo({top:t,behavior:still||jump?'auto':'smooth'});
   let last=-1,calm=0,tries=0,fixed=false;
   const finish=()=>{
     t=target();
@@ -1897,6 +1897,13 @@ function goTo(id){
 // 鍵盤用 Tab 離開 hero、跳進下面的內容，就當作要往下看：解鎖並捲到那個元素
 document.addEventListener('focusin',e=>{if(locked&&e.target.closest&&e.target.closest('.after')){unlock();e.target.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}});
 function goForm(e){e.preventDefault();goTo('demand')}
+// 從指南頁等其他頁帶 #demand 進來：不用瀏覽器預設的錨點位置，改成跟浮動列一樣的定位（電腦版讓「送出需求」露出來）
+if(location.hash==='#demand'){
+  const land=()=>requestAnimationFrame(()=>goTo('demand',true));
+  const fonts=document.fonts?document.fonts.ready:Promise.resolve();
+  if(document.readyState==='complete')fonts.then(land);
+  else window.addEventListener('load',()=>fonts.then(land),{once:true});
+}
 document.querySelectorAll('.cta a,.meet .mark,.dock .d-form').forEach(a=>a.addEventListener('click',goForm));
 // 浮動填表按鈕：首屏的主按鈕捲出畫面後出現，表單在畫面上時收起
 {const dock=document.getElementById('dock'),ctaA=document.querySelector('.cta a'),card=document.querySelector('#demand .card')||sec;
