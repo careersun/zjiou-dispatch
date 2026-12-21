@@ -449,6 +449,7 @@ nav a.l:hover{color:#000}
     <a class="l" href="#area">服務區域</a>
     <a class="l" href="#faq">常見問題</a>
     <a class="l" href="#about">關於日玖</a>
+    <a class="l" href="guide/">派遣指南</a>
     <a class="pill" href="https://line.me/R/ti/p/@cxr5608i"><span>LINE 諮詢</span><span class="line-pill-mark" aria-hidden="true"></span></a>
     <button class="menu-btn" type="button" id="menuBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="sheet"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="3" r="1.7"/><circle cx="8" cy="3" r="1.7"/><circle cx="13" cy="3" r="1.7"/><circle cx="3" cy="8" r="1.7"/><circle cx="8" cy="8" r="1.7"/><circle cx="13" cy="8" r="1.7"/><circle cx="3" cy="13" r="1.7"/><circle cx="8" cy="13" r="1.7"/><circle cx="13" cy="13" r="1.7"/></svg></button>
   </div>
@@ -1168,6 +1169,7 @@ body>section:not(.hero),body>footer{position:relative;z-index:1}
       <li><a class="jump" href="#area"><small>03</small>服務區域</a></li>
       <li><a class="jump" href="#faq"><small>04</small>常見問題</a></li>
       <li><a class="jump" href="#about"><small>05</small>關於日玖</a></li>
+      <li><a href="guide/"><small>06</small>派遣指南</a></li>
     </ol>
   </nav>
   <div class="sheet-gap"></div>
@@ -1905,7 +1907,7 @@ document.querySelectorAll('.cta a,.meet .mark,.dock .d-form').forEach(a=>a.addEv
   new IntersectionObserver(es=>{formOn=es[0].isIntersecting;sync()},{rootMargin:'0px 0px -25% 0px'}).observe(card);
  }}
 // 選單、頁尾的段落連結：點了也算解鎖，然後捲到那一段
-document.querySelectorAll('nav a.l,a.jump').forEach(a=>a.addEventListener('click',e=>{
+document.querySelectorAll('nav a.l[href^="#"],a.jump').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();const id=a.getAttribute('href').slice(1);
   if(menuOpen()){closeMenu(false);setTimeout(()=>goTo(id),still?0:200)}else goTo(id);
 }));
