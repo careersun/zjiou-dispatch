@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>
+// 進站來源：記下訪客這次是從哪裡點進來的（30天內有效），填表時一起送出
+(function(){try{
+ var p=new URLSearchParams(location.search),ua=navigator.userAgent,r=document.referrer,h='',s='';
+ try{h=r?new URL(r).hostname:''}catch(e){}
+ if(p.get('utm_source'))s=[p.get('utm_source'),p.get('utm_medium'),p.get('utm_campaign')].filter(Boolean).join('/');
+ else if(p.get('gclid')||p.get('gbraid')||p.get('wbraid'))s='google_ads';
+ else if(p.get('fbclid'))s='facebook';
+ else if(/\bLine\//i.test(ua))s='line';
+ else if(/FBAN|FBAV|FB_IAB/i.test(ua))s='facebook';
+ else if(/Instagram/i.test(ua))s='instagram';
+ else if(h&&h!==location.hostname)s=/(^|\.)google\./.test(h)?'google搜尋':h;
+ if(s)localStorage.setItem('zj_src',JSON.stringify({s:s,t:Date.now()}));
+}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google 代碼（日玖派遣網站，GTM-N4Q6Z6J9），跟首頁同一組 -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N4Q6Z6J9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google Ads AW-18319232545：只載入、不 config（同首頁，config 會把流量送到正職代招的 G-TY2JWB4JN2） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18319232545"></script>
+<!-- 同首頁 Li san 提供的追蹤碼：LINE 點擊、電話轉換（這幾頁沒有需求表，所以不放 gate_enter） -->
+<script>
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="line.me"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', '派遣LINE點擊', { 'send_to': 'G-QYLRYMVGY9' });
+        }
+      });
+    });
+  });
+
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="tel:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', { 'send_to': 'AW-18319232545/aOuOCJzKkckdEKGcpZ9E' });
+        }
+      });
+    });
+  });
+</script>
+<title>新竹人力派遣｜竹科、湖口、竹北到香山的企業派遣－日玖國際</title>
+<meta name="description" content="新竹人力派遣找日玖國際，總公司在新竹市東區。派遣產線作業員、技術員、品檢、倉儲和行政文書到竹科、湖口、新豐、竹北、竹東、香山，日班、夜班、做二休二都能談。">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://staffing.zjiou.com.tw/hsinchu.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="日玖國際">
+<meta property="og:title" content="新竹人力派遣｜竹科、湖口、竹北到香山的企業派遣－日玖國際">
+<meta property="og:description" content="新竹人力派遣找日玖國際，總公司在新竹市東區。派遣產線作業員、技術員、品檢、倉儲和行政文書到竹科、湖口、新豐、竹北、竹東、香山，日班、夜班、做二休二都能談。">
+<meta property="og:url" content="https://staffing.zjiou.com.tw/hsinchu.html">
+<meta property="og:image" content="https://staffing.zjiou.com.tw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "EmploymentAgency",
+   "@id": "https://staffing.zjiou.com.tw/#org",
+   "name": "日玖國際",
+   "url": "https://staffing.zjiou.com.tw/",
+   "logo": "https://staffing.zjiou.com.tw/logo.png",
+   "telephone": "+886-3-564-3252"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://staffing.zjiou.com.tw/hsinchu.html#webpage",
+   "url": "https://staffing.zjiou.com.tw/hsinchu.html",
+   "name": "新竹人力派遣｜竹科、湖口、竹北到香山的企業派遣－日玖國際",
+   "description": "新竹人力派遣找日玖國際，總公司在新竹市東區。派遣產線作業員、技術員、品檢、倉儲和行政文書到竹科、湖口、新豐、竹北、竹東、香山，日班、夜班、做二休二都能談。",
+   "inLanguage": "zh-Hant-TW",
+   "datePublished": "2026-12-25",
+   "dateModified": "2026-12-25",
+   "about": {
+    "@id": "https://staffing.zjiou.com.tw/hsinchu.html#service"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://staffing.zjiou.com.tw/hsinchu.html#service",
+   "name": "新竹人力派遣",
+   "serviceType": "人力派遣",
+   "description": "日玖國際總公司在新竹市東區，新竹的派遣服務涵蓋新竹科學園區、湖口、新豐、竹北、竹東、新竹市區和香山。常派的職務有產線作業員、技術員、品檢、倉儲理貨和行政文書，班別有固定日班、固定夜班和做二休二。缺額10人以上就適合用派遣，薪資和勞健保由日玖處理。",
+   "provider": {
+    "@id": "https://staffing.zjiou.com.tw/#org"
+   },
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "新竹市"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "新竹縣"
+    }
+   ],
+   "audience": {
+    "@type": "BusinessAudience",
+    "audienceType": "缺額10人以上的企業"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "日玖國際 人力派遣",
+     "item": "https://staffing.zjiou.com.tw/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "新竹人力派遣",
+     "item": "https://staffing.zjiou.com.tw/hsinchu.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://staffing.zjiou.com.tw/hsinchu.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "湖口工業區的工廠可以找日玖派遣嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。湖口、新豐都在服務範圍內，需求表的工作地點選「湖口」就好。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "竹科廠商要的人可以上夜班嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以談。固定日班、固定夜班和做二休二都是常見的班別，請先告訴顧問上下班時間和要不要進無塵室。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "竹北、竹東的公司，需求表要選哪一個地點？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "選「新竹」，再把竹北或竹東的地址寫在備註。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "新竹缺多少人適合用派遣？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "缺額10人以上就適合。人數還沒定案也可以先填需求表，寫個大概。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "只缺一兩個長期正職，也適合派遣嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "這種情況比較適合正職代招，人員直接是你公司的員工。兩種的差別可以看人力派遣和正職代招差在哪。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide/guide.css?v=3">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="logo.webp" alt="日玖國際 CareerSun" width="116" height="36"></a>
+  <div class="links">
+    <a class="l home" href="./">派遣服務</a>
+    <a class="l" href="guide/">派遣指南</a>
+    <a class="pill" href="https://line.me/R/ti/p/%40cxr5608i"><span>LINE 諮詢</span><i aria-hidden="true"></i></a>
+  </div>
+</header>
+<nav class="crumb" aria-label="目前位置"><ol>
+  <li><a href="./">人力派遣</a></li>
+  <li><span aria-current="page">新竹人力派遣</span></li>
+</ol></nav>
+<main class="post">
+<article>
+<p class="kick">服務區域</p>
+<h1><span>新竹人力派遣</span><span>竹科、湖口到香山的企業補人</span></h1>
+<div class="answer"><p>日玖國際總公司在新竹市東區，新竹的派遣服務涵蓋新竹科學園區、湖口、新豐、竹北、竹東、新竹市區和香山。常派的職務有產線作業員、技術員、品檢、倉儲理貨和行政文書，班別有固定日班、固定夜班和做二休二。缺額10人以上就適合用派遣，薪資和勞健保由日玖處理。</p></div>
+<div class="body">
+<h2>新竹哪些地方可以派</h2>
+<p>同樣在新竹，竹科和湖口的廠區要求、上班方式都不一樣，談需求時把廠區位置講清楚，比較好找到合適的人。</p>
+<h3><span>新竹科學園區</span></h3>
+<p>竹科橫跨新竹市東區和新竹縣寶山鄉，1980年設立，以積體電路、電腦周邊、通訊、光電、精密機械和生物技術為主。如果工作要進無塵室、穿無塵衣，或廠區有門禁和手機管制，請先告訴顧問，上工前會跟人員說明。</p>
+<h3><span>湖口、新豐</span></h3>
+<p>新竹產業園區就是大家習慣講的湖口工業區，總面積517公頃，就業人口約65,000人，產值前幾名的廠商做的是IC封裝測試、化學材料、封裝基板和汽車。園區靠近國道1號湖口交流道，離台鐵新豐站約2.6公里。人員若要搭火車上班，從車站到廠區這一段怎麼走要先想好。</p>
+<h3><span>竹北、竹東</span></h3>
+<p>竹北的新竹生醫園區在高鐵新竹站旁，做新藥研發和醫療器材。竹北、竹東的企業如果不在園區裡，請把地址、停車位置和上下班時間一起寫進需求。</p>
+<h3><span>新竹市區、香山</span></h3>
+<p>市區的需求除了現場人力，也可以派行政文書，做資料建檔和文件整理。香山的廠區請註明機車停車的地方，還有附近有沒有公車或火車站。</p>
+
+<h2>新竹常派的職務</h2>
+<ul>
+<li>產線作業員：組裝、加工、上下料。</li>
+<li>技術員、品檢：機台操作、設備巡檢、外觀檢查和量測。</li>
+<li>物流倉儲：進出貨、揀貨、盤點、包裝出貨。</li>
+<li>行政文書：資料建檔、文件整理、行政庶務。</li>
+</ul>
+
+<h2>夜班和做二休二，排班前先看這兩條</h2>
+<p>做二休二通常一天排12小時。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&amp;pcode=N0030001" target="_blank" rel="noopener">勞基法</a>第32條規定，正常工時加上延長工時，一天不得超過12小時，所以排滿12小時的班，當天就不能再加班，交接時間也要算進去。</p>
+<p>勞基法第30條規定的正常工時是一天8小時，超過的部分原則上要算加班費。有些行業可以用變形工時，算法不同，報價前先跟顧問確認你的公司適用哪一種。加班費的比例可以看<a href="guide/staffing-cost.html">派遣費用怎麼算</a>。</p>
+
+<h2>談需求時，先準備這些資料</h2>
+<p>有下面幾項，顧問就能開始找人。還沒定案的先寫大概。</p>
+<ul>
+<li>廠區地址，在竹科或湖口工業區內的話，請一併寫哪一區、哪條路。</li>
+<li>職務、人數和預計上工日。</li>
+<li>日班、夜班還是做二休二，以及上下班時間。</li>
+<li>現場條件，例如無塵衣、久站、搬重、輪值假日。</li>
+</ul>
+<p>談定以後，人員跟日玖簽雇用契約，到你的現場上班，工作上聽你的主管安排。上工後，日玖會跟你確認出勤和工作狀況。完整步驟在<a href="./#flow">派遣服務流程</a>。</p>
+
+<h2>常見問題</h2>
+<div class="faq">
+<details><summary>湖口工業區的工廠可以找日玖派遣嗎？</summary><p>可以。湖口、新豐都在服務範圍內，需求表的工作地點選「湖口」就好。</p></details>
+<details><summary>竹科廠商要的人可以上夜班嗎？</summary><p>可以談。固定日班、固定夜班和做二休二都是常見的班別，請先告訴顧問上下班時間和要不要進無塵室。</p></details>
+<details><summary>竹北、竹東的公司，需求表要選哪一個地點？</summary><p>選「新竹」，再把竹北或竹東的地址寫在備註。</p></details>
+<details><summary>新竹缺多少人適合用派遣？</summary><p>缺額10人以上就適合。人數還沒定案也可以先填需求表，寫個大概。</p></details>
+<details><summary>只缺一兩個長期正職，也適合派遣嗎？</summary><p>這種情況比較適合正職代招，人員直接是你公司的員工。兩種的差別可以看<a href="guide/dispatch-vs-recruitment.html">人力派遣和正職代招差在哪</a>。</p></details>
+</div>
+
+<section class="talk" aria-labelledby="talk-t">
+<h2 id="talk-t">新竹要補人，可以這樣聯絡</h2>
+<p>填人力需求表，或直接打電話、加派遣 LINE。人數和到職時間還沒定案也可以先談。</p>
+<a class="tel" href="tel:035643252">03-5643252</a>
+<small>週一至週五09:00–17:45，紅字休</small>
+<div class="btns"><a class="f" href="./#demand">填寫人力需求</a><a class="ln" href="https://line.me/R/ti/p/%40cxr5608i">派遣 LINE @cxr5608i</a></div>
+</section>
+
+<p class="note">園區資料和法規依2026年12月查到的公開資料整理，實際以主管機關公告為準。</p>
+<div class="src"><b>參考來源</b><a href="https://www.sipa.gov.tw/home.jsp?contlink=content%2Fintroduction_2_1.jsp&amp;menudata=CHINESEMENU&amp;mserno=201001210037&amp;serno=201001210039&amp;serno3=201002010007" target="_blank" rel="noopener">新竹科學園區簡介（新竹科學園區管理局）</a><br><a href="https://www.idipc-hsinchu.org.tw/HIP" target="_blank" rel="noopener">新竹產業園區基本資料（新竹縣工商策進會）</a><br><a href="https://web.sipa.gov.tw/SPACHWeb/viewContent.do?pno=20220511131106" target="_blank" rel="noopener">新竹生醫園區介紹（新竹科學園區管理局）</a><br><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&amp;pcode=N0030001" target="_blank" rel="noopener">勞動基準法第30、32條（全國法規資料庫）</a></div>
+<p class="more"><a href="taoyuan.html">看桃園人力派遣 →</a></p>
+</div>
+</article>
+</main>
+<footer class="foot">
+<div class="wrap">
+  <div class="who">
+    <img src="logo.webp" alt="日玖國際 CareerSun" width="109" height="34">
+    <p>新竹、桃園、湖口、竹南的企業人力派遣。1991年成立，在地超過30年。</p>
+    <address>新竹市東區關新路27號15樓之1</address>
+  </div>
+  <div class="cols">
+    <div>
+      <h4>聯絡日玖</h4>
+      <ul>
+        <li><a class="tel" href="tel:035643252">03-5643252</a></li>
+        <li>週一至週五 <span style="white-space:nowrap">09:00–17:45</span>，紅字休</li>
+        <li><a href="https://line.me/R/ti/p/%40cxr5608i" target="_blank" rel="noopener">派遣 LINE @cxr5608i</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>這個網站</h4>
+      <ul>
+        <li><a href="./#service">派遣服務</a></li>
+        <li><a href="./#flow">服務流程</a></li>
+        <li><a href="./#area">服務區域</a></li>
+        <li><a href="./#faq">常見問題</a></li>
+        <li><a href="./#about">關於日玖</a></li>
+        <li><a href="guide/">派遣指南</a></li>
+        <li><a href="./#demand">填寫人力需求</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<p class="fine">© 2026 日玖國際</p>
+</footer>
+<div class="dock" id="dock"><a class="d-form" href="./#demand">填寫人力需求</a><a class="d-line" href="https://line.me/R/ti/p/%40cxr5608i">LINE 諮詢</a></div>
+<script>
+(()=>{const d=document.getElementById('dock'),t=document.querySelector('.talk');let past=false,talkOn=false;
+const sync=()=>d.classList.toggle('on',past&&!talkOn);
+const on=()=>{past=scrollY>360;sync()};addEventListener('scroll',on,{passive:true});on();
+if(t&&'IntersectionObserver' in window)new IntersectionObserver(e=>{talkOn=e[0].isIntersecting;sync()}).observe(t);})();
+</script>
+</body>
+</html>

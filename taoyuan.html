@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>
+// 進站來源：記下訪客這次是從哪裡點進來的（30天內有效），填表時一起送出
+(function(){try{
+ var p=new URLSearchParams(location.search),ua=navigator.userAgent,r=document.referrer,h='',s='';
+ try{h=r?new URL(r).hostname:''}catch(e){}
+ if(p.get('utm_source'))s=[p.get('utm_source'),p.get('utm_medium'),p.get('utm_campaign')].filter(Boolean).join('/');
+ else if(p.get('gclid')||p.get('gbraid')||p.get('wbraid'))s='google_ads';
+ else if(p.get('fbclid'))s='facebook';
+ else if(/\bLine\//i.test(ua))s='line';
+ else if(/FBAN|FBAV|FB_IAB/i.test(ua))s='facebook';
+ else if(/Instagram/i.test(ua))s='instagram';
+ else if(h&&h!==location.hostname)s=/(^|\.)google\./.test(h)?'google搜尋':h;
+ if(s)localStorage.setItem('zj_src',JSON.stringify({s:s,t:Date.now()}));
+}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google 代碼（日玖派遣網站，GTM-N4Q6Z6J9），跟首頁同一組 -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N4Q6Z6J9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google Ads AW-18319232545：只載入、不 config（同首頁，config 會把流量送到正職代招的 G-TY2JWB4JN2） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18319232545"></script>
+<!-- 同首頁 Li san 提供的追蹤碼：LINE 點擊、電話轉換（這幾頁沒有需求表，所以不放 gate_enter） -->
+<script>
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="line.me"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', '派遣LINE點擊', { 'send_to': 'G-QYLRYMVGY9' });
+        }
+      });
+    });
+  });
+
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="tel:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', { 'send_to': 'AW-18319232545/aOuOCJzKkckdEKGcpZ9E' });
+        }
+      });
+    });
+  });
+</script>
+<title>桃園人力派遣｜中壢、觀音、大園、龜山工業區派遣－日玖國際</title>
+<meta name="description" content="桃園人力派遣找日玖國際，服務中壢、平鎮、楊梅、龍潭、觀音、大園、龜山、蘆竹和桃園區。整理各工業區的產業和到廠距離，派遣作業員、技術員、倉儲和行政文書。">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://staffing.zjiou.com.tw/taoyuan.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="日玖國際">
+<meta property="og:title" content="桃園人力派遣｜中壢、觀音、大園、龜山工業區派遣－日玖國際">
+<meta property="og:description" content="桃園人力派遣找日玖國際，服務中壢、平鎮、楊梅、龍潭、觀音、大園、龜山、蘆竹和桃園區。整理各工業區的產業和到廠距離，派遣作業員、技術員、倉儲和行政文書。">
+<meta property="og:url" content="https://staffing.zjiou.com.tw/taoyuan.html">
+<meta property="og:image" content="https://staffing.zjiou.com.tw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "EmploymentAgency",
+   "@id": "https://staffing.zjiou.com.tw/#org",
+   "name": "日玖國際",
+   "url": "https://staffing.zjiou.com.tw/",
+   "logo": "https://staffing.zjiou.com.tw/logo.png",
+   "telephone": "+886-3-564-3252"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://staffing.zjiou.com.tw/taoyuan.html#webpage",
+   "url": "https://staffing.zjiou.com.tw/taoyuan.html",
+   "name": "桃園人力派遣｜中壢、觀音、大園、龜山工業區派遣－日玖國際",
+   "description": "桃園人力派遣找日玖國際，服務中壢、平鎮、楊梅、龍潭、觀音、大園、龜山、蘆竹和桃園區。整理各工業區的產業和到廠距離，派遣作業員、技術員、倉儲和行政文書。",
+   "inLanguage": "zh-Hant-TW",
+   "datePublished": "2026-12-25",
+   "dateModified": "2026-12-25",
+   "about": {
+    "@id": "https://staffing.zjiou.com.tw/taoyuan.html#service"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://staffing.zjiou.com.tw/taoyuan.html#service",
+   "name": "桃園人力派遣",
+   "serviceType": "人力派遣",
+   "description": "日玖國際的桃園派遣服務涵蓋中壢、平鎮、楊梅、龍潭、觀音、大園、龜山、蘆竹和桃園區，常派產線作業員、技術員、品檢、倉儲理貨和行政文書。桃園的工業區分得很開，觀音、大園離中壢市區約15公里，補人時要把交通和班別一起談。缺額10人以上就適合用派遣。",
+   "provider": {
+    "@id": "https://staffing.zjiou.com.tw/#org"
+   },
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "桃園市"
+    }
+   ],
+   "audience": {
+    "@type": "BusinessAudience",
+    "audienceType": "缺額10人以上的企業"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "日玖國際 人力派遣",
+     "item": "https://staffing.zjiou.com.tw/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "桃園人力派遣",
+     "item": "https://staffing.zjiou.com.tw/taoyuan.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://staffing.zjiou.com.tw/taoyuan.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "日玖在新竹，桃園的工廠也能派嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。日玖國際總公司在新竹市東區，桃園的中壢、平鎮、楊梅、龍潭、觀音、大園、龜山、蘆竹和桃園區都在服務範圍內，打03-5643252就能談。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "觀音、大園的廠區沒有交通車，還能找派遣嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以談。先告訴顧問廠區位置、上下班時間和停車的地方，找人時會先跟人員確認怎麼通勤。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "桃園的倉庫可以派理貨、揀貨人員嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以，進出貨、揀貨、盤點和包裝出貨都是常派的職務。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "同一家公司在桃園有兩個廠，可以一起談嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。把每個廠的地址、人數和班別分開寫，顧問會逐一確認。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "桃園派遣的費用怎麼算？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "依職務和人數報價。報價通常會看人員薪資、保險和勞退、服務費、加班這4項，可以先看人力派遣費用怎麼算。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide/guide.css?v=3">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="logo.webp" alt="日玖國際 CareerSun" width="116" height="36"></a>
+  <div class="links">
+    <a class="l home" href="./">派遣服務</a>
+    <a class="l" href="guide/">派遣指南</a>
+    <a class="pill" href="https://line.me/R/ti/p/%40cxr5608i"><span>LINE 諮詢</span><i aria-hidden="true"></i></a>
+  </div>
+</header>
+<nav class="crumb" aria-label="目前位置"><ol>
+  <li><a href="./">人力派遣</a></li>
+  <li><span aria-current="page">桃園人力派遣</span></li>
+</ol></nav>
+<main class="post">
+<article>
+<p class="kick">服務區域</p>
+<h1><span>桃園人力派遣</span><span>中壢、觀音、大園到龜山的企業補人</span></h1>
+<div class="answer"><p>日玖國際的桃園派遣服務涵蓋中壢、平鎮、楊梅、龍潭、觀音、大園、龜山、蘆竹和桃園區，常派產線作業員、技術員、品檢、倉儲理貨和行政文書。桃園的工業區分得很開，觀音、大園離中壢市區約15公里，補人時要把交通和班別一起談。缺額10人以上就適合用派遣。</p></div>
+<div class="body">
+<h2>桃園各工業區的產業和交通</h2>
+<p>先看你的廠區在哪一區，再決定要不要安排交通車，或把停車位置寫進職缺。</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">園區</th><th scope="col">主要產業</th><th scope="col">位置和交通</th></tr></thead>
+<tbody>
+<tr><th scope="row">中壢</th><td>綜合性園區，433公頃</td><td>在中壢區內壢一帶</td></tr>
+<tr><th scope="row">平鎮</th><td>電子零組件、金屬製品、機械設備</td><td>離中壢區約6公里，走中豐路或66號快速道路</td></tr>
+<tr><th scope="row">幼獅（楊梅）</th><td>機械、金屬、化學製品、電子</td><td>離埔心火車站約1公里，近國道1號幼獅交流道</td></tr>
+<tr><th scope="row">龍潭科學園區</th><td>積體電路、光電、生技</td><td>在龍潭、平鎮、楊梅交界</td></tr>
+<tr><th scope="row">觀音</th><td>綜合性園區，632公頃</td><td>離中壢區約15公里，走台15線、台61線</td></tr>
+<tr><th scope="row">大園</th><td>染整紡織、機械、化學、金屬、電工器材</td><td>離桃園、中壢火車站都約15公里，鄰近桃園機場</td></tr>
+<tr><th scope="row">龜山</th><td>綜合性園區，131公頃</td><td>在桃園區和龜山區之間，離國道3號約3公里</td></tr>
+</tbody></table></div>
+<p style="margin-top:20px">廠房不在這些園區裡，或在蘆竹、桃園區的倉庫和辦公室，也可以談派遣。</p>
+
+<h2>觀音、大園補人，先把交通講清楚</h2>
+<p>觀音、大園的園區離火車站遠，沒有機車或汽車的人不容易到。廠區有交通車的話，把上車地點和發車時間寫出來；沒有的話，寫清楚機車、汽車停在哪裡。</p>
+<p>夜班和做二休二更要先確認，因為下班時間可能沒有公車。上下班時間、有沒有交通車、能不能住宿，都可以寫在需求表的備註。</p>
+
+<h2>中壢、平鎮、楊梅離得近，可以一起談</h2>
+<p>平鎮的園區離中壢約6公里，幼獅園區靠近埔心火車站。同一家公司在這幾區有兩個以上的廠，可以在一張需求表寫完，每個廠各要幾個人、什麼班別分開列，顧問再跟你逐一確認。</p>
+
+<h2>桃園可以派的職務和班別</h2>
+<ul>
+<li>工廠現場：產線作業員做組裝、加工和上下料；技術員操作機台、巡檢設備；品檢做外觀檢查和量測。</li>
+<li>倉庫：進出貨、揀貨、盤點、包裝出貨。</li>
+<li>辦公室：資料建檔、文件整理、行政庶務。</li>
+</ul>
+<p>班別有固定日班、固定夜班和一天12小時的做二休二。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&amp;pcode=N0030001" target="_blank" rel="noopener">勞基法</a>第35條規定，連續工作4小時，至少要休息30分鐘；輪班或工作有連續性的話，可以在工作時間內另外調配。長班的休息怎麼排，上工前先跟人員講好。</p>
+
+<h2>從填需求到上工</h2>
+<p>你先給職務、人數、廠區和班別，日玖找人、篩過一輪，上工前跟人員說明工作內容和報到方式。雇用契約、薪資發放和勞健保加退保由日玖辦理，人員到你的現場聽你的主管安排。人員做得合適，之後也可以談<a href="guide/temp-to-hire.html">派遣轉正職</a>。</p>
+<p>第一次用派遣，可以先看<a href="guide/client-company-obligations.html">要派單位要負什麼責任</a>。</p>
+
+<h2>常見問題</h2>
+<div class="faq">
+<details><summary>日玖在新竹，桃園的工廠也能派嗎？</summary><p>可以。日玖國際總公司在新竹市東區，桃園的中壢、平鎮、楊梅、龍潭、觀音、大園、龜山、蘆竹和桃園區都在服務範圍內，打03-5643252就能談。</p></details>
+<details><summary>觀音、大園的廠區沒有交通車，還能找派遣嗎？</summary><p>可以談。先告訴顧問廠區位置、上下班時間和停車的地方，找人時會先跟人員確認怎麼通勤。</p></details>
+<details><summary>桃園的倉庫可以派理貨、揀貨人員嗎？</summary><p>可以，進出貨、揀貨、盤點和包裝出貨都是常派的職務。</p></details>
+<details><summary>同一家公司在桃園有兩個廠，可以一起談嗎？</summary><p>可以。把每個廠的地址、人數和班別分開寫，顧問會逐一確認。</p></details>
+<details><summary>桃園派遣的費用怎麼算？</summary><p>依職務和人數報價。報價通常會看人員薪資、保險和勞退、服務費、加班這4項，可以先看<a href="guide/staffing-cost.html">人力派遣費用怎麼算</a>。</p></details>
+</div>
+
+<section class="talk" aria-labelledby="talk-t">
+<h2 id="talk-t">桃園要補人，可以這樣聯絡</h2>
+<p>填人力需求表，或直接打電話、加派遣 LINE。人數和到職時間還沒定案也可以先談。</p>
+<a class="tel" href="tel:035643252">03-5643252</a>
+<small>週一至週五09:00–17:45，紅字休</small>
+<div class="btns"><a class="f" href="./#demand">填寫人力需求</a><a class="ln" href="https://line.me/R/ti/p/%40cxr5608i">派遣 LINE @cxr5608i</a></div>
+</section>
+
+<p class="note">園區資料和法規依2026年12月查到的公開資料整理，實際以主管機關公告為準。</p>
+<div class="src"><b>參考來源</b><a href="https://www.bip.gov.tw/iphw/jhongli/index.do?id=10" target="_blank" rel="noopener">中壢產業園區簡介（經濟部產業園區管理局）</a><br><a href="https://www.bip.gov.tw/iphw/pingjhen/index.do?id=10" target="_blank" rel="noopener">平鎮產業園區簡介（經濟部產業園區管理局）</a><br><a href="https://www.bip.gov.tw/iphw/taoyuanyouth/index.do?id=10" target="_blank" rel="noopener">桃園幼獅產業園區簡介（經濟部產業園區管理局）</a><br><a href="https://invest.tycg.gov.tw/News_Content.aspx?n=822&amp;s=363181" target="_blank" rel="noopener">桃園幼獅產業園區（桃園投資通招商網）</a><br><a href="https://invest.tycg.gov.tw/News_Content.aspx?n=822&amp;s=363179" target="_blank" rel="noopener">大園產業園區（桃園投資通招商網）</a><br><a href="https://invest.tycg.gov.tw/News_Content.aspx?n=822&amp;s=363184" target="_blank" rel="noopener">龜山產業園區（桃園投資通招商網）</a><br><a href="https://idbpark.bip.gov.tw/Environ/More?id=270" target="_blank" rel="noopener">觀音產業園區（台灣工業用地供給與服務資訊網）</a><br><a href="https://www.sipa.gov.tw/home.jsp?mserno=201001210037&amp;serno=201001210041&amp;serno3=201002010023&amp;menudata=ChineseMenu&amp;contlink=content%2Fintroduction_4_1.jsp&amp;level3=Y" target="_blank" rel="noopener">龍潭科學園區簡介（新竹科學園區管理局）</a><br><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&amp;pcode=N0030001" target="_blank" rel="noopener">勞動基準法第35條（全國法規資料庫）</a></div>
+<p class="more"><a href="hsinchu.html">看新竹人力派遣 →</a></p>
+</div>
+</article>
+</main>
+<footer class="foot">
+<div class="wrap">
+  <div class="who">
+    <img src="logo.webp" alt="日玖國際 CareerSun" width="109" height="34">
+    <p>新竹、桃園、湖口、竹南的企業人力派遣。1991年成立，在地超過30年。</p>
+    <address>新竹市東區關新路27號15樓之1</address>
+  </div>
+  <div class="cols">
+    <div>
+      <h4>聯絡日玖</h4>
+      <ul>
+        <li><a class="tel" href="tel:035643252">03-5643252</a></li>
+        <li>週一至週五 <span style="white-space:nowrap">09:00–17:45</span>，紅字休</li>
+        <li><a href="https://line.me/R/ti/p/%40cxr5608i" target="_blank" rel="noopener">派遣 LINE @cxr5608i</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>這個網站</h4>
+      <ul>
+        <li><a href="./#service">派遣服務</a></li>
+        <li><a href="./#flow">服務流程</a></li>
+        <li><a href="./#area">服務區域</a></li>
+        <li><a href="./#faq">常見問題</a></li>
+        <li><a href="./#about">關於日玖</a></li>
+        <li><a href="guide/">派遣指南</a></li>
+        <li><a href="./#demand">填寫人力需求</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<p class="fine">© 2026 日玖國際</p>
+</footer>
+<div class="dock" id="dock"><a class="d-form" href="./#demand">填寫人力需求</a><a class="d-line" href="https://line.me/R/ti/p/%40cxr5608i">LINE 諮詢</a></div>
+<script>
+(()=>{const d=document.getElementById('dock'),t=document.querySelector('.talk');let past=false,talkOn=false;
+const sync=()=>d.classList.toggle('on',past&&!talkOn);
+const on=()=>{past=scrollY>360;sync()};addEventListener('scroll',on,{passive:true});on();
+if(t&&'IntersectionObserver' in window)new IntersectionObserver(e=>{talkOn=e[0].isIntersecting;sync()}).observe(t);})();
+</script>
+</body>
+</html>
