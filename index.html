@@ -298,7 +298,7 @@
      "name": "派遣人員算誰的員工？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "算日玖的員工。人員跟日玖簽雇用契約，薪資和勞健保由日玖負責；上班地點在你的公司，工作上聽你們的主管安排。你的公司跟日玖簽派遣契約，費用付給日玖。"
+      "text": "算日玖的員工。人員跟日玖簽雇用契約，薪資和勞健保由日玖負責；上班地點在你的公司，工作上聽你們的主管安排。你的公司跟日玖簽派遣契約，費用付給日玖。法律上的責任怎麼分，可以看要派單位要負什麼責任。"
      }
     },
     {
@@ -306,7 +306,7 @@
      "name": "可以先派遣，之後轉成我們的正職嗎？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "可以，派遣轉正職是合作方式之一。先用派遣上工，做一段時間覺得合適，再談轉成你公司的正職。"
+      "text": "可以，派遣轉正職是合作方式之一。先用派遣上工，做一段時間覺得合適，再談轉成你公司的正職。細節可以看派遣轉正職怎麼談。"
      }
     },
     {
@@ -840,7 +840,7 @@ h1 .b{color:var(--ink);padding-left:.12em}
       <span class="kick">服務區域</span>
       <h2 id="area-t" tabindex="-1">新竹、桃園、<br>湖口、竹南</h2>
     </div>
-    <p>日玖國際總公司在新竹市東區關新路，派遣服務涵蓋新竹、桃園、湖口、竹南。</p>
+    <p>日玖國際總公司在新竹市東區關新路，派遣服務涵蓋新竹、桃園、湖口、竹南。竹北、中壢、楊梅、龍潭的企業也可以找日玖談。</p>
   </div>
   <ol class="route" aria-label="服務區域，由北到南">
     <li><i aria-hidden="true"></i><b>桃園</b><small>&nbsp;</small></li>
@@ -860,8 +860,8 @@ h1 .b{color:var(--ink);padding-left:.12em}
   </div>
   <div class="faq">
     <details><summary>日玖國際是什麼樣的公司？</summary><p>日玖國際是1991年在新竹成立的人力資源管理公司，在地超過30年，服務過300多家企業。業務有三塊：人力派遣、<a href="https://job365hire.com.tw/hire/">正職代招</a>，以及工廠用的外勞服務。總公司在新竹市東區關新路27號15樓之1，派遣服務涵蓋新竹、桃園、湖口、竹南。</p></details>
-    <details><summary>派遣人員算誰的員工？</summary><p>算日玖的員工。人員跟日玖簽雇用契約，薪資和勞健保由日玖負責；上班地點在你的公司，工作上聽你們的主管安排。你的公司跟日玖簽派遣契約，費用付給日玖。</p></details>
-    <details><summary>可以先派遣，之後轉成我們的正職嗎？</summary><p>可以，派遣轉正職是合作方式之一。先用派遣上工，做一段時間覺得合適，再談轉成你公司的正職。</p></details>
+    <details><summary>派遣人員算誰的員工？</summary><p>算日玖的員工。人員跟日玖簽雇用契約，薪資和勞健保由日玖負責；上班地點在你的公司，工作上聽你們的主管安排。你的公司跟日玖簽派遣契約，費用付給日玖。法律上的責任怎麼分，可以看<a href="guide/client-company-obligations.html">要派單位要負什麼責任</a>。</p></details>
+    <details><summary>可以先派遣，之後轉成我們的正職嗎？</summary><p>可以，派遣轉正職是合作方式之一。先用派遣上工，做一段時間覺得合適，再談轉成你公司的正職。細節可以看<a href="guide/temp-to-hire.html">派遣轉正職怎麼談</a>。</p></details>
     <details><summary>缺多少人適合用派遣？</summary><p>缺額10人以上就適合。一次要補很多人的時候，日玖照你的班別和上工日一起安排，雇用契約、薪資和勞健保也由日玖處理。人數還沒定案也沒關係，需求表寫個大概就好。</p></details>
     <details><summary>哪些地區可以派？</summary><p>新竹、桃園、湖口、竹南。公司如果在附近、不確定算不算在範圍內，打<a href="tel:035643252">03-5643252</a>問一聲。</p></details>
     <details><summary>日玖可以派哪些職務？</summary><p>製造業現場的產線作業員、技術員和品檢，物流倉儲的理貨和揀貨，還有辦公室的行政文書。合作方式有長期派遣、派遣轉正職，也可以把人員的薪資和勞健保交給日玖代管。</p></details>
@@ -949,6 +949,13 @@ fieldset.f{border:0;min-width:0}
 .go:focus-visible,.ghost:focus-visible,.alt a:focus-visible{outline:2px solid var(--org);outline-offset:3px}
 .note{flex-basis:100%;font-size:14px;color:#67737f;line-height:1.6}
 .note a{color:var(--ink);font-weight:600;white-space:nowrap}
+.priv summary{list-style:none;cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}
+.priv summary::-webkit-details-marker{display:none}
+.priv summary span{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.priv summary span::after{content:"";display:inline-block;width:6px;height:6px;margin:0 3px 3px 8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .2s}
+.priv[open] summary span::after{transform:rotate(225deg);margin-bottom:0}
+.priv summary:focus-visible{outline:2px solid var(--org);outline-offset:3px;border-radius:6px}
+.priv p{padding:2px 0 6px}
 .sum{flex-basis:100%;font-size:14px;color:#b9480a;font-weight:500}
 .sum:empty{display:none}
 .status{margin-top:22px;border-radius:12px;background:#fff7f0;border:1px solid #f6c9a6;padding:18px 20px;font-size:15px;line-height:1.7;color:var(--ink)}
@@ -1017,6 +1024,7 @@ fieldset.f{border:0;min-width:0}
         <textarea id="d-note" name="note" rows="3" placeholder="班別、工時、薪資範圍、是否需要住宿或交通車……"></textarea></div>
     </div>
     <div class="actions">
+      <details class="note priv" id="d-privacy"><summary>你填的資料只用來聯絡你和報價。<span>個資告知</span></summary><p>日玖國際股份有限公司蒐集你填的公司名稱、聯絡人、電話和需求內容，只用來聯絡你、提供派遣服務和報價，由日玖使用。資料存放在 Google 試算表，伺服器可能在國外。你可以打<a href="tel:035643252">03-5643252</a>，要求查詢、閱覽、複製、補充、更正、停止使用或刪除。沒有留電話，我們就沒辦法聯絡你。</p></details>
       <p class="sum" id="d-sum" role="alert"></p>
       <button class="go" type="submit" id="d-go"><span class="go-label">送出需求</span><span class="chip" aria-hidden="true"><svg class="a1" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><circle cx="2" cy="7" r="1.6"/><circle cx="6.5" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="2.5" r="1.6"/><circle cx="15.5" cy="7" r="1.7"/><circle cx="11" cy="11.5" r="1.6"/></svg><svg class="a2" width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><circle cx="2" cy="7" r="1.6"/><circle cx="6.5" cy="7" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="2.5" r="1.6"/><circle cx="15.5" cy="7" r="1.7"/><circle cx="11" cy="11.5" r="1.6"/></svg></span></button>
       <button class="ghost" type="button" id="d-copy">複製填寫內容</button>
