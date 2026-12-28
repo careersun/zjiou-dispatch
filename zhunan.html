@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>
+// 進站來源：記下訪客這次是從哪裡點進來的（30天內有效），填表時一起送出
+(function(){try{
+ var p=new URLSearchParams(location.search),ua=navigator.userAgent,r=document.referrer,h='',s='';
+ try{h=r?new URL(r).hostname:''}catch(e){}
+ if(p.get('utm_source'))s=[p.get('utm_source'),p.get('utm_medium'),p.get('utm_campaign')].filter(Boolean).join('/');
+ else if(p.get('gclid')||p.get('gbraid')||p.get('wbraid'))s='google_ads';
+ else if(p.get('fbclid'))s='facebook';
+ else if(/\bLine\//i.test(ua))s='line';
+ else if(/FBAN|FBAV|FB_IAB/i.test(ua))s='facebook';
+ else if(/Instagram/i.test(ua))s='instagram';
+ else if(h&&h!==location.hostname)s=/(^|\.)google\./.test(h)?'google搜尋':h;
+ if(s)localStorage.setItem('zj_src',JSON.stringify({s:s,t:Date.now()}));
+}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google 代碼（日玖派遣網站，GTM-N4Q6Z6J9），跟首頁同一組 -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N4Q6Z6J9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google Ads AW-18319232545：只載入、不 config（同首頁，config 會把流量送到正職代招的 G-TY2JWB4JN2） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18319232545"></script>
+<!-- 同首頁 Li san 提供的追蹤碼：LINE 點擊、電話轉換（這幾頁沒有需求表，所以不放 gate_enter） -->
+<script>
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="line.me"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', '派遣LINE點擊', { 'send_to': 'G-QYLRYMVGY9' });
+        }
+      });
+    });
+  });
+
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="tel:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', { 'send_to': 'AW-18319232545/aOuOCJzKkckdEKGcpZ9E' });
+        }
+      });
+    });
+  });
+</script>
+<title>竹南人力派遣｜竹南科學園區、頭份、苗栗市企業派遣－日玖國際</title>
+<meta name="description" content="竹南人力派遣找日玖國際，服務竹南、頭份和苗栗市的企業。整理竹南科學園區、竹南和頭份產業園區的產業與交通，派遣組裝、測試、機台操作和倉儲理貨人員。">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://staffing.zjiou.com.tw/zhunan.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="日玖國際">
+<meta property="og:title" content="竹南人力派遣｜竹南科學園區、頭份、苗栗市企業派遣－日玖國際">
+<meta property="og:description" content="竹南人力派遣找日玖國際，服務竹南、頭份和苗栗市的企業。整理竹南科學園區、竹南和頭份產業園區的產業與交通，派遣組裝、測試、機台操作和倉儲理貨人員。">
+<meta property="og:url" content="https://staffing.zjiou.com.tw/zhunan.html">
+<meta property="og:image" content="https://staffing.zjiou.com.tw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "EmploymentAgency",
+   "@id": "https://staffing.zjiou.com.tw/#org",
+   "name": "日玖國際",
+   "url": "https://staffing.zjiou.com.tw/",
+   "logo": "https://staffing.zjiou.com.tw/logo.png",
+   "telephone": "+886-3-564-3252"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://staffing.zjiou.com.tw/zhunan.html#webpage",
+   "url": "https://staffing.zjiou.com.tw/zhunan.html",
+   "name": "竹南人力派遣｜竹南科學園區、頭份、苗栗市企業派遣－日玖國際",
+   "description": "竹南人力派遣找日玖國際，服務竹南、頭份和苗栗市的企業。整理竹南科學園區、竹南和頭份產業園區的產業與交通，派遣組裝、測試、機台操作和倉儲理貨人員。",
+   "inLanguage": "zh-Hant-TW",
+   "datePublished": "2026-12-28",
+   "dateModified": "2026-12-28",
+   "about": {
+    "@id": "https://staffing.zjiou.com.tw/zhunan.html#service"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://staffing.zjiou.com.tw/zhunan.html#service",
+   "name": "竹南人力派遣",
+   "serviceType": "人力派遣",
+   "description": "日玖國際的竹南派遣服務也涵蓋鄰近的頭份和苗栗市。在竹南接過電子產品的組裝、包裝、測試，還有機台操作和夜班理貨的需求，日班、中班、夜班都有。缺額10人以上就適合用派遣，薪資和勞健保由日玖處理。",
+   "provider": {
+    "@id": "https://staffing.zjiou.com.tw/#org"
+   },
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "苗栗縣竹南鎮"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "苗栗縣頭份市"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "苗栗縣苗栗市"
+    }
+   ],
+   "audience": {
+    "@type": "BusinessAudience",
+    "audienceType": "缺額10人以上的企業"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "日玖國際 人力派遣",
+     "item": "https://staffing.zjiou.com.tw/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "竹南人力派遣",
+     "item": "https://staffing.zjiou.com.tw/zhunan.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://staffing.zjiou.com.tw/zhunan.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "竹南科學園區的工廠可以找日玖派遣嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。竹南在服務範圍內，組裝、包裝、測試和機台操作的需求都接過。請先告訴顧問廠區位置、班別，還有要不要穿無塵衣。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "頭份、苗栗市的公司，需求表要選哪一個地點？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "選「竹南」，再把頭份或苗栗市的地址寫在備註，顧問會打電話跟你確認。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "竹南的倉庫可以派夜班理貨嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以談。請寫清楚上下班時間、固定休哪幾天，還有要不要操作電動油壓車。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "竹南缺多少人適合用派遣？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "缺額10人以上就適合。人數還沒定案也可以先填需求表，寫個大概。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "竹南派遣的費用怎麼算？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "依職務和人數報價。報價會看哪些項目，可以先看人力派遣費用怎麼算。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide/guide.css?v=3">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="logo.webp" alt="日玖國際 CareerSun" width="116" height="36"></a>
+  <div class="links">
+    <a class="l home" href="./">派遣服務</a>
+    <a class="l" href="guide/">派遣指南</a>
+    <a class="pill" href="https://line.me/R/ti/p/%40cxr5608i"><span>LINE 諮詢</span><i aria-hidden="true"></i></a>
+  </div>
+</header>
+<nav class="crumb" aria-label="目前位置"><ol>
+  <li><a href="./">人力派遣</a></li>
+  <li><span aria-current="page">竹南人力派遣</span></li>
+</ol></nav>
+<main class="post">
+<article>
+<p class="kick">服務區域</p>
+<h1><span>竹南人力派遣</span><span>竹南科學園區到頭份、苗栗市的企業補人</span></h1>
+<div class="answer"><p>日玖國際的竹南派遣服務也涵蓋鄰近的頭份和苗栗市。在竹南接過電子產品的組裝、包裝、測試，還有機台操作和夜班理貨的需求，日班、中班、夜班都有。缺額10人以上就適合用派遣，薪資和勞健保由日玖處理。</p></div>
+<div class="body">
+<h2>竹南、頭份有哪些園區</h2>
+<p>竹南和頭份相鄰，但三個園區的產業差很多，找人時看的條件也不同。</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">園區</th><th scope="col">主要產業</th><th scope="col">位置和交通</th></tr></thead>
+<tbody>
+<tr><th scope="row">竹南科學園區</th><td>光電、太陽能、LED，旁邊的國家衛生研究院帶來生技和醫材廠商</td><td>在竹南鎮頂埔里，123公頃</td></tr>
+<tr><th scope="row">竹南產業園區</th><td>食品飲料、紙製品</td><td>76.3公頃，離國道1號頭份交流道4.5公里</td></tr>
+<tr><th scope="row">頭份產業園區</th><td>化學原材料、塑橡膠原料、人造纖維</td><td>約94公頃，離國道1號頭份交流道2.1公里</td></tr>
+</tbody></table></div>
+<p style="margin-top:20px">廠房或倉庫不在這三個園區裡，或公司在苗栗市，也可以談派遣。</p>
+
+<h2>在竹南接過的派遣工作和班別</h2>
+<ul>
+<li>電子產品組裝、包裝、測試：日班、中班、夜班都有。</li>
+<li>機台操作：12小時的日班和夜班。</li>
+<li>倉庫理貨：夜班的理貨和進出貨，有的要開電動油壓車。</li>
+</ul>
+<p>頭份、苗栗市的需求也是照職務、人數和班別來談，辦公室的行政文書一樣可以派。12小時的班怎麼排、加班怎麼算，可以看<a href="hsinchu.html">新竹人力派遣</a>裡整理的勞基法條文。</p>
+
+<h2>夜班補人，先把休假講清楚</h2>
+<p>夜班的需求要先寫清楚兩件事：固定休哪幾天，還有班別會不會換。固定夜班就寫固定夜班，需要輪班就寫多久輪一次。休週末、休平日或做四休二都可以談，上工前會照你寫的跟人員說明。</p>
+<p>如果同一個職務有好幾個時段，例如晚上6點和8點各一班，請把每個時段要幾個人分開寫。</p>
+
+<h2>人員怎麼到廠區</h2>
+<p>竹南科學園區不在火車站旁邊，管理局的交通說明是搭到竹南火車站再轉計程車，或從高鐵苗栗站搭101A接駁車。如果人員要騎車或開車上班，機車、汽車停哪裡請寫進需求。公司有交通車的話，上車地點和發車時間也一起寫。</p>
+
+<h2>談需求時，先準備這些資料</h2>
+<ul>
+<li>廠區地址，在哪一個園區、哪條路。</li>
+<li>職務、人數和預計上工日。</li>
+<li>上下班時間、休假方式，要不要輪班。</li>
+<li>現場條件，例如無塵衣、久站、搬重、開油壓車。</li>
+</ul>
+<p>談定以後，人員跟日玖簽雇用契約，到你的現場上班，工作上聽你的主管安排。完整步驟在<a href="./#flow">派遣服務流程</a>。</p>
+
+<h2>常見問題</h2>
+<div class="faq">
+<details><summary>竹南科學園區的工廠可以找日玖派遣嗎？</summary><p>可以。竹南在服務範圍內，組裝、包裝、測試和機台操作的需求都接過。請先告訴顧問廠區位置、班別，還有要不要穿無塵衣。</p></details>
+<details><summary>頭份、苗栗市的公司，需求表要選哪一個地點？</summary><p>選「竹南」，再把頭份或苗栗市的地址寫在備註，顧問會打電話跟你確認。</p></details>
+<details><summary>竹南的倉庫可以派夜班理貨嗎？</summary><p>可以談。請寫清楚上下班時間、固定休哪幾天，還有要不要操作電動油壓車。</p></details>
+<details><summary>竹南缺多少人適合用派遣？</summary><p>缺額10人以上就適合。人數還沒定案也可以先填需求表，寫個大概。</p></details>
+<details><summary>竹南派遣的費用怎麼算？</summary><p>依職務和人數報價。報價會看哪些項目，可以先看<a href="guide/staffing-cost.html">人力派遣費用怎麼算</a>。</p></details>
+</div>
+
+<section class="talk" aria-labelledby="talk-t">
+<h2 id="talk-t">竹南要補人，可以這樣聯絡</h2>
+<p>填人力需求表，或直接打電話、加派遣 LINE。人數和到職時間還沒定案也可以先談。</p>
+<a class="tel" href="tel:035643252">03-5643252</a>
+<small>週一至週五09:00–17:45，紅字休</small>
+<div class="btns"><a class="f" href="./#demand">填寫人力需求</a><a class="ln" href="https://line.me/R/ti/p/%40cxr5608i">派遣 LINE @cxr5608i</a></div>
+</section>
+<p class="note">園區資料依2026年12月查到的公開資料整理，實際以主管機關公告為準。</p>
+<div class="src"><b>參考來源</b><a href="https://www.sipa.gov.tw/home.jsp?serno=201001210040&amp;mserno=201001210037&amp;menudata=ChineseMenu&amp;contlink=content/introduction_3_1.jsp&amp;serno3=201002010015" target="_blank" rel="noopener">竹南科學園區簡介（新竹科學園區管理局）</a><br><a href="https://www.sipa.gov.tw/home.jsp?serno=201001210040&amp;mserno=201001210037&amp;menudata=ChineseMenu&amp;contlink=content/introduction_3_4.jsp&amp;serno3=201002010018" target="_blank" rel="noopener">如何到竹南科學園區（新竹科學園區管理局）</a><br><a href="https://land.bip.gov.tw/supply/Environ/More?id=238" target="_blank" rel="noopener">竹南產業園區（台灣工業用地供給與服務資訊網）</a><br><a href="https://land.bip.gov.tw/supply/Environ/More?id=240" target="_blank" rel="noopener">頭份產業園區（台灣工業用地供給與服務資訊網）</a></div>
+<p class="more"><a href="hsinchu.html">看新竹人力派遣 →</a>　<a href="taoyuan.html">看桃園人力派遣 →</a></p>
+</div>
+</article>
+</main>
+<footer class="foot">
+<div class="wrap">
+  <div class="who">
+    <img src="logo.webp" alt="日玖國際 CareerSun" width="109" height="34">
+    <p>新竹、桃園、湖口、竹南的企業人力派遣。1991年成立，在地超過30年。</p>
+    <address>新竹市東區關新路27號15樓之1</address>
+  </div>
+  <div class="cols">
+    <div>
+      <h4>聯絡日玖</h4>
+      <ul>
+        <li><a class="tel" href="tel:035643252">03-5643252</a></li>
+        <li>週一至週五 <span style="white-space:nowrap">09:00–17:45</span>，紅字休</li>
+        <li><a href="https://line.me/R/ti/p/%40cxr5608i" target="_blank" rel="noopener">派遣 LINE @cxr5608i</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>這個網站</h4>
+      <ul>
+        <li><a href="./#service">派遣服務</a></li>
+        <li><a href="./#flow">服務流程</a></li>
+        <li><a href="./#area">服務區域</a></li>
+        <li><a href="./#faq">常見問題</a></li>
+        <li><a href="./#about">關於日玖</a></li>
+        <li><a href="guide/">派遣指南</a></li>
+        <li><a href="./#demand">填寫人力需求</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<p class="fine">© 2026 日玖國際</p>
+</footer>
+<div class="dock" id="dock"><a class="d-form" href="./#demand">填寫人力需求</a><a class="d-line" href="https://line.me/R/ti/p/%40cxr5608i">LINE 諮詢</a></div>
+<script>
+(()=>{const d=document.getElementById('dock'),t=document.querySelector('.talk');let past=false,talkOn=false;
+const sync=()=>d.classList.toggle('on',past&&!talkOn);
+const on=()=>{past=scrollY>360;sync()};addEventListener('scroll',on,{passive:true});on();
+if(t&&'IntersectionObserver' in window)new IntersectionObserver(e=>{talkOn=e[0].isIntersecting;sync()}).observe(t);})();
+</script>
+</body>
+</html>
