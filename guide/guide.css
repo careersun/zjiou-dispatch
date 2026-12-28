@@ -151,4 +151,5 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--org);outline-offset
 .table-wrap tbody th{color:var(--ink);font-weight:700}
 .table-wrap th:first-child{width:25%}
 .table-wrap tbody tr:last-child>*{border-bottom:0}
+.body p+.table-wrap{margin-top:20px}
 @media (max-width:560px){.table-wrap table{font-size:14.5px;line-height:1.65}.table-wrap th,.table-wrap td{padding:13px 10px}.table-wrap th:first-child{width:27%;padding-left:14px}}
