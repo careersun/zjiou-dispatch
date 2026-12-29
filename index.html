@@ -553,7 +553,12 @@ h1 .b{color:var(--ink);padding-left:.12em}
 .facts{position:absolute;z-index:3;left:var(--edge);right:var(--edge);bottom:clamp(24px,5vh,52px);display:flex;justify-content:center;gap:clamp(56px,8vw,120px);text-align:center}
 .facts div{display:flex;flex-direction:column;align-items:center;gap:4px}
 .facts b{display:inline-block;font-family:Inter,"Noto Sans TC",sans-serif;font-weight:600;color:var(--ink);font-size:clamp(22px,2vw,30px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.facts span{color:#7f8b96;font-size:clamp(12.5px,.95vw,14px);font-weight:500;letter-spacing:.02em}
+.facts b i{font-style:normal}
+.facts .roll{display:inline-flex;height:1em;line-height:1;vertical-align:top}
+.facts .roll .d{display:block;height:1em;overflow:hidden}
+.facts .roll .d i{display:block;will-change:transform}
+.facts .roll .d i i{display:block;height:1em;line-height:1;will-change:auto}
+.facts div>span{color:#7f8b96;font-size:clamp(12.5px,.95vw,14px);font-weight:500;letter-spacing:.02em}
 @media (max-width:760px){
   nav{padding-top:22px}
   nav a.l{display:none}
@@ -564,7 +569,7 @@ h1 .b{color:var(--ink);padding-left:.12em}
   .copy p{max-width:min(100%,25em);font-size:14.5px;line-height:1.78}
   .mark{width:min(128px,33vw)}
   .facts{gap:44px}
-  .facts span{font-size:12px}
+  .facts div>span{font-size:12px}
   /* 手機版說明：整段置中、文字靠左；字級跟著螢幕寬縮放，每行固定21字，左右緣跟大標「交期不會等你」的字對齊；兩行都以標點結尾、右邊看起來較空，整段往右移.21em讓視覺置中 */
   .copy p{font-size:clamp(12px,3.876vw,16px);width:calc(21 * 1.025em + 1px);max-width:none;margin-left:auto;margin-right:auto;text-align:justify;text-align-last:left;position:relative;left:.21em}
 }
@@ -719,6 +724,7 @@ h1 .b{color:var(--ink);padding-left:.12em}
 .nums .yr b{font-family:Inter,sans-serif;font-weight:800;font-size:clamp(110px,15vw,210px);line-height:.82;letter-spacing:-.05em;color:transparent;background:radial-gradient(circle,#1e2a35 2.2px,transparent 2.6px) 0 0/7px 7px;-webkit-background-clip:text;background-clip:text;transition:background-size .6s}
 .nums .yr:hover b{background-image:radial-gradient(circle,#f47a2a 2.2px,transparent 2.6px)}
 .nums .yr b{position:relative}.nums .yr b::after{content:"1991";content:"1991"/"";position:absolute;inset:0;color:transparent;background:radial-gradient(circle,#f47a2a 2.2px,transparent 2.6px) 0 0/7px 7px;-webkit-background-clip:text;background-clip:text;opacity:0;transition:opacity .7s ease}.nums .yr.lit b::after{opacity:1}
+.nums .yr.pre b{opacity:0}.nums .yr canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .nums .yr span{margin-top:18px;color:var(--sub);font-size:16px;font-weight:700;letter-spacing:.06em}
 .nums .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e1e6eb;border-radius:20px;background:#fff}
 .nums .row>div{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:clamp(22px,2.4vw,30px)}
@@ -1659,21 +1665,35 @@ const STATS_URL='stats.json';
 const els=[...document.querySelectorAll('.facts b[data-stat]')];
 const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>Math.round(n).toLocaleString('en-US')+'+';
-const st=new Map(els.map(el=>[el,{target:+el.dataset.n,shown:still?+el.dataset.n:0,raf:0}]));
+const st=new Map(els.map(el=>[el,{target:+el.dataset.n,shown:null,run:0}]));
 let seen=false;
-// 先用目標值量出寬度並固定，跑數字時置中的兩組不會左右晃
+// 先用目標值量出寬度並固定，數字滾動時置中的兩組不會左右晃
 function fit(){
-  els.forEach(el=>{el.style.minWidth='';const t=el.textContent;el.textContent=fmt(st.get(el).target);
-    el.style.minWidth=Math.ceil(el.getBoundingClientRect().width)+'px';el.textContent=t});
+  els.forEach(el=>{const o=st.get(el),keep=[...el.childNodes];el.style.minWidth='';el.textContent=fmt(o.target);
+    el.style.minWidth=Math.ceil(el.getBoundingClientRect().width)+'px';el.replaceChildren(...keep)});
   window.__relayout&&window.__relayout();
 }
+// 每一位數字一條直排的 0–9，先停在 0；滾完換回純文字
+function build(el){
+  const box=document.createElement('span');box.className='roll';box.setAttribute('aria-hidden','true');
+  const strips=[];
+  for(const c of fmt(st.get(el).target)){
+    if(c<'0'||c>'9'){const t=document.createElement('i');t.textContent=c;box.append(t);continue}
+    const d=document.createElement('span'),strip=document.createElement('i'),end=10+ +c;d.className='d';
+    for(let k=0;k<=end;k++){const g=document.createElement('i');g.textContent=k%10;strip.append(g)}
+    d.append(strip);box.append(d);strips.push([strip,end]);
+  }
+  el.replaceChildren(box);return strips;
+}
 function count(el){
-  const o=st.get(el),from=o.shown,to=o.target;cancelAnimationFrame(o.raf);
-  if(still||from===to){o.shown=to;el.textContent=fmt(to);return}
-  const t0=performance.now(),D=1200;
-  const f=now=>{const p=Math.max(0,Math.min(1,(now-t0)/D)),e=1-Math.pow(1-p,3);
-    o.shown=from+(to-from)*e;el.textContent=fmt(o.shown);if(p<1)o.raf=requestAnimationFrame(f)};
-  o.raf=requestAnimationFrame(f);
+  const o=st.get(el),to=o.target;
+  if(o.shown===to)return;
+  o.shown=to;const id=++o.run;
+  if(still||!el.animate){el.textContent=fmt(to);return}
+  Promise.all(build(el).map(([strip,end],i)=>strip.animate(
+    [{transform:'translateY(0)'},{transform:`translateY(-${end}em)`}],
+    {duration:1100+i*140,delay:i*60,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}).finished))
+    .catch(()=>{}).then(()=>{if(o.run===id)el.textContent=fmt(to)});
 }
 const load=fetch(STATS_URL,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
   if(!d)return;
@@ -1684,8 +1704,8 @@ const load=fetch(STATS_URL,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(
 // 最多等 0.8 秒，讀不到就照 HTML 的數字跑
 const ready=Promise.race([load,new Promise(r=>setTimeout(r,800))]);
 fit();
-if(!still)els.forEach(el=>el.textContent=fmt(0));
-ready.then(()=>{fit();if(still)els.forEach(count)});
+if(!still)els.forEach(build);
+ready.then(()=>{if(!still&&!seen)els.forEach(build);fit();if(still)els.forEach(count)});
 load.then(()=>{fit();if(seen||still)els.forEach(count)});
 if(!still){
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();ready.then(()=>{seen=true;els.forEach(count)})}},{threshold:.4});
@@ -2182,5 +2202,51 @@ copyBtn.addEventListener('click',async()=>{
 </script>
 <script>(()=>{const t=document.querySelector('.trio');if(!t)return;if(!('IntersectionObserver'in window)){t.classList.add('on');return}new IntersectionObserver(e=>t.classList.toggle('on',e[0].isIntersecting),{rootMargin:'80px 0px'}).observe(t)})();</script>
 <script>(()=>{if(!(matchMedia('(hover:none)').matches||location.hash=='#touchtest')||!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit');else if(e.boundingClientRect.top>0)e.target.classList.remove('lit')}),{rootMargin:'0px 0px -35% 0px'});document.querySelectorAll('.jobs li,.steps li,.nums .yr').forEach(li=>io.observe(li))})();</script>
+<script>
+// 關於日玖的 1991：橘點從卡片四處聚成數字，停在跟 CSS 點陣同一格上，再換回原本的字。只跑一次
+(()=>{
+  const yr=document.querySelector('.nums .yr'),b=yr&&yr.querySelector('b');
+  if(!b||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(yr.getBoundingClientRect().top<innerHeight)return; // 一載入就看得到（例如從錨點進來）就不藏字
+  yr.classList.add('pre');
+  const G=7,R=2.2,FLY=1100,LAG=500,FADE=260;
+  function play(){
+    const box=yr.getBoundingClientRect(),r=b.getBoundingClientRect(),cs=getComputedStyle(b);
+    const ox=r.left-box.left,oy=r.top-box.top,W=box.width,H=box.height,dpr=Math.min(devicePixelRatio||1,2);
+    // 用同一套字體把 1991 畫一次，取出落在字裡的格點
+    const t=document.createElement('canvas');t.width=Math.ceil(r.width);t.height=Math.ceil(r.height);
+    const c=t.getContext('2d',{willReadFrequently:true});c.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m=c.measureText('1991'),base=(r.height-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent;
+    let x=0;for(const ch of '1991'){c.fillText(ch,x,base);x+=c.measureText(ch).width+(parseFloat(cs.letterSpacing)||0)}
+    const px=c.getImageData(0,0,t.width,t.height).data,dots=[];
+    for(let j=G/2;j<t.height;j+=G)for(let i=G/2;i<t.width;i+=G)
+      if(px[((j|0)*t.width+(i|0))*4+3]>127)dots.push({x:ox+i,y:oy+j,sx:Math.random()*W,sy:Math.random()*H,
+        d:(i/t.width*.6+Math.random()*.4)*LAG,k:(Math.random()-.5)*70});
+    const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.width=W*dpr;cv.height=H*dpr;yr.append(cv);
+    const g=cv.getContext('2d');g.scale(dpr,dpr);
+    const end=()=>{yr.classList.remove('pre');cv.remove();removeEventListener('resize',stop)};
+    let raf=0;const stop=()=>{cancelAnimationFrame(raf);end()};
+    addEventListener('resize',stop);
+    const orange=yr.classList.contains('lit')||yr.matches(':hover'),to=orange?[244,122,42]:[30,42,53],from=[244,122,42];
+    const t0=performance.now();
+    (function f(now){
+      const T=Math.max(0,now-t0);g.clearRect(0,0,W,H);
+      const tint=Math.min(1,Math.max(0,(T-FLY)/LAG));
+      g.fillStyle=`rgb(${from.map((v,i)=>Math.round(v+(to[i]-v)*tint))})`;
+      for(const p of dots){
+        const u=Math.min(1,Math.max(0,(T-p.d)/FLY)),e=1-Math.pow(1-u,4),bow=Math.sin(Math.PI*e)*p.k;
+        g.globalAlpha=Math.min(1,u*5);g.beginPath();
+        g.arc(p.sx+(p.x-p.sx)*e+bow,p.sy+(p.y-p.sy)*e-bow*.6,R*(.55+.45*e),0,6.2832);g.fill();
+      }
+      const out=(T-FLY-LAG)/FADE;
+      if(out>=0){yr.classList.remove('pre');cv.style.opacity=Math.max(0,1-out)}
+      if(out>=1)end();else raf=requestAnimationFrame(f);
+    })(t0);
+  }
+  const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
+    (document.fonts?document.fonts.ready:Promise.resolve()).then(play).catch(()=>yr.classList.remove('pre'))},{threshold:.45});
+  io.observe(yr);
+})();
+</script>
 </body>
 </html>
