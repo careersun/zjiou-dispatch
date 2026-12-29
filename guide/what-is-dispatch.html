@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>
+// 進站來源：記下訪客這次是從哪裡點進來的（30天內有效），填表時一起送出
+(function(){try{
+ var p=new URLSearchParams(location.search),ua=navigator.userAgent,r=document.referrer,h='',s='';
+ try{h=r?new URL(r).hostname:''}catch(e){}
+ if(p.get('utm_source'))s=[p.get('utm_source'),p.get('utm_medium'),p.get('utm_campaign')].filter(Boolean).join('/');
+ else if(p.get('gclid')||p.get('gbraid')||p.get('wbraid'))s='google_ads';
+ else if(p.get('fbclid'))s='facebook';
+ else if(/\bLine\//i.test(ua))s='line';
+ else if(/FBAN|FBAV|FB_IAB/i.test(ua))s='facebook';
+ else if(/Instagram/i.test(ua))s='instagram';
+ else if(h&&h!==location.hostname)s=/(^|\.)google\./.test(h)?'google搜尋':h;
+ if(s)localStorage.setItem('zj_src',JSON.stringify({s:s,t:Date.now()}));
+}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google 代碼（日玖派遣網站，GTM-N4Q6Z6J9），跟首頁同一組 -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N4Q6Z6J9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google Ads AW-18319232545：只載入、不 config（同首頁，config 會把流量送到正職代招的 G-TY2JWB4JN2） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18319232545"></script>
+<!-- 同首頁 Li san 提供的追蹤碼：LINE 點擊、電話轉換（這幾頁沒有需求表，所以不放 gate_enter） -->
+<script>
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="line.me"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', '派遣LINE點擊', { 'send_to': 'G-QYLRYMVGY9' });
+        }
+      });
+    });
+  });
+
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="tel:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', { 'send_to': 'AW-18319232545/aOuOCJzKkckdEKGcpZ9E' });
+        }
+      });
+    });
+  });
+</script>
+<title>人力派遣是什麼？跟承攬、外包差在哪｜日玖國際</title>
+<meta name="description" content="人力派遣是派遣公司僱用人員，派到企業的現場上班，工作上聽企業主管安排。整理三方關係、派遣和承攬的差別、現場主管能管到哪裡、什麼情況適合用，附勞基法和勞動部指導原則來源。">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://staffing.zjiou.com.tw/guide/what-is-dispatch.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="日玖國際">
+<meta property="og:title" content="人力派遣是什麼？跟承攬、外包差在哪｜日玖國際">
+<meta property="og:description" content="人力派遣是派遣公司僱用人員，派到企業的現場上班，工作上聽企業主管安排。整理三方關係、派遣和承攬的差別、現場主管能管到哪裡、什麼情況適合用，附勞基法和勞動部指導原則來源。">
+<meta property="og:url" content="https://staffing.zjiou.com.tw/guide/what-is-dispatch.html">
+<meta property="og:image" content="https://staffing.zjiou.com.tw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "EmploymentAgency",
+   "@id": "https://staffing.zjiou.com.tw/#org",
+   "name": "日玖國際",
+   "url": "https://staffing.zjiou.com.tw/",
+   "logo": "https://staffing.zjiou.com.tw/logo.png",
+   "telephone": "+886-3-564-3252"
+  },
+  {
+   "@type": "Article",
+   "@id": "https://staffing.zjiou.com.tw/guide/what-is-dispatch.html#article",
+   "headline": "人力派遣是什麼？跟承攬、外包差在哪",
+   "description": "人力派遣是派遣公司僱用人員，派到企業的現場上班，工作上聽企業主管安排。整理三方關係、派遣和承攬的差別、現場主管能管到哪裡、什麼情況適合用，附勞基法和勞動部指導原則來源。",
+   "inLanguage": "zh-Hant-TW",
+   "datePublished": "2026-12-29",
+   "dateModified": "2026-12-29",
+   "mainEntityOfPage": "https://staffing.zjiou.com.tw/guide/what-is-dispatch.html",
+   "image": "https://staffing.zjiou.com.tw/og.png",
+   "author": {
+    "@id": "https://staffing.zjiou.com.tw/#org"
+   },
+   "publisher": {
+    "@id": "https://staffing.zjiou.com.tw/#org"
+   },
+   "about": [
+    "人力派遣",
+    "勞動派遣",
+    "要派單位",
+    "承攬"
+   ],
+   "citation": [
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&pcode=N0030001",
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001",
+    "https://www.mol.gov.tw/topic/3072/6002",
+    "https://www.labor.taichung.gov.tw/media/527640/%E9%99%84%E4%BB%B61-%E6%B4%BE%E9%81%A3%E4%BA%8B%E6%A5%AD%E5%96%AE%E4%BD%8D%E5%8F%8A%E6%89%BF%E6%94%AC%E4%BA%8B%E6%A5%AD%E5%96%AE%E4%BD%8D%E8%AA%8D%E5%AE%9A%E6%8C%87%E5%B0%8E%E5%8E%9F%E5%89%87.pdf",
+    "https://www.mol.gov.tw/1607/28162/28296/28428/28430"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "日玖國際 人力派遣",
+     "item": "https://staffing.zjiou.com.tw/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "派遣指南",
+     "item": "https://staffing.zjiou.com.tw/guide/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "人力派遣是什麼？跟承攬、外包差在哪",
+     "item": "https://staffing.zjiou.com.tw/guide/what-is-dispatch.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://staffing.zjiou.com.tw/guide/what-is-dispatch.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "人力派遣是短期工或臨時工嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不一定。勞基法第9條規定，派遣公司跟派遣人員簽的勞動契約應為不定期契約。派到你公司多久，是你跟派遣公司在要派契約裡約定的，兩件事分開看。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "人力派遣和外包一樣嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不一樣，差在誰指揮現場的人。派遣人員聽你的主管安排工作；外包如果是承攬，由承攬公司自己指揮員工，你驗收的是工作成果。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "可以請派遣人員加班嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以，但要先跟派遣公司確認人員同意。勞動部《勞動派遣權益指導原則》也要求，加班的時數和工資怎麼算，要在要派契約裡約定。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "派遣人員做得不適任，可以直接請他不用來嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不行，要找派遣公司處理。依勞動部《勞動派遣權益指導原則》，要派單位認為人員不適任時，應要求派遣公司改派，不能自己決定人員的任用。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "派遣合作結束，要付資遣費給派遣人員嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "派遣人員的雇主是派遣公司，勞動契約要不要終止、資遣費怎麼給，由派遣公司依勞基法等規定處理。你跟派遣公司之間，照要派契約的約定結算。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css?v=5">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../logo.webp" alt="日玖國際 CareerSun" width="116" height="36"></a>
+  <div class="links">
+    <a class="l home" href="../">派遣服務</a>
+    <a class="l" href="./">派遣指南</a>
+    <a class="pill" href="https://line.me/R/ti/p/%40cxr5608i"><span>LINE 諮詢</span><i aria-hidden="true"></i></a>
+  </div>
+</header>
+<nav class="crumb" aria-label="目前位置"><ol>
+  <li><a href="../">人力派遣</a></li>
+  <li><a href="./">派遣指南</a></li>
+  <li><span aria-current="page">人力派遣是什麼</span></li>
+</ol></nav>
+<main class="post">
+<article>
+<p class="kick">派遣指南</p>
+<h1><span>人力派遣是什麼？</span><span>跟承攬、外包差在哪</span></h1>
+<p class="meta">日玖國際　<time datetime="2026-12-29">2026年12月29日</time></p>
+<div class="answer"><p>人力派遣是由派遣公司僱用人員，派到你的公司上班，工作上聽你的主管安排。薪資、勞健保和勞退由派遣公司負責，你的公司付派遣費用給派遣公司。勞基法把用派遣的企業叫做「要派單位」，面試、加班和職業災害都有要遵守的規定。</p></div>
+<div class="body">
+<p>第一次用派遣，常搞不清楚的是人算誰的、現場能管到哪裡、跟外包差在哪。下面依序說明。</p>
+
+<h2>人力派遣的三方，各自負責什麼？</h2>
+<p>派遣有三方：派遣公司、你的公司和派遣人員。派遣公司是雇主，你的公司負責現場的工作指示。<a href="https://www.mol.gov.tw/1607/28162/28296/28428/28430" target="_blank" rel="noopener">勞動部的說明</a>也寫到，要派公司跟派遣勞工之間沒有勞動契約關係，只在工作內容上有指揮監督權。</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">三方</th><th scope="col">簽什麼約</th><th scope="col">負責什麼</th></tr></thead>
+<tbody>
+<tr><th scope="row">派遣公司</th><td>跟人員簽勞動契約，跟你的公司簽要派契約</td><td>找人、發薪、勞健保、勞退</td></tr>
+<tr><th scope="row">你的公司</th><td>跟派遣公司簽要派契約</td><td>安排工作、現場管理、付派遣費用</td></tr>
+<tr><th scope="row">派遣人員</th><td>跟派遣公司簽勞動契約</td><td>到你的現場上班，照主管的安排工作</td></tr>
+</tbody>
+</table></div>
+<p style="margin-top:20px">舉例來說，工廠夜班要補15位作業員，會先把職務、班別和上工日告訴派遣公司。派遣公司找人、面談、簽約，再安排上工。人員到廠後由產線主管帶，每個月的薪水由派遣公司發。</p>
+
+<h2>派遣和承攬、外包差在哪？</h2>
+<p>差在誰指揮現場的人。派遣人員聽你的主管安排；承攬是承攬公司自己帶人把工作做完，你驗收成果。一般說的「外包」，契約上常見的就是承攬。</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">比較項目</th><th scope="col">人力派遣</th><th scope="col">承攬（外包）</th></tr></thead>
+<tbody>
+<tr><th scope="row">誰指揮人員</th><td>你的主管</td><td>承攬公司</td></tr>
+<tr><th scope="row">你買的是什麼</th><td>照你的安排工作的人力</td><td>約定好的工作成果</td></tr>
+<tr><th scope="row">班表和工作調度</th><td>由你的公司安排</td><td>由承攬公司決定</td></tr>
+<tr><th scope="row">工作沒做好的風險</th><td>人員不適任，請派遣公司改派</td><td>承攬公司自己承擔</td></tr>
+<tr><th scope="row">例子</th><td>作業員排進你的產線</td><td>整個廠區的清潔交給清潔公司</td></tr>
+</tbody>
+</table></div>
+<p style="margin-top:20px">契約名稱寫「承攬」，不代表就是承攬。勞動部的<a href="https://www.labor.taichung.gov.tw/media/527640/%E9%99%84%E4%BB%B61-%E6%B4%BE%E9%81%A3%E4%BA%8B%E6%A5%AD%E5%96%AE%E4%BD%8D%E5%8F%8A%E6%89%BF%E6%94%AC%E4%BA%8B%E6%A5%AD%E5%96%AE%E4%BD%8D%E8%AA%8D%E5%AE%9A%E6%8C%87%E5%B0%8E%E5%8E%9F%E5%89%87.pdf" target="_blank" rel="noopener">認定指導原則</a>規定，要看實際上由誰指揮監督管理。如果承攬公司派來的人，工作時間、工作調度、請假都由你的主管決定，就可能被認定是派遣，要派單位的責任也會跟著來。</p>
+
+<h2>現場主管可以管到哪裡？</h2>
+<p>每天的工作可以直接安排，牽涉到僱用的事要找派遣公司。</p>
+<ul>
+<li>工作內容、工作順序、現場規定：由你的主管直接交代。</li>
+<li>加班、休息日出勤、改班別：先跟派遣公司確認人員同意，時數和工資怎麼算寫進要派契約。</li>
+<li>人員不適任：請派遣公司改派，不能自己決定人員的任用。</li>
+<li>面試：派遣公司跟人員簽約之前，不得面試或指定人選（<span style="white-space:nowrap">勞基法第17-1條</span>）。</li>
+<li>安全衛生：派遣人員在你的工作場所工作，比照你的員工適用職安法（<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001" target="_blank" rel="noopener">職業安全衛生法</a>第51條）。條文把體格檢查和健康檢查排除在外，這部分先跟派遣公司談好由誰安排。</li>
+</ul>
+<p>加班和換人的規定，寫在勞動部<a href="https://www.mol.gov.tw/topic/3072/6002" target="_blank" rel="noopener">《勞動派遣權益指導原則》</a>第五點。欠薪和職災的責任怎麼分，另外整理在<a href="client-company-obligations.html">要派單位要負什麼責任</a>。</p>
+
+<h2>什麼情況適合用派遣？</h2>
+<p>一次要補的人多、班別固定、工作內容講得清楚，就適合用派遣。常見的有這幾種：</p>
+<ul>
+<li>擴線或接到新訂單，要在同一段時間補進一批作業員。</li>
+<li>夜班或做二休二的班一直缺人，自己招募補不齊。</li>
+<li>現場需要人，但人資忙不過來，薪資和勞健保想交給派遣公司處理。</li>
+</ul>
+<p>只缺一、兩位會計或行政，或是想自己面試、直接僱用，找正職代招會比較合適。兩種的費用和流程，可以看<a href="dispatch-vs-recruitment.html">人力派遣和正職代招差在哪</a>。</p>
+
+<h2>合作結束，人員怎麼辦？</h2>
+<p>你跟派遣公司結束合作，派遣人員還是派遣公司的員工。《勞動派遣權益指導原則》第三點規定，終止要派契約不影響派遣公司跟人員之間的僱用關係。派遣公司沒有適當的工作可以安排時，要不要終止勞動契約，也要依勞基法等規定辦理。</p>
+<p>指導原則也建議，要派契約寫明提前終止要多久以前通知。訂單量不穩定的話，這一條簽約前先談好。做得好的人想留下來，可以談<a href="temp-to-hire.html">派遣轉正職</a>。</p>
+
+<h2>第一次用派遣，先準備什麼？</h2>
+<p>先整理職務、人數、班別、工作地點和預計上工日，就能開始談。報價會拆成哪些項目，可以看<a href="staffing-cost.html">人力派遣收費怎麼算</a>。</p>
+<p>合作後還有一件事要記得：每次付款前，先確認派遣公司已經按時發薪給人員。這也是指導原則對要派單位的要求。</p>
+
+<h2>日玖的派遣怎麼做</h2>
+<p>日玖國際1991年在新竹成立，派遣服務涵蓋新竹、桃園、湖口、竹南。職務有產線作業員、技術員、品檢、物流倉儲和行政文書。派遣人員跟日玖簽雇用契約，薪資和勞健保由日玖辦理，上工後顧問會跟你確認出勤和工作狀況。</p>
+<p>缺額10人以上就適合用派遣。人數和上工日還沒定案也可以先問，需求表寫個大概，顧問會打電話跟你聯絡。</p>
+
+<h2>常見問題</h2>
+<div class="faq">
+<details><summary>人力派遣是短期工或臨時工嗎？</summary><p>不一定。勞基法第9條規定，派遣公司跟派遣人員簽的勞動契約應為不定期契約。派到你公司多久，是你跟派遣公司在要派契約裡約定的，兩件事分開看。</p></details>
+<details><summary>人力派遣和外包一樣嗎？</summary><p>不一樣，差在誰指揮現場的人。派遣人員聽你的主管安排工作；外包如果是承攬，由承攬公司自己指揮員工，你驗收的是工作成果。</p></details>
+<details><summary>可以請派遣人員加班嗎？</summary><p>可以，但要先跟派遣公司確認人員同意。勞動部《勞動派遣權益指導原則》也要求，加班的時數和工資怎麼算，要在要派契約裡約定。</p></details>
+<details><summary>派遣人員做得不適任，可以直接請他不用來嗎？</summary><p>不行，要找派遣公司處理。依勞動部《勞動派遣權益指導原則》，要派單位認為人員不適任時，應要求派遣公司改派，不能自己決定人員的任用。</p></details>
+<details><summary>派遣合作結束，要付資遣費給派遣人員嗎？</summary><p>派遣人員的雇主是派遣公司，勞動契約要不要終止、資遣費怎麼給，由派遣公司依勞基法等規定處理。你跟派遣公司之間，照要派契約的約定結算。</p></details>
+</div>
+
+<section class="talk" aria-labelledby="talk-t">
+<h2 id="talk-t">想談派遣，可以這樣聯絡</h2>
+<p>填派遣頁下方的人力需求表，或直接打電話、加派遣 LINE。</p>
+<a class="tel" href="tel:035643252">03-5643252</a>
+<small>週一至週五09:00–17:45，紅字休</small>
+<div class="btns"><a class="f" href="../#demand">填寫人力需求</a><a class="ln" href="https://line.me/R/ti/p/%40cxr5608i">派遣 LINE @cxr5608i</a></div>
+</section>
+
+<p class="note">本文依2026年12月的法規整理，實際適用以主管機關解釋為準。</p>
+<div class="src"><b>參考來源</b><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?media=print&amp;pcode=N0030001" target="_blank" rel="noopener">勞動基準法第2、9、17-1條（全國法規資料庫）</a><br><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001" target="_blank" rel="noopener">職業安全衛生法第51條（全國法規資料庫）</a><br><a href="https://www.mol.gov.tw/topic/3072/6002" target="_blank" rel="noopener">勞動派遣權益指導原則（勞動部，114年9月23日修正）</a><br><a href="https://www.labor.taichung.gov.tw/media/527640/%E9%99%84%E4%BB%B61-%E6%B4%BE%E9%81%A3%E4%BA%8B%E6%A5%AD%E5%96%AE%E4%BD%8D%E5%8F%8A%E6%89%BF%E6%94%AC%E4%BA%8B%E6%A5%AD%E5%96%AE%E4%BD%8D%E8%AA%8D%E5%AE%9A%E6%8C%87%E5%B0%8E%E5%8E%9F%E5%89%87.pdf" target="_blank" rel="noopener">派遣事業單位及承攬事業單位認定指導原則（勞動部109年1月17日函，台中市政府勞工局提供）</a><br><a href="https://www.mol.gov.tw/1607/28162/28296/28428/28430" target="_blank" rel="noopener">勞動派遣說明（勞動部）</a></div>
+<p class="more"><a href="./">← 看其他派遣指南</a></p>
+</div>
+</article>
+</main>
+<footer class="foot">
+<div class="wrap">
+  <div class="who">
+    <img src="../logo.webp" alt="日玖國際 CareerSun" width="109" height="34">
+    <p>新竹、桃園、湖口、竹南的企業人力派遣。1991年成立，在地超過30年。</p>
+    <address>新竹市東區關新路27號15樓之1</address>
+  </div>
+  <div class="cols">
+    <div>
+      <h4>聯絡日玖</h4>
+      <ul>
+        <li><a class="tel" href="tel:035643252">03-5643252</a></li>
+        <li>週一至週五 <span style="white-space:nowrap">09:00–17:45</span>，紅字休</li>
+        <li><a href="https://line.me/R/ti/p/%40cxr5608i" target="_blank" rel="noopener">派遣 LINE @cxr5608i</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>這個網站</h4>
+      <ul>
+        <li><a href="../#service">派遣服務</a></li>
+        <li><a href="../#flow">服務流程</a></li>
+        <li><a href="../#area">服務區域</a></li>
+        <li><a href="../#faq">常見問題</a></li>
+        <li><a href="../#about">關於日玖</a></li>
+        <li><a href="./">派遣指南</a></li>
+        <li><a href="../#demand">填寫人力需求</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<p class="fine">© 2026 日玖國際</p>
+</footer>
+<div class="dock" id="dock"><a class="d-form" href="../#demand">填寫人力需求</a><a class="d-line" href="https://line.me/R/ti/p/%40cxr5608i">LINE 諮詢</a></div>
+<script>
+(()=>{const d=document.getElementById('dock'),t=document.querySelector('.talk');let past=false,talkOn=false;
+const sync=()=>d.classList.toggle('on',past&&!talkOn);
+const on=()=>{past=scrollY>360;sync()};addEventListener('scroll',on,{passive:true});on();
+if(t&&'IntersectionObserver' in window)new IntersectionObserver(e=>{talkOn=e[0].isIntersecting;sync()}).observe(t);})();
+</script>
+</body>
+</html>
