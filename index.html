@@ -746,7 +746,8 @@ h1 .b{color:var(--ink);padding-left:.12em}
   .jobs li{min-height:220px}
   .steps{grid-template-columns:minmax(0,1fr);gap:0}
   .steps::before{left:22px;right:auto;top:22px;bottom:22px;width:4px;height:auto;background:radial-gradient(circle,#56636f 1.5px,transparent 1.9px) 50% 0/4px 10px repeat-y}
-  .steps::after{left:22px;right:auto;top:22px;bottom:22px;width:4px;height:auto;background:radial-gradient(circle,#f47a2a 1.7px,transparent 2.1px) 50% 0/4px 10px repeat-y;clip-path:inset(0 0 calc(100% - var(--len,0px)) 0)}
+  .steps::after{left:22px;right:auto;top:22px;bottom:22px;width:4px;height:auto;background:radial-gradient(circle,#f47a2a 1.7px,transparent 2.1px) 50% 0/4px 10px repeat-y;clip-path:inset(0 0 calc(100% - var(--len,0px)) 0);transition:none}
+  .steps .no{transition-duration:.18s}
   .steps li{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:22px;padding-bottom:26px}
   .steps .no{grid-row:span 2;grid-column:1}
   .steps b{grid-column:2;margin-top:10px}
@@ -1581,7 +1582,7 @@ function queueHeroLayout(){
   layoutFrame=requestAnimationFrame(()=>{
     layoutFrame=0;
     layout();
-    if(still)render(0);
+    if(still)render(0);else if(!running&&introT)render(lastT); // 靜止時改了版面，要補畫一格
   });
 }
 window.__render=render;window.__relayout=queueHeroLayout;
@@ -1593,8 +1594,12 @@ const coarse=matchMedia('(pointer:coarse)').matches;let scrollT=0,introT=0;const
 if(coarse)addEventListener('scroll',()=>{scrollT=performance.now()},{passive:true});
 // 以時間計算的緩動：不同螢幕更新率（60/120Hz）手感一致
 const ease=(rate,dt)=>1-Math.exp(-rate*dt);
+// 手機：開場跑完一輪（含兩側短句淡入淡出）就停在原地，點到才再動，省下的效能留給捲動
+let awake=Infinity,sleepAt=0;
+const nap=now=>{running=false;sleepAt=now};
+function wake(ms){if(still||!introT)return;awake=Math.max(awake,performance.now()+ms);if(visible)start()}
 function loop(now){
-  if(!visible){running=false;return}
+  if(!visible){nap(now);return}
   // 手機：每秒約30格就夠順，捲動中先停畫，把效能讓給捲動
   if(now-last<(coarse?32:13)||(coarse&&now-scrollT<160)){requestAnimationFrame(loop);return}
   const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -1623,16 +1628,21 @@ function loop(now){
   conn+=(target-conn)*ease(target>conn?(kick?9:5.5):3.2,dt);
   // 回饋動畫造成的接上不算「接上」，CTA 只閃一次不持續發亮
   hero.classList.toggle('linked',hand>.6||(conn>.6&&!kick));
-  render((now-t0)/1000);requestAnimationFrame(loop)
+  render((now-t0)/1000);
+  if(frames<2&&++frames===2)dispatchEvent(new Event('zj:hands')); // 最吃力的載入過了，數字列可以開始滾
+  if(coarse&&now>awake&&!ptr.in&&pa<.01&&Math.abs(target-conn)<.02&&Math.abs((sayOn?1:0)-sayA)<.01){nap(now);return}
+  requestAnimationFrame(loop)
 }
-function start(){if(!running&&tiles&&!still){running=true;last=performance.now();requestAnimationFrame(loop)}}
+let frames=0;
+function start(){if(!running&&tiles&&!still){running=true;last=performance.now();if(sleepAt){t0+=last-sleepAt;sleepAt=0} // 從停下的姿勢接著動，不會跳一下
+  requestAnimationFrame(loop)}}
 // 給鎖定那段程式呼叫：bump＝擋下捲動時的回饋，tease＝閒置時的提示
 window.__nudge={
   bump(){if(still)return;kickT=performance.now();ctaBox.classList.remove('flash');void ctaBox.offsetWidth;ctaBox.classList.add('flash');setTimeout(()=>ctaBox.classList.remove('flash'),1500)},
   tease(){if(still||conn>.3)return false;teaseT=performance.now();rOff=lastT;return true}
 };
 if(!still){
-  const at=e=>{if(e.pointerType==='touch'&&e.type==='pointermove')return;const r=cv.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.in=true};
+  const at=e=>{if(e.pointerType==='touch'&&e.type==='pointermove')return;const r=cv.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.in=true;if(coarse)wake(1200)};
   hero.addEventListener('pointermove',at);
   hero.addEventListener('pointerdown',at);
   hero.addEventListener('pointerleave',()=>{ptr.in=false});
@@ -1643,6 +1653,11 @@ if(!still){
   ctaEl.addEventListener('pointerenter',()=>overCta=true);
   ctaEl.addEventListener('pointerleave',()=>overCta=false);
   ctaEl.addEventListener('focus',()=>overCta=true);ctaEl.addEventListener('blur',()=>overCta=false);
+  if(coarse){
+    ['pointerenter','pointerleave','focus','blur'].forEach(n=>[markEl,ctaEl].forEach(el=>el.addEventListener(n,()=>wake(600))));
+    // 點一下手：做一次「差一點碰到」，兩側短句跟著出現
+    hero.addEventListener('click',e=>{if(!e.target.closest('a,button')&&performance.now()-teaseT>2000){teaseT=performance.now();wake(2600)}});
+  }
   // hero 捲出畫面就停算，省電也讓下方區塊捲動順
   const cover=document.getElementById('service');
   new IntersectionObserver(es=>{visible=es[es.length-1].boundingClientRect.top>0;if(visible)start()},{rootMargin:'0px 0px -100% 0px'}).observe(cover);
@@ -1662,6 +1677,7 @@ const boot=()=>{
     layout();
     ro.observe(cv);
     introT=performance.now();
+    awake=introT+7200;
     if(still)render(0);else start();
   }));
 };
@@ -1705,7 +1721,7 @@ function count(el){
   if(still||!el.animate){el.textContent=fmt(to);return}
   Promise.all(build(el).map(([strip,end],i)=>strip.animate(
     [{transform:'translateY(0)'},{transform:`translateY(-${end}em)`}],
-    {duration:1100+i*140,delay:i*60,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}).finished))
+    {duration:640+i*70,delay:i*35,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}).finished))
     .catch(()=>{}).then(()=>{if(o.run===id)el.textContent=fmt(to)});
 }
 const load=fetch(STATS_URL,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
@@ -1715,13 +1731,15 @@ const load=fetch(STATS_URL,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(
   document.querySelectorAll('[data-copy]').forEach(el=>{const v=Number(d[el.dataset.copy]);if(Number.isFinite(v)&&v>=0)el.textContent=fmt(v)});
 }).catch(()=>{});
 // 最多等 0.8 秒，讀不到就照 HTML 的數字跑
+// 雙手點陣載入時最吃力，等它畫出來才開始滾（最多等1.8秒）
+const hands=still?Promise.resolve():new Promise(r=>{addEventListener('zj:hands',r,{once:true});setTimeout(r,1800)});
 const ready=Promise.race([load,new Promise(r=>setTimeout(r,800))]);
 fit();
 if(!still)els.forEach(build);
 ready.then(()=>{if(!still&&!seen)els.forEach(build);fit();if(still)els.forEach(count)});
 load.then(()=>{fit();if(seen||still)els.forEach(count)});
 if(!still){
-  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();ready.then(()=>{seen=true;els.forEach(count)})}},{threshold:.4});
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();Promise.all([ready,hands]).then(()=>{seen=true;els.forEach(count)})}},{threshold:.4});
   io.observe(document.querySelector('.facts'));
 }
 if(document.fonts)document.fonts.ready.then(fit);
@@ -2188,10 +2206,25 @@ copyBtn.addEventListener('click',async()=>{
    ol.style.setProperty('--len',Math.max(z.left-a.left,z.top-a.top)/r+'px')};
   const next=()=>{if(cur>=goal){busy=false;return}busy=true;cur++;const k=cur;len(k);
    setTimeout(()=>{li[k].classList.add('on','lit');setTimeout(()=>li[k].classList.remove('lit'),520);next()},k?420:0)};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window)){cur=goal=li.length-1;len(cur);li.forEach(e=>e.classList.add('on'))}
-  else{const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){goal=Math.max(goal,no.indexOf(e.target));io.unobserve(e.target)}});if(!busy)next()},{rootMargin:'0px 0px -30% 0px'});
-   no.forEach(e=>io.observe(e))}
-  addEventListener('resize',()=>{if(cur>=0)len(cur)});}}
+  const col=matchMedia('(max-width:960px)');
+  const all=()=>{cur=goal=li.length-1;len(cur);li.forEach(e=>e.classList.add('on'))};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))all();
+  else{
+   // 電腦（橫排）：一起進畫面，依序畫過去
+   const io=new IntersectionObserver(es=>{if(col.matches)return;es.forEach(e=>{if(e.isIntersecting)goal=Math.max(goal,no.indexOf(e.target))});if(!busy)next()},{rootMargin:'0px 0px -30% 0px'});
+   no.forEach(e=>io.observe(e));
+   // 手機（直排）：線直接跟著捲動走，不排隊；畫過的不收回
+   let raf=0,far=0,at=[],near=false;
+   const gauge=()=>{const y=e=>{let v=0;for(;e&&e!==ol;e=e.offsetParent)v+=e.offsetTop;return v};at=no.map(y);at=at.map(v=>v-at[0])};
+   const draw=()=>{raf=0;if(!col.matches||cur>=li.length-1)return;
+    const r=no[0].getBoundingClientRect(),d=Math.min(at[at.length-1],innerHeight*.72-r.top-r.height/2);
+    if(d<0||(d<=far&&cur>=0))return;far=d;ol.style.setProperty('--len',d+'px');
+    while(cur<li.length-1&&at[cur+1]<=d){const e=li[++cur];goal=cur;e.classList.add('on','lit');setTimeout(()=>e.classList.remove('lit'),260)}};
+   const ask=()=>{if(near&&!raf)raf=requestAnimationFrame(draw)};
+   new IntersectionObserver(es=>{near=es[es.length-1].isIntersecting;if(near){gauge();ask()}}).observe(ol);
+   addEventListener('scroll',ask,{passive:true});
+   addEventListener('resize',()=>{gauge();if(col.matches){far=0;if(cur>=0)ol.style.setProperty('--len',at[cur]+'px');ask()}else if(cur>=0)len(cur)});
+  }}}
 // 桌機：主按鈕會被滑鼠輕輕吸過去
 {const box=document.querySelector('.cta'),hero=document.querySelector('.hero');
  if(box&&hero&&matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
@@ -2261,7 +2294,7 @@ copyBtn.addEventListener('click',async()=>{
   if(!b||!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(yr.getBoundingClientRect().top<innerHeight)return; // 一載入就看得到（例如從錨點進來）就不藏字
   yr.classList.add('pre');
-  const G=7,R=2.2,FLY=1100,LAG=500,FADE=260;
+  const G=7,R=2.2,FLY=750,LAG=300,FADE=180;
   function play(){
     const box=yr.getBoundingClientRect(),r=b.getBoundingClientRect(),cs=getComputedStyle(b);
     const ox=r.left-box.left,oy=r.top-box.top,W=box.width,H=box.height,dpr=Math.min(devicePixelRatio||1,2);
@@ -2287,7 +2320,7 @@ copyBtn.addEventListener('click',async()=>{
       g.fillStyle=`rgb(${from.map((v,i)=>Math.round(v+(to[i]-v)*tint))})`;
       for(const p of dots){
         const u=Math.min(1,Math.max(0,(T-p.d)/FLY)),e=1-Math.pow(1-u,4),bow=Math.sin(Math.PI*e)*p.k;
-        g.globalAlpha=Math.min(1,u*5);g.beginPath();
+        g.globalAlpha=Math.min(1,.25+u*5);g.beginPath();
         g.arc(p.sx+(p.x-p.sx)*e+bow,p.sy+(p.y-p.sy)*e-bow*.6,R*(.55+.45*e),0,6.2832);g.fill();
       }
       const out=(T-FLY-LAG)/FADE;
@@ -2296,9 +2329,20 @@ copyBtn.addEventListener('click',async()=>{
     })(t0);
   }
   const io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
-    (document.fonts?document.fonts.ready:Promise.resolve()).then(play).catch(()=>yr.classList.remove('pre'))},{threshold:.45});
+    (document.fonts?document.fonts.ready:Promise.resolve()).then(play).catch(()=>yr.classList.remove('pre'))},{threshold:.3,rootMargin:'0px 0px -84px 0px'}); // 84px＝手機底部浮動列，露出來才開始
   io.observe(yr);
 })();
 </script>
+<style>
+/* 觸控：手指一按下去就縮，放開彈回 */
+@media (hover:none){
+  .jobs li,.chips label,.dock a,.dock .d-menu,.go,.ghost,.cta a,.faq summary,.alt a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .jobs li,.chips span,.ghost,.dock a,.dock .d-menu{transition:scale .35s cubic-bezier(.3,1.22,.5,1),background .2s,border-color .2s,color .2s,box-shadow .3s,transform .3s}
+  .jobs li:active{scale:.98;transition-duration:.08s}
+  .chips label:active span,.ghost:active,.dock a:active,.dock .d-menu:active{scale:.94;transform:none;transition-duration:.08s}
+  .cta a:active .chip,.go:active .chip,.cta a:active .cta-label,.go:active .go-label{scale:.94;transition-duration:.08s}
+}
+</style>
+<script>document.body.addEventListener('touchstart',()=>{},{passive:true}); // iPhone 要有這行，:active 才會馬上出現</script>
 </body>
 </html>
