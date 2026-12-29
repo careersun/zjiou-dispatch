@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>
+// 進站來源：記下訪客這次是從哪裡點進來的（30天內有效），填表時一起送出
+(function(){try{
+ var p=new URLSearchParams(location.search),ua=navigator.userAgent,r=document.referrer,h='',s='';
+ try{h=r?new URL(r).hostname:''}catch(e){}
+ if(p.get('utm_source'))s=[p.get('utm_source'),p.get('utm_medium'),p.get('utm_campaign')].filter(Boolean).join('/');
+ else if(p.get('gclid')||p.get('gbraid')||p.get('wbraid'))s='google_ads';
+ else if(p.get('fbclid'))s='facebook';
+ else if(/\bLine\//i.test(ua))s='line';
+ else if(/FBAN|FBAV|FB_IAB/i.test(ua))s='facebook';
+ else if(/Instagram/i.test(ua))s='instagram';
+ else if(h&&h!==location.hostname)s=/(^|\.)google\./.test(h)?'google搜尋':h;
+ if(s)localStorage.setItem('zj_src',JSON.stringify({s:s,t:Date.now()}));
+}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google 代碼（日玖派遣網站，GTM-N4Q6Z6J9），跟首頁同一組 -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N4Q6Z6J9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- Google Ads AW-18319232545：只載入、不 config（同首頁，config 會把流量送到正職代招的 G-TY2JWB4JN2） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18319232545"></script>
+<!-- 同首頁 Li san 提供的追蹤碼：LINE 點擊、電話轉換（這幾頁沒有需求表，所以不放 gate_enter） -->
+<script>
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="line.me"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', '派遣LINE點擊', { 'send_to': 'G-QYLRYMVGY9' });
+        }
+      });
+    });
+  });
+
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[href*="tel:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', { 'send_to': 'AW-18319232545/aOuOCJzKkckdEKGcpZ9E' });
+        }
+      });
+    });
+  });
+</script>
+<title>產線作業員派遣怎麼談？開需求前先確認5件事｜日玖國際</title>
+<meta name="description" content="工廠要派遣產線作業員，開需求前先確認工作內容、現場條件、班別休假、人數分批和報到安排。附需求寫法對照表，以及新人上工前安全衛生訓練由派遣公司還是工廠負責。">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://staffing.zjiou.com.tw/guide/production-operator-dispatch.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="日玖國際">
+<meta property="og:title" content="產線作業員派遣怎麼談？開需求前先確認5件事｜日玖國際">
+<meta property="og:description" content="工廠要派遣產線作業員，開需求前先確認工作內容、現場條件、班別休假、人數分批和報到安排。附需求寫法對照表，以及新人上工前安全衛生訓練由派遣公司還是工廠負責。">
+<meta property="og:url" content="https://staffing.zjiou.com.tw/guide/production-operator-dispatch.html">
+<meta property="og:image" content="https://staffing.zjiou.com.tw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "EmploymentAgency",
+   "@id": "https://staffing.zjiou.com.tw/#org",
+   "name": "日玖國際",
+   "url": "https://staffing.zjiou.com.tw/",
+   "logo": "https://staffing.zjiou.com.tw/logo.png",
+   "telephone": "+886-3-564-3252"
+  },
+  {
+   "@type": "Article",
+   "@id": "https://staffing.zjiou.com.tw/guide/production-operator-dispatch.html#article",
+   "headline": "產線作業員派遣怎麼談？開需求前先確認5件事",
+   "description": "工廠要派遣產線作業員，開需求前先確認工作內容、現場條件、班別休假、人數分批和報到安排。附需求寫法對照表，以及新人上工前安全衛生訓練由派遣公司還是工廠負責。",
+   "inLanguage": "zh-Hant-TW",
+   "datePublished": "2026-12-29",
+   "dateModified": "2026-12-29",
+   "mainEntityOfPage": "https://staffing.zjiou.com.tw/guide/production-operator-dispatch.html",
+   "image": "https://staffing.zjiou.com.tw/og.png",
+   "author": {
+    "@id": "https://staffing.zjiou.com.tw/#org"
+   },
+   "publisher": {
+    "@id": "https://staffing.zjiou.com.tw/#org"
+   },
+   "about": [
+    "產線作業員派遣",
+    "作業員派遣",
+    "工廠派遣"
+   ],
+   "citation": [
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCODE=N0060010",
+    "https://www.osha.gov.tw/48110/48461/48463/48515/153827/post",
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060022",
+    "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "日玖國際 人力派遣",
+     "item": "https://staffing.zjiou.com.tw/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "派遣指南",
+     "item": "https://staffing.zjiou.com.tw/guide/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "產線作業員派遣怎麼談？開需求前先確認5件事",
+     "item": "https://staffing.zjiou.com.tw/guide/production-operator-dispatch.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://staffing.zjiou.com.tw/guide/production-operator-dispatch.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "作業員派遣可以指定只要女生或35歲以下嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不行。就業服務法第5條禁止雇主以性別、年齡等理由歧視求職人，違反的罰鍰是30萬元以上150萬元以下。需求改寫工作本身的要求，例如要搬多重、要站多久。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "沒有經驗的人可以做產線作業員嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "看工作內容。包裝、貼標、簡單組裝，通常現場教過就能上手。要操作機台、看顯微鏡或自己判斷良品不良品的，需求裡要先寫明需不需要經驗。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "派遣作業員的安全衛生訓練誰負責？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "兩邊都有。依職業安全衛生署的說明，派遣公司在人員受派前安排3小時一般安全衛生教育訓練；人員要操作生產性機械的話，工廠要另外安排至少6小時適合該工作的訓練。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "作業員和技術員差在哪？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "各家工廠的叫法不同。日玖的分法是：作業員做組裝、加工、上下料，技術員做機台操作和設備巡檢。職稱不確定沒關係，把每天要做的事寫出來就好。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "旺季才缺作業員，可以用派遣嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以談。先告訴顧問預計缺多久、什麼時候要人，合作期間和提前結束的做法，簽約前會先談清楚。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css?v=5">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../logo.webp" alt="日玖國際 CareerSun" width="116" height="36"></a>
+  <div class="links">
+    <a class="l home" href="../">派遣服務</a>
+    <a class="l" href="./">派遣指南</a>
+    <a class="pill" href="https://line.me/R/ti/p/%40cxr5608i"><span>LINE 諮詢</span><i aria-hidden="true"></i></a>
+  </div>
+</header>
+<nav class="crumb" aria-label="目前位置"><ol>
+  <li><a href="../">人力派遣</a></li>
+  <li><a href="./">派遣指南</a></li>
+  <li><span aria-current="page">產線作業員派遣</span></li>
+</ol></nav>
+<main class="post">
+<article>
+<p class="kick">派遣指南</p>
+<h1><span>產線作業員派遣怎麼談？</span><span>開需求前先確認5件事</span></h1>
+<p class="meta">日玖國際　<time datetime="2026-12-29">2026年12月29日</time></p>
+<div class="answer"><p>找產線作業員派遣，先把5件事告訴派遣公司：每天做什麼動作、現場條件、班別和休假、人數怎麼分批，以及報到當天誰來帶。只寫「作業員20名」，派遣公司很難跟人員說明工作，人到了現場也容易發現跟想的不一樣。操作生產機台的人員，上工前還要排安全衛生訓練。</p></div>
+<div class="body">
+<p>下面依序說明派遣作業員常做的工作、開需求要寫的內容，還有新人上工前後工廠要安排的事。</p>
+
+<h2>產線作業員派遣，可以派哪些工作？</h2>
+<p>組裝、包裝、上下料、測試、目檢都可以派。同樣叫作業員，每種工作要先講清楚的地方不一樣。</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">工作</th><th scope="col">每天做什麼</th><th scope="col">要先講清楚</th></tr></thead>
+<tbody>
+<tr><th scope="row">組裝</th><td>鎖螺絲、插件、裝配零件</td><td>坐著還是站著、零件多小、要不要用電動工具</td></tr>
+<tr><th scope="row">包裝貼標</th><td>裝箱、封箱、貼標籤</td><td>一箱多重、要不要搬上棧板</td></tr>
+<tr><th scope="row">上下料</th><td>把材料放進機台、取出成品</td><td>機台種類、一個人顧幾台</td></tr>
+<tr><th scope="row">測試</th><td>照步驟接上產品、看結果</td><td>要不要用電腦、要不要自己判斷異常</td></tr>
+<tr><th scope="row">目檢</th><td>用眼睛或顯微鏡看外觀</td><td>一天看多久、有沒有視力要求</td></tr>
+</tbody>
+</table></div>
+
+<h2>開需求前先確認的5件事</h2>
+<h3><span class="n">1</span><span>工作內容寫到動作</span></h3>
+<p>寫「作業員」不夠，要寫每天實際在做的動作，例如「站著把產品放進紙盒，封箱後疊上棧板」。人員聽得懂，才知道自己能不能做。</p>
+<h3><span class="n">2</span><span>現場條件先講</span></h3>
+<p>會影響人員願不願意來的條件，一開始就寫出來：</p>
+<ul>
+<li>要不要穿無塵衣，是只穿外套還是全身包起來。</li>
+<li>久站還是久坐，中間可不可以換姿勢。</li>
+<li>要搬多重，大約多久搬一次。</li>
+<li>現場的溫度、噪音，有沒有接觸化學品或聞得到味道。</li>
+<li>手機能不能帶進去、有沒有門禁。</li>
+</ul>
+<h3><span class="n">3</span><span>班別、休假和加班</span></h3>
+<p>寫出上下班時間、固定休哪幾天、會不會輪班，以及平常一週大約加班幾小時。做二休二和12小時班的工時規定，可以看<a href="../hsinchu.html">新竹人力派遣</a>裡的整理。</p>
+<h3><span class="n">4</span><span>人數可以分批</span></h3>
+<p>一次要20個人，不一定要同一天到齊。先想好現場一天帶得動幾個新人，再決定分幾批上工。每一批的日期和人數分開寫，派遣公司比較好安排。</p>
+<h3><span class="n">5</span><span>報到當天誰來帶</span></h3>
+<p>先指定一位現場窗口，寫好報到時間、地點、要帶的證件和停車位置。新人第一天找得到人、知道去哪條線，現場也少花時間處理。</p>
+
+<h2>需求怎麼寫？對照表</h2>
+<p>下面用一個假設的包裝需求當例子，照右邊的寫法就可以。</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">項目</th><th scope="col">寫得太簡單</th><th scope="col">寫清楚</th></tr></thead>
+<tbody>
+<tr><th scope="row">工作內容</th><td>包裝作業員</td><td>站著裝盒、封箱、疊棧板，一箱約8公斤</td></tr>
+<tr><th scope="row">人數</th><td>20人，越快越好</td><td>第一週10人，第二週再10人</td></tr>
+<tr><th scope="row">班別</th><td>日班，要配合加班</td><td>08:00到17:00，休週六日，一週加班約6小時</td></tr>
+<tr><th scope="row">現場條件</th><td>沒寫</td><td>一般廠房，不用穿無塵衣，手機可以帶</td></tr>
+<tr><th scope="row">人員條件</th><td>年輕、女性佳</td><td>可以久站、可以搬8公斤，沒有經驗也可以</td></tr>
+</tbody>
+</table></div>
+<p style="margin-top:20px">人員條件那一列要特別留意。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001" target="_blank" rel="noopener">就業服務法</a>第5條禁止雇主以性別、年齡、容貌、身心障礙等理由歧視求職人，依第65條可處30萬元以上150萬元以下罰鍰。條件寫工作需要什麼，不要寫想要什麼樣的人。</p>
+
+<h2>上工前的安全訓練誰負責？</h2>
+<p>派遣公司和工廠都要負責。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCODE=N0060010" target="_blank" rel="noopener">職業安全衛生教育訓練規則</a>第17條要求，新僱勞工要接受適合該工作的一般安全衛生教育訓練。派遣人員的分工，職業安全衛生署另外有<a href="https://www.osha.gov.tw/48110/48461/48463/48515/153827/post" target="_blank" rel="noopener">說明</a>：</p>
+<ul>
+<li>派遣公司：人員受派工作前，安排3小時一般安全衛生教育訓練。</li>
+<li>工廠：看工作性質和危害風險安排。人員要操作生產性機械或設備的話，另外安排至少6小時適合該工作的訓練。</li>
+</ul>
+<p>現場會用到危害性化學品的，規則的附表另外要求增列3小時。簽約前先跟派遣公司講好哪一段誰上、紀錄誰留，再把訓練時間排進報到日程。</p>
+<p>體格檢查也先問清楚。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060022" target="_blank" rel="noopener">勞工健康保護規則</a>第16條規定，雇主僱用勞工時要做一般體格檢查，短期工作等情況可以例外。派遣人員的雇主是派遣公司，需不需要做、費用怎麼算，報價時一起確認。</p>
+
+<h2>上工後，要留意什麼？</h2>
+<p>第一週先固定工作站，讓同一個人帶，不要每天換線。出勤異常、學不會或跟現場合不來，早一點告訴派遣公司的顧問，不用等到月底。</p>
+<p>要換人的話，請派遣公司處理，工廠不能自己決定派遣人員的任用。現場主管能管到哪裡，可以看<a href="what-is-dispatch.html">人力派遣是什麼</a>。做得好的人想留下來，可以談<a href="temp-to-hire.html">派遣轉正職</a>。</p>
+
+<h2>日玖派過哪些作業員工作</h2>
+<p>日玖國際1991年在新竹成立，派遣服務涵蓋新竹、桃園、湖口、竹南。接過的作業員工作，湖口和竹南有電子產品的組裝、包裝和機台操作，竹科有組裝、包裝、測試和機台操作，中壢、大園有食品包裝，平鎮有貼標和機台上下料。各區的工作和班別，可以看<a href="../hsinchu.html">新竹</a>、<a href="../taoyuan.html">桃園</a>、<a href="../hukou.html">湖口</a>、<a href="../zhunan.html">竹南</a>的頁面。</p>
+<p>派遣人員跟日玖簽雇用契約，薪資和勞健保由日玖辦理。缺額10人以上就適合用派遣，費用依職務和人數報價，項目怎麼拆可以看<a href="staffing-cost.html">人力派遣收費怎麼算</a>。</p>
+
+<h2>常見問題</h2>
+<div class="faq">
+<details><summary>作業員派遣可以指定只要女生或35歲以下嗎？</summary><p>不行。就業服務法第5條禁止雇主以性別、年齡等理由歧視求職人，違反的罰鍰是30萬元以上150萬元以下。需求改寫工作本身的要求，例如要搬多重、要站多久。</p></details>
+<details><summary>沒有經驗的人可以做產線作業員嗎？</summary><p>看工作內容。包裝、貼標、簡單組裝，通常現場教過就能上手。要操作機台、看顯微鏡或自己判斷良品不良品的，需求裡要先寫明需不需要經驗。</p></details>
+<details><summary>派遣作業員的安全衛生訓練誰負責？</summary><p>兩邊都有。依職業安全衛生署的說明，派遣公司在人員受派前安排3小時一般安全衛生教育訓練；人員要操作生產性機械的話，工廠要另外安排至少6小時適合該工作的訓練。</p></details>
+<details><summary>作業員和技術員差在哪？</summary><p>各家工廠的叫法不同。日玖的分法是：作業員做組裝、加工、上下料，技術員做機台操作和設備巡檢。職稱不確定沒關係，把每天要做的事寫出來就好。</p></details>
+<details><summary>旺季才缺作業員，可以用派遣嗎？</summary><p>可以談。先告訴顧問預計缺多久、什麼時候要人，合作期間和提前結束的做法，簽約前會先談清楚。</p></details>
+</div>
+
+<section class="talk" aria-labelledby="talk-t">
+<h2 id="talk-t">想談派遣，可以這樣聯絡</h2>
+<p>填派遣頁下方的人力需求表，或直接打電話、加派遣 LINE。</p>
+<a class="tel" href="tel:035643252">03-5643252</a>
+<small>週一至週五09:00–17:45，紅字休</small>
+<div class="btns"><a class="f" href="../#demand">填寫人力需求</a><a class="ln" href="https://line.me/R/ti/p/%40cxr5608i">派遣 LINE @cxr5608i</a></div>
+</section>
+
+<p class="note">本文依2026年12月的法規整理，實際適用以主管機關解釋為準。</p>
+<div class="src"><b>參考來源</b><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCODE=N0060010" target="_blank" rel="noopener">職業安全衛生教育訓練規則第17條（全國法規資料庫）</a><br><a href="https://www.osha.gov.tw/48110/48461/48463/48515/153827/post" target="_blank" rel="noopener">有關派遣勞工一般安全衛生教育訓練疑義（勞動部職業安全衛生署，112年9月1日）</a><br><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060022" target="_blank" rel="noopener">勞工健康保護規則第16條（全國法規資料庫）</a><br><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001" target="_blank" rel="noopener">就業服務法第5、65條（全國法規資料庫）</a></div>
+<p class="more"><a href="./">← 看其他派遣指南</a></p>
+</div>
+</article>
+</main>
+<footer class="foot">
+<div class="wrap">
+  <div class="who">
+    <img src="../logo.webp" alt="日玖國際 CareerSun" width="109" height="34">
+    <p>新竹、桃園、湖口、竹南的企業人力派遣。1991年成立，在地超過30年。</p>
+    <address>新竹市東區關新路27號15樓之1</address>
+  </div>
+  <div class="cols">
+    <div>
+      <h4>聯絡日玖</h4>
+      <ul>
+        <li><a class="tel" href="tel:035643252">03-5643252</a></li>
+        <li>週一至週五 <span style="white-space:nowrap">09:00–17:45</span>，紅字休</li>
+        <li><a href="https://line.me/R/ti/p/%40cxr5608i" target="_blank" rel="noopener">派遣 LINE @cxr5608i</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>這個網站</h4>
+      <ul>
+        <li><a href="../#service">派遣服務</a></li>
+        <li><a href="../#flow">服務流程</a></li>
+        <li><a href="../#area">服務區域</a></li>
+        <li><a href="../#faq">常見問題</a></li>
+        <li><a href="../#about">關於日玖</a></li>
+        <li><a href="./">派遣指南</a></li>
+        <li><a href="../#demand">填寫人力需求</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<p class="fine">© 2026 日玖國際</p>
+</footer>
+<div class="dock" id="dock"><a class="d-form" href="../#demand">填寫人力需求</a><a class="d-line" href="https://line.me/R/ti/p/%40cxr5608i">LINE 諮詢</a></div>
+<script>
+(()=>{const d=document.getElementById('dock'),t=document.querySelector('.talk');let past=false,talkOn=false;
+const sync=()=>d.classList.toggle('on',past&&!talkOn);
+const on=()=>{past=scrollY>360;sync()};addEventListener('scroll',on,{passive:true});on();
+if(t&&'IntersectionObserver' in window)new IntersectionObserver(e=>{talkOn=e[0].isIntersecting;sync()}).observe(t);})();
+</script>
+</body>
+</html>
