@@ -699,8 +699,14 @@ h1 .b{color:var(--ink);padding-left:.12em}
 .route a b{margin-left:-.012em}
 .route .near{display:block;margin-top:18px;padding-right:1.5em;font-size:15px;line-height:1.75;color:var(--sub);text-wrap:pretty}
 .route .near span{display:inline-block}
-.route .go{display:block;margin-top:auto;padding-top:10px;font-size:15px;font-weight:700;color:var(--ink);transition:color .2s}
-.route a:hover .go{color:#c2560f}
+.route .go{display:block;margin-top:auto;padding-top:10px;font-size:15px;font-weight:700;color:#c2560f;text-underline-offset:4px}
+.route a:hover .go{text-decoration:underline}
+/* 按下地名：字變橘、微微內縮，圓點同時亮 */
+.route a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.route a b{transform-origin:0 50%;transition:color .25s,scale .35s cubic-bezier(.3,1.22,.5,1)}
+.route i{transition:background .25s,border-color .25s,box-shadow .25s}
+.route a:active b{color:#d25d12;scale:.96;transition-duration:.08s}
+.route li:has(a:active) i{background:var(--org);border-color:var(--org);box-shadow:0 0 0 7px rgba(244,122,42,.22);transition-duration:.08s}
 .route small{position:absolute;left:26px;top:-57px;padding:0 10px;background:#fff;line-height:21px;font-size:14px;color:#7f8b96;font-weight:700;letter-spacing:.06em}
 .route li.hq small{color:#c2560f}
 .route-note{margin-top:clamp(40px,4vw,56px);max-width:44em;color:var(--sub);font-size:16px;line-height:1.8}
