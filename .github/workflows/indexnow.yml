@@ -1,0 +1,66 @@
+name: Notify Bing (IndexNow)
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', '.github/workflows/indexnow.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Notify Bing via IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, subprocess, time, urllib.request
+          BASE = "https://staffing.zjiou.com.tw/"
+          KEY = "e49fedf362c7ed219678c3f1b4ed918f"
+          before, after = os.environ["BEFORE"], os.environ["AFTER"]
+          every = [p.as_posix() for p in pathlib.Path(".").rglob("*.html")]
+          # 手動執行，或這個設定檔本身有改時，送出全部頁面；平常只送有改的頁面
+          if os.environ["EVENT"] != "push" or re.fullmatch(r"0+", before):
+              files = every
+          else:
+              files = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", before, after],
+                                     capture_output=True, text=True).stdout.split()
+              if ".github/workflows/indexnow.yml" in files:
+                  files = every
+          urls = []
+          for s in files:
+              p = pathlib.Path(s)
+              if p.suffix != ".html" or s.startswith(".") or re.match(r"google[0-9a-f]+\.html$", p.name) or not p.exists():
+                  continue
+              if re.search(r"<meta[^>]+name=[\"']robots[\"'][^>]+noindex", p.read_text(encoding="utf-8", errors="ignore"), re.I):
+                  continue
+              urls.append(BASE + (s[:-len("index.html")] if p.name == "index.html" else s))
+          if not urls:
+              print("no indexable pages changed"); raise SystemExit
+          # 等 GitHub Pages 發布完、金鑰檔讀得到再送
+          for _ in range(20):
+              try:
+                  if urllib.request.urlopen(BASE + KEY + ".txt", timeout=15).read().decode().strip() == KEY:
+                      break
+              except Exception:
+                  pass
+              time.sleep(15)
+          else:
+              raise SystemExit("key file not reachable, nothing sent")
+          body = json.dumps({"host": "staffing.zjiou.com.tw", "key": KEY,
+                             "keyLocation": BASE + KEY + ".txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print("IndexNow", r.status, "for", len(urls), "URLs"); print("\n".join(urls))
+          PY
